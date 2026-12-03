@@ -300,7 +300,7 @@ _STARTS = (
     (1.0, 3.0),
     (0.5, 5.0),
     (2.0, 10.0),
-    (1.5, 0.3),
+    (0.3, 2.0),
     (4.0, 15.0),
 )
 
@@ -328,29 +328,41 @@ def fit_nss(observations: Sequence[FitObservation], compounding: int = CONTINUOU
     long_yield = float(np.median([p[3] for p in prepared if p[5][-1] > 5] or [p[3] for p in prepared]))
     short_yield = float(np.median([p[3] for p in prepared if p[5][-1] <= 1] or [p[3] for p in prepared]))
 
-    def model_dirty(params, times, amts):
-        b0, b1, b2, b3, t1, t2 = params
-        t = np.maximum(times, 1e-8)
+    def to_nss(params):
+        """Optimiser parameters are (beta0, short, beta2, beta3, tau1, tau2) with short = beta0 + beta1,
+        the instantaneous short rate. Bounding `short` keeps the curve economically plausible at t -> 0."""
+        b0, short, b2, b3, t1, t2 = params
+        return b0, short - b0, b2, b3, t1, t2
+
+    def _pv(params, t, amts):
+        b0, b1, b2, b3, t1, t2 = to_nss(params)
         x1, x2 = t / t1, t / t2
         e1, e2 = np.exp(-x1), np.exp(-x2)
         f1, f2 = (1 - e1) / x1, (1 - e2) / x2
         r = b0 + b1 * f1 + b2 * (f1 - e1) + b3 * (f2 - e2)
         if compounding != CONTINUOUS:
             r = compounding * np.log1p(r / compounding)
-        return float(np.sum(amts * np.exp(-r * t)))
+        return amts * np.exp(-r * t)
+
+    def model_dirty(params, times, amts):
+        return float(np.sum(_pv(params, np.maximum(times, 1e-8), amts)))
+
+    # all cash flows of all bonds in one flat array: one vectorised evaluation per residual call
+    all_t = np.maximum(np.concatenate([p[5] for p in prepared]), 1e-8)
+    all_a = np.concatenate([p[6] for p in prepared])
+    starts = np.cumsum([0] + [len(p[5]) for p in prepared[:-1]])
+    dirties = np.array([p[2] for p in prepared])
+    # price error divided by (price * modified duration) ~= yield error
+    scale = np.array([math.sqrt(p[0].weight) / (p[2] * p[4]) for p in prepared])
 
     def residuals(params):
-        out = []
-        for o, cfs, dirty, y, md, times, amts in prepared:
-            # price error divided by (price * modified duration) ~= yield error
-            out.append(math.sqrt(o.weight) * (model_dirty(params, times, amts) - dirty) / (dirty * md))
-        return np.array(out)
+        return (np.add.reduceat(_pv(params, all_t, all_a), starts) - dirties) * scale
 
-    lb = [-0.05, -0.30, -0.50, -0.50, 0.05, 0.05]
-    ub = [0.30, 0.30, 0.50, 0.50, 30.0, 30.0]
+    lb = [-0.02, 0.0, -0.30, -0.30, 0.25, 0.25]  # tau1 >= 0.25y: no observations shorter than 91-day bills
+    ub = [0.30, 0.30, 0.30, 0.30, 30.0, 30.0]
     best = None
     for t1, t2 in _STARTS:
-        x0 = [long_yield, short_yield - long_yield, 0.0, 0.0, t1, t2]
+        x0 = [long_yield, short_yield, 0.0, 0.0, t1, t2]
         x0 = [min(max(v, lo + 1e-9), hi - 1e-9) for v, lo, hi in zip(x0, lb, ub)]
         try:
             res = least_squares(residuals, x0, bounds=(lb, ub), method="trf", xtol=1e-12, ftol=1e-12, max_nfev=4000)
@@ -360,7 +372,7 @@ def fit_nss(observations: Sequence[FitObservation], compounding: int = CONTINUOU
             best = res
     if best is None:
         raise ConvergenceError("NSS fit failed for all start points")
-    b0, b1, b2, b3, t1, t2 = (float(v) for v in best.x)
+    b0, b1, b2, b3, t1, t2 = (float(v) for v in to_nss(best.x))
     curve = NSSCurve(b0, b1, b2, b3, t1, t2, compounding)
     rows = []
     se_p = se_y = 0.0
@@ -408,7 +420,7 @@ def validate_curve(curve: Curve, max_tenor: float = 40.0) -> list[str]:
             problems.append(f"Discount factor {df:.4f} > 1.5 at t={t:.2f} (implausibly negative rates)")
             break
         prev_df = df
-    rates = [curve.zero_rate(float(t)) for t in grid]
+    rates = [curve.zero_rate(float(t)) for t in grid] + [curve.zero_rate(0.02)]
     if max(rates) > 0.5 or min(rates) < -0.05:
         problems.append("Zero rates outside [-5%, 50%]")
     for a, b in zip(grid[:-1], grid[1:]):
