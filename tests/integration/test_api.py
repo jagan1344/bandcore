@@ -85,6 +85,18 @@ class TestAuth:
         _err(client.post(f"{API}/market-data/ingest/rbi", headers=ui_key, json={"mode": "archive"}), 403, "forbidden")
         _err(client.get(f"{API}/audit", headers=ui_key), 403, "forbidden")
 
+    def test_system_status_reports_caller_permissions(self, client, admin, ui_key):
+        # the dashboard uses this to avoid requesting the audit log with a key that cannot read it
+        assert client.get(f"{API}/system/status", headers=ui_key).json()["auth"]["caller"] == \
+            {"name": "dashboard", "role": "analyst", "can_read_audit": False}
+        assert client.get(f"{API}/system/status", headers=admin).json()["auth"]["caller"]["can_read_audit"] is True
+        assert client.get(f"{API}/system/status").json()["auth"]["caller"]["role"] == "viewer"
+
+    def test_overview_counts_distinct_quality_failures(self, client):
+        # the session fixture ingests the archive once; re-ingesting records the same checks again
+        alert = next(a for a in client.get(f"{API}/analytics/overview").json()["alerts"] if a["source"] == "DATA_QUALITY")
+        assert alert["message"].startswith("22 distinct")
+
     def test_audit_log_restricted(self, client, admin, analyst):
         _err(client.get(f"{API}/audit"), 403, "forbidden")
         _err(client.get(f"{API}/audit", headers=analyst), 403, "forbidden")

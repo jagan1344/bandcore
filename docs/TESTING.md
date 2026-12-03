@@ -1,21 +1,22 @@
 # Testing
 
 ```bash
-python -m pytest -q                 # everything (297 tests)
+python -m pytest -q                 # everything (332 tests)
 python -m pytest -q -m "not db"     # no database needed
 python -m pytest -q tests/engine    # engine only
 ```
 
-Last full run on the development machine: 297 passed.
+Last full run on the development machine (after the final audit): 332 passed.
 
 | Suite | File | Tests |
 |---|---|---|
 | Pricing invariants | `tests/engine/test_pricing_invariants.py` | 117 |
 | QuantLib reference | `tests/engine/test_quantlib_reference.py` | 80 |
 | Day count and schedule | `tests/engine/test_daycount_schedule.py` | 21 |
+| Independent audit (hand examples, from-scratch reference, QuantLib edge cases) | `tests/engine/test_independent_audit.py` | 32 |
 | Curves, scenarios, batch, elasticity | `tests/engine/test_curves_scenarios.py` | 15 |
-| Market-data units | `tests/marketdata/test_ingestion_units.py` | 20 |
-| API and database integration | `tests/integration/test_api.py` | 43 |
+| Market-data units | `tests/marketdata/test_ingestion_units.py` | 21 |
+| API and database integration | `tests/integration/test_api.py` | 45 |
 | End-to-end demo | `tests/demo/test_demo.py` | 1 |
 
 Counts include parametrised cases. Markers: `db` (needs PostgreSQL), `slow`, `network` (none of the default tests touch the network).

@@ -112,9 +112,13 @@ def overview(db: Session = Depends(get_db), _: Principal = Depends(get_principal
             alerts.append({"severity": "ERROR", "source": p["code"], "message": f"{p['code']} connector DOWN: {p['health']['message']}"})
     if curve and curve.validation_status is not m.ValidationStatus.VALID:
         alerts.append({"severity": "WARNING", "source": "CURVE", "message": "; ".join(curve.validation_messages)})
-    dq_fail = db.scalar(select(func.count(m.DataQualityResult.id)).where(m.DataQualityResult.passed.is_(False)))
+    # re-ingesting the same archive records its checks again; count each distinct failure once
+    dq_fail = db.scalar(select(func.count()).select_from(
+        select(m.DataQualityResult.check_name, m.DataQualityResult.subject, m.DataQualityResult.message)
+        .where(m.DataQualityResult.passed.is_(False)).distinct().subquery()))
     if dq_fail:
-        alerts.append({"severity": "INFO", "source": "DATA_QUALITY", "message": f"{dq_fail} data-quality checks did not pass (see Market Data Centre)"})
+        alerts.append({"severity": "INFO", "source": "DATA_QUALITY",
+                       "message": f"{dq_fail} distinct data-quality checks did not pass (see Market Data Centre)"})
     alerts.append({"severity": "INFO", "source": "INTRADAY", "message": "No authorised intraday provider configured; no live prices are displayed."})
     recent_vals = db.execute(select(m.ValuationRequest, m.ValuationResult, m.Bond)
                              .join(m.ValuationResult).join(m.Bond, isouter=True)
@@ -147,7 +151,7 @@ def overview(db: Session = Depends(get_db), _: Principal = Depends(get_principal
 
 
 @router.get("/system/status")
-def system_status(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def system_status(db: Session = Depends(get_db), principal: Principal = Depends(get_principal)):
     s = get_settings()
     counts = {name: db.scalar(select(func.count()).select_from(t)) for name, t in (
         ("bonds", m.Bond), ("observations", m.MarketObservation), ("raw_documents", m.RawDocument), ("curves", m.YieldCurve),
@@ -168,7 +172,8 @@ def system_status(db: Session = Depends(get_db), _: Principal = Depends(get_prin
         "data_quality": [{"severity": sv, "passed": p, "count": n} for sv, p, n in dq],
         "providers": [provider_status(db, p) for p in db.scalars(select(m.Provider)).all()],
         "intraday": {"configured": bool(s.intraday_provider), "status": "UNCONFIGURED" if not s.intraday_provider else "CONFIGURED_NOT_VERIFIED"},
-        "auth": {"anonymous_read": s.allow_anonymous_read, "rate_limit_per_minute": s.rate_limit_per_minute},
+        "auth": {"anonymous_read": s.allow_anonymous_read, "rate_limit_per_minute": s.rate_limit_per_minute,
+                 "caller": {"name": principal.name, "role": principal.role, "can_read_audit": principal.can("read_audit")}},
     }
 
 

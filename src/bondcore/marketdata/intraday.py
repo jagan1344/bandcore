@@ -166,7 +166,9 @@ class IntradayProcessor:
 
     def process(self, quotes: list[IntradayQuote]) -> list[ProcessedQuote]:
         out = []
-        for q in sorted(quotes, key=lambda x: x.quote_ts):
+        # order by event time; a timestamp without a timezone is ordered as UTC here and then rejected
+        # as INVALID below, instead of making the whole batch fail on a naive/aware comparison
+        for q in sorted(quotes, key=lambda x: x.quote_ts if x.quote_ts.tzinfo else x.quote_ts.replace(tzinfo=timezone.utc)):
             self.stats.received += 1
             key = (q.provider_code, q.event_id)
             if key in self._seen:

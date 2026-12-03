@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { qs, useApi } from "@/lib/api";
 import { dateTime, num } from "@/lib/format";
-import { Card, Empty, ErrorBox, FreshnessBadge, Loading, PageHead, Pager, StatusBadge } from "@/components/ui";
+import { Card, Empty, ErrorBox, FreshnessBadge, Loading, Notice, PageHead, Pager, StatusBadge } from "@/components/ui";
 
 export default function SystemPage() {
   const { data, error, reload } = useApi<any>("v1/system/status");
@@ -50,7 +50,13 @@ export default function SystemPage() {
                   <td><StatusBadge status={p.health.status} /></td><td className="small">{dateTime(p.health.checked_at)}</td>
                   <td className="small">{dateTime(p.last_successful_retrieval)}</td><td><FreshnessBadge value={p.freshness} /></td></tr>))}</tbody></table>
           </Card>
-          <Audit />
+          {data.auth.caller?.can_read_audit ? <Audit /> : (
+            <Card title="Audit log">
+              <Notice>The audit log needs the <span className="mono">read_audit</span> permission (admin role). This dashboard
+                is signed in as <strong>{data.auth.caller?.name ?? "unknown"}</strong> with role <strong>{data.auth.caller?.role ?? "unknown"}</strong>,
+                so the log is not requested. Use an admin key with <span className="mono">GET /api/v1/audit</span>.</Notice>
+            </Card>
+          )}
         </div>
       )}
     </>
@@ -62,9 +68,9 @@ function Audit() {
   const [action, setAction] = useState("");
   const { data, error } = useApi<any>(`v1/audit${qs({ page, size: 50, action })}`);
   return (
-    <Card title="Audit log" sub="Every write: ingestion, imports, valuations, curve fits, scenario runs, user changes" flush>
+    <Card title="Audit log" sub="Write actions: ingestion, imports, curve fits, scenario runs, bond and user changes. Valuations are stored in their own tables." flush>
       <div className="card-body row">
-        <label className="f">Action<input placeholder="e.g. valuation.create" value={action} onChange={(e) => { setAction(e.target.value); setPage(1); }} /></label>
+        <label className="f">Action<input placeholder="e.g. scenario.run" value={action} onChange={(e) => { setAction(e.target.value); setPage(1); }} /></label>
       </div>
       <ErrorBox error={error} />
       {data && (data.items.length === 0 ? <Empty>No audit events.</Empty> : (

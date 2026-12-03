@@ -2,7 +2,7 @@
 
 ## Data
 
-- No live or intraday data. The intraday connector is built and tested, but no licensed provider or credentials are configured, so every price in the system is historical (RBI auction results) or model-derived. Connecting a feed needs a provider contract, which is the operator's decision.
+- No live or intraday data. The intraday connector is a tested framework that nothing in the running API starts, and it has no path that stores quotes in the database. No licensed provider or credentials are configured, so every price in the system is historical (RBI auction results) or model-derived. Connecting a feed needs a provider contract, which is the operator's decision.
 - CCIL and FBIL data can only be imported manually from files the user downloaded, because their terms prohibit automated collection or were not confirmed. No CCIL or FBIL data is bundled.
 - Primary-auction cut-offs are the only observed prices. They cover the securities auctioned in the last year (119 securities), not the full outstanding G-Sec universe, and there are no secondary-market trades between auctions. A bond that was not auctioned recently has no observed price and can only be priced on the model curve.
 - 18 auction rows have no published cut-off ("–" in RBI's release) and are rejected. 6 observations have no known settlement date because the matching notice is not in the archive window; they are kept but left out of curve fitting and the validation analytics.
@@ -32,3 +32,7 @@
 - Tests and benchmarks were run on Windows 11 only. The Linux code paths in the containers are standard, but untested here.
 - The dashboard screenshots in `docs/screenshots/` were captured while the Next.js development indicator was still enabled, so a small badge may appear in a corner.
 - Anonymous read access is on by default for local convenience.
+- The application connects to PostgreSQL as a superuser role (locally and in compose). A separate least-privilege runtime role is recommended; see `SECURITY.md`.
+- The dashboard has no login: anyone who can reach port 3000 acts with the dashboard's analyst key.
+- The dashboard screenshots predate the responsive-layout fix made in the final audit.
+- On 30E/360 bonds whose coupon periods are not 180 days (e.g. a 29 February maturity), BondCore pays the fixed half-coupon as in G-Sec practice; QuantLib pays coupon x day-count fraction, so the two differ by about 2e-5 in price on such bonds.

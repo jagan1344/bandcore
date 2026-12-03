@@ -1,0 +1,16 @@
+environment: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD · 12 logical CPUs · Python 3.13.5
+operation                       p50 µs    p95 µs    p99 µs      ops/s
+cashflows_10y                    512.3     873.4    1104.2       1749
+price_from_yield_10y             639.7    1019.0    1305.3       1432
+price_from_yield_40y            2365.9    3556.6    4438.7        395
+yield_from_price_10y             835.6    1407.2    1747.5       1085
+yield_from_price_40y            2975.6    4447.2    5191.5        315
+tbill_yield_from_price            57.7     120.3     177.0      14740
+price_on_curve_10y               914.2    1396.7    1739.5       1013
+key_rate_dv01_10y                742.8     964.0    1233.8       1272
+batch    1000: 245,960 prices/s · 78,524 yields/s · max round-trip err 1.9e-15
+batch   10000: 280,688 prices/s · 49,143 yields/s · max round-trip err 1.9e-15
+batch  100000: 352,939 prices/s · 72,064 yields/s · max round-trip err 1.9e-15
+NSS fit (30 obs): median 203 ms
+peak traced memory (10k batch): 289.2 MB
+written: benchmarks\results\engine_20261203T175852.json

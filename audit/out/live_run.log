@@ -1,0 +1,45 @@
+{
+ "audit_date": "2026-12-03",
+ "documents": 200,
+ "documents_by_category": {
+  "TBILL_RESULT": 51,
+  "GSEC_NOTICE": 50,
+  "TBILL_NOTICE": 50,
+  "GSEC_RESULT": 49
+ },
+ "documents_with_problems": 0,
+ "sha256_verified": 200,
+ "document_date_range": [
+  "2025-12-01",
+  "2026-12-02"
+ ],
+ "future_dated_documents": [],
+ "observations": {
+  "checked": 2250
+ },
+ "observation_dates": {
+  "min": "2025-12-03",
+  "max": "2026-12-02",
+  "max_settlement": "2026-12-03",
+  "after_audit_date": 0,
+  "settlement_after_audit_date": 0
+ },
+ "bonds": 119,
+ "bonds_with_problems": 0,
+ "yield_cross_check": {
+  "n": 244,
+  "max_abs_bp": 0.00504601,
+  "over_0.5bp": 0
+ },
+ "failed_quality_checks": {
+  "settlement_date": 6,
+  "missing_value": 36,
+  "outlier_vs_previous": 2
+ },
+ "live": {
+  "http_200": 200,
+  "byte_identical": 1,
+  "date_and_number_match": 200,
+  "numbers_all_present": 200
+ }
+}

@@ -146,6 +146,20 @@ def q(eid, ts, price="99.5", inst="X"):
 class TestIntraday:
     NOW = datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc)
 
+    def test_missing_and_malformed_quotes_rejected(self):
+        p = IntradayProcessor(True, now=lambda: self.NOW)
+        t = self.NOW - timedelta(seconds=1)
+        bad = [IntradayQuote("TEST", "X", "a", t),  # no price and no yield
+               IntradayQuote("TEST", "X", "b", t, price=Decimal("99"), bid=Decimal("99.2"), ask=Decimal("99.1")),  # crossed
+               IntradayQuote("TEST", "X", "c", t.replace(tzinfo=None), price=Decimal("99")),  # naive timestamp
+               IntradayQuote("TEST", "X", "d", t, yield_=Decimal("0.75"))]  # yield out of range
+        out = p.process(bad)
+        assert sorted((o.quote.event_id, o.status) for o in out) == [(e, "INVALID") for e in "abcd"]
+        assert p.stats.accepted == 0
+        # found in the audit: one naive timestamp in a batch used to raise TypeError for the whole batch
+        mixed = p.process([q("e", t), bad[2]])
+        assert {(o.quote.event_id, o.status) for o in mixed} == {("e", "ACCEPTED"), ("c", "INVALID")}
+
     def test_duplicates_ordering_validation(self):
         stored, revalued = [], []
         p = IntradayProcessor(True, persist=lambda qq, f: stored.append((qq.event_id, f)), revalue=lambda qq: revalued.append(qq.event_id),

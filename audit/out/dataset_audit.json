@@ -1,0 +1,5525 @@
+{
+ "summary": {
+  "audit_date": "2026-12-03",
+  "documents": 200,
+  "documents_by_category": {
+   "TBILL_RESULT": 51,
+   "GSEC_NOTICE": 50,
+   "TBILL_NOTICE": 50,
+   "GSEC_RESULT": 49
+  },
+  "documents_with_problems": 0,
+  "sha256_verified": 200,
+  "document_date_range": [
+   "2025-12-01",
+   "2026-12-02"
+  ],
+  "future_dated_documents": [],
+  "observations": {
+   "checked": 2250
+  },
+  "observation_dates": {
+   "min": "2025-12-03",
+   "max": "2026-12-02",
+   "max_settlement": "2026-12-03",
+   "after_audit_date": 0,
+   "settlement_after_audit_date": 0
+  },
+  "bonds": 119,
+  "bonds_with_problems": 0,
+  "yield_cross_check": {
+   "n": 244,
+   "max_abs_bp": 0.00504601,
+   "over_0.5bp": 0
+  },
+  "failed_quality_checks": {
+   "settlement_date": 6,
+   "missing_value": 36,
+   "outlier_vs_previous": 2
+  },
+  "live": null
+ },
+ "documents": [
+  {
+   "prid": 64103,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-12-02",
+   "source_identifier": "2026-2027/1625",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64103",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-12-02",
+   "document_number": "2026-2027/1625",
+   "retrieved_at": "2026-12-03T10:00:56.871800+00:00"
+  },
+  {
+   "prid": 64083,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-11-30",
+   "source_identifier": "2026-2027/1605",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64083",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-30",
+   "document_number": "2026-2027/1605",
+   "retrieved_at": "2026-12-03T10:01:02.812685+00:00"
+  },
+  {
+   "prid": 64058,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-11-27",
+   "source_identifier": "2026-2027/1580",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64058",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-27",
+   "document_number": "2026-2027/1580",
+   "retrieved_at": "2026-12-03T10:01:04.142231+00:00"
+  },
+  {
+   "prid": 64056,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-11-27",
+   "source_identifier": "2026-2027/1578",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64056",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-27",
+   "document_number": "2026-2027/1578",
+   "retrieved_at": "2026-12-03T10:01:07.242596+00:00"
+  },
+  {
+   "prid": 64040,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-11-25",
+   "source_identifier": "2026-2027/1562",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64040",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-25",
+   "document_number": "2026-2027/1562",
+   "retrieved_at": "2026-12-03T10:01:08.395662+00:00"
+  },
+  {
+   "prid": 64029,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-11-23",
+   "source_identifier": "2026-2027/1551",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64029",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-23",
+   "document_number": "2026-2027/1551",
+   "retrieved_at": "2026-12-03T10:01:10.257300+00:00"
+  },
+  {
+   "prid": 64014,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-11-20",
+   "source_identifier": "2026-2027/1536",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64014",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-20",
+   "document_number": "2026-2027/1536",
+   "retrieved_at": "2026-12-03T10:01:12.617338+00:00"
+  },
+  {
+   "prid": 64012,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-11-20",
+   "source_identifier": "2026-2027/1534",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64012",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-20",
+   "document_number": "2026-2027/1534",
+   "retrieved_at": "2026-12-03T10:01:14.235376+00:00"
+  },
+  {
+   "prid": 63995,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-11-18",
+   "source_identifier": "2026-2027/1517",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63995",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-18",
+   "document_number": "2026-2027/1517",
+   "retrieved_at": "2026-12-03T10:01:16.353309+00:00"
+  },
+  {
+   "prid": 63983,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-11-16",
+   "source_identifier": "2026-2027/1505",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63983",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-16",
+   "document_number": "2026-2027/1505",
+   "retrieved_at": "2026-12-03T10:01:18.241845+00:00"
+  },
+  {
+   "prid": 63975,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-11-13",
+   "source_identifier": "2026-2027/1497",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63975",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-13",
+   "document_number": "2026-2027/1497",
+   "retrieved_at": "2026-12-03T10:01:20.046626+00:00"
+  },
+  {
+   "prid": 63970,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-11-13",
+   "source_identifier": "2026-2027/1492",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63970",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-13",
+   "document_number": "2026-2027/1492",
+   "retrieved_at": "2026-12-03T10:01:22.671290+00:00"
+  },
+  {
+   "prid": 63956,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-11-11",
+   "source_identifier": "2026-2027/1478",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63956",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-11",
+   "document_number": "2026-2027/1478",
+   "retrieved_at": "2026-12-03T10:01:24.324349+00:00"
+  },
+  {
+   "prid": 63952,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-11-09",
+   "source_identifier": "2026-2027/1474",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63952",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-09",
+   "document_number": "2026-2027/1474",
+   "retrieved_at": "2026-12-03T10:01:26.395647+00:00"
+  },
+  {
+   "prid": 63942,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-11-06",
+   "source_identifier": "2026-2027/1464",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63942",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-06",
+   "document_number": "2026-2027/1464",
+   "retrieved_at": "2026-12-03T10:01:28.004306+00:00"
+  },
+  {
+   "prid": 63937,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-11-06",
+   "source_identifier": "2026-2027/1459",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63937",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-06",
+   "document_number": "2026-2027/1459",
+   "retrieved_at": "2026-12-03T10:01:30.238239+00:00"
+  },
+  {
+   "prid": 63918,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-11-04",
+   "source_identifier": "2026-2027/1440",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63918",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-04",
+   "document_number": "2026-2027/1440",
+   "retrieved_at": "2026-12-03T10:01:32.165174+00:00"
+  },
+  {
+   "prid": 63902,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-11-02",
+   "source_identifier": "2026-2027/1424",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63902",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-11-02",
+   "document_number": "2026-2027/1424",
+   "retrieved_at": "2026-12-03T10:01:34.258042+00:00"
+  },
+  {
+   "prid": 63895,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-10-30",
+   "source_identifier": "2026-2027/1417",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63895",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-30",
+   "document_number": "2026-2027/1417",
+   "retrieved_at": "2026-12-03T10:01:40.527362+00:00"
+  },
+  {
+   "prid": 63889,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-10-30",
+   "source_identifier": "2026-2027/1411",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63889",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-30",
+   "document_number": "2026-2027/1411",
+   "retrieved_at": "2026-12-03T10:01:42.344045+00:00"
+  },
+  {
+   "prid": 63877,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-10-28",
+   "source_identifier": "2026-2027/1399",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63877",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-28",
+   "document_number": "2026-2027/1399",
+   "retrieved_at": "2026-12-03T10:01:44.303949+00:00"
+  },
+  {
+   "prid": 63868,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-10-26",
+   "source_identifier": "2026-2027/1390",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63868",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-26",
+   "document_number": "2026-2027/1390",
+   "retrieved_at": "2026-12-03T10:01:46.465047+00:00"
+  },
+  {
+   "prid": 63857,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-10-23",
+   "source_identifier": "2026-2027/1379",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63857",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-23",
+   "document_number": "2026-2027/1379",
+   "retrieved_at": "2026-12-03T10:01:48.564657+00:00"
+  },
+  {
+   "prid": 63853,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-10-23",
+   "source_identifier": "2026-2027/1375",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63853",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-23",
+   "document_number": "2026-2027/1375",
+   "retrieved_at": "2026-12-03T10:01:50.731513+00:00"
+  },
+  {
+   "prid": 63838,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-10-21",
+   "source_identifier": "2026-2027/1360",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63838",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-21",
+   "document_number": "2026-2027/1360",
+   "retrieved_at": "2026-12-03T10:01:52.761932+00:00"
+  },
+  {
+   "prid": 63832,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-10-19",
+   "source_identifier": "2026-2027/1354",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63832",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-19",
+   "document_number": "2026-2027/1354",
+   "retrieved_at": "2026-12-03T10:01:54.260259+00:00"
+  },
+  {
+   "prid": 63821,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-10-16",
+   "source_identifier": "2026-2027/1343",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63821",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-16",
+   "document_number": "2026-2027/1343",
+   "retrieved_at": "2026-12-03T10:01:56.948711+00:00"
+  },
+  {
+   "prid": 63818,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-10-16",
+   "source_identifier": "2026-2027/1340",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63818",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-16",
+   "document_number": "2026-2027/1340",
+   "retrieved_at": "2026-12-03T10:01:59.246544+00:00"
+  },
+  {
+   "prid": 63804,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-10-14",
+   "source_identifier": "2026-2027/1326",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63804",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-14",
+   "document_number": "2026-2027/1326",
+   "retrieved_at": "2026-12-03T10:02:00.747164+00:00"
+  },
+  {
+   "prid": 63792,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-10-12",
+   "source_identifier": "2026-2027/1314",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63792",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-12",
+   "document_number": "2026-2027/1314",
+   "retrieved_at": "2026-12-03T10:02:02.307671+00:00"
+  },
+  {
+   "prid": 63778,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-10-09",
+   "source_identifier": "2026-2027/1300",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63778",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-09",
+   "document_number": "2026-2027/1300",
+   "retrieved_at": "2026-12-03T10:02:04.159613+00:00"
+  },
+  {
+   "prid": 63775,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-10-09",
+   "source_identifier": "2026-2027/1297",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63775",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-09",
+   "document_number": "2026-2027/1297",
+   "retrieved_at": "2026-12-03T10:02:06.989116+00:00"
+  },
+  {
+   "prid": 63747,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-10-07",
+   "source_identifier": "2026-2027/1269",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63747",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-07",
+   "document_number": "2026-2027/1269",
+   "retrieved_at": "2026-12-03T10:02:08.795369+00:00"
+  },
+  {
+   "prid": 63730,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-10-05",
+   "source_identifier": "2026-2027/1252",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63730",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-05",
+   "document_number": "2026-2027/1252",
+   "retrieved_at": "2026-12-03T10:02:10.253806+00:00"
+  },
+  {
+   "prid": 63712,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-10-01",
+   "source_identifier": "2026-2027/1234",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63712",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-01",
+   "document_number": "2026-2027/1234",
+   "retrieved_at": "2026-12-03T10:02:12.070153+00:00"
+  },
+  {
+   "prid": 63709,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-10-01",
+   "source_identifier": "2026-2027/1231",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63709",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-10-01",
+   "document_number": "2026-2027/1231",
+   "retrieved_at": "2026-12-03T10:02:14.195751+00:00"
+  },
+  {
+   "prid": 63696,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-09-30",
+   "source_identifier": "2026-2027/1218",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63696",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-30",
+   "document_number": "2026-2027/1218",
+   "retrieved_at": "2026-12-03T10:02:20.942719+00:00"
+  },
+  {
+   "prid": 63681,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-09-28",
+   "source_identifier": "2026-2027/1203",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63681",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-28",
+   "document_number": "2026-2027/1203",
+   "retrieved_at": "2026-12-03T10:02:22.369521+00:00"
+  },
+  {
+   "prid": 63671,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-09-25",
+   "source_identifier": "2026-2027/1193",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63671",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-25",
+   "document_number": "2026-2027/1193",
+   "retrieved_at": "2026-12-03T10:02:24.201547+00:00"
+  },
+  {
+   "prid": 63665,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-09-25",
+   "source_identifier": "2026-2027/1187",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63665",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-25",
+   "document_number": "2026-2027/1187",
+   "retrieved_at": "2026-12-03T10:02:26.199347+00:00"
+  },
+  {
+   "prid": 63650,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-09-23",
+   "source_identifier": "2026-2027/1172",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63650",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-23",
+   "document_number": "2026-2027/1172",
+   "retrieved_at": "2026-12-03T10:02:28.434488+00:00"
+  },
+  {
+   "prid": 63639,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-09-21",
+   "source_identifier": "2026-2027/1161",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63639",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-21",
+   "document_number": "2026-2027/1161",
+   "retrieved_at": "2026-12-03T10:02:30.403672+00:00"
+  },
+  {
+   "prid": 63626,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-09-18",
+   "source_identifier": "2026-2027/1148",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63626",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-18",
+   "document_number": "2026-2027/1148",
+   "retrieved_at": "2026-12-03T10:02:32.141225+00:00"
+  },
+  {
+   "prid": 63622,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-09-18",
+   "source_identifier": "2026-2027/1144",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63622",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-18",
+   "document_number": "2026-2027/1144",
+   "retrieved_at": "2026-12-03T10:02:34.465843+00:00"
+  },
+  {
+   "prid": 63603,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-09-16",
+   "source_identifier": "2026-2027/1125",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63603",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-16",
+   "document_number": "2026-2027/1125",
+   "retrieved_at": "2026-12-03T10:02:36.741874+00:00"
+  },
+  {
+   "prid": 63585,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-09-11",
+   "source_identifier": "2026-2027/1107",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63585",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-11",
+   "document_number": "2026-2027/1107",
+   "retrieved_at": "2026-12-03T10:02:38.422428+00:00"
+  },
+  {
+   "prid": 63579,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-09-11",
+   "source_identifier": "2026-2027/1101",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63579",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-11",
+   "document_number": "2026-2027/1101",
+   "retrieved_at": "2026-12-03T10:02:40.449060+00:00"
+  },
+  {
+   "prid": 63567,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-09-10",
+   "source_identifier": "2026-2027/1089",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63567",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-10",
+   "document_number": "2026-2027/1089",
+   "retrieved_at": "2026-12-03T10:02:43.048506+00:00"
+  },
+  {
+   "prid": 63555,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-09-09",
+   "source_identifier": "2026-2027/1077",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63555",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-09",
+   "document_number": "2026-2027/1077",
+   "retrieved_at": "2026-12-03T10:02:44.323621+00:00"
+  },
+  {
+   "prid": 63539,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-09-07",
+   "source_identifier": "2026-2027/1061",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63539",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-07",
+   "document_number": "2026-2027/1061",
+   "retrieved_at": "2026-12-03T10:02:46.404476+00:00"
+  },
+  {
+   "prid": 63524,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-09-04",
+   "source_identifier": "2026-2027/1046",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63524",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-04",
+   "document_number": "2026-2027/1046",
+   "retrieved_at": "2026-12-03T10:02:48.876281+00:00"
+  },
+  {
+   "prid": 63517,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-09-04",
+   "source_identifier": "2026-2027/1039",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63517",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-04",
+   "document_number": "2026-2027/1039",
+   "retrieved_at": "2026-12-03T10:02:50.347335+00:00"
+  },
+  {
+   "prid": 63501,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-09-02",
+   "source_identifier": "2026-2027/1023",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63501",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-09-02",
+   "document_number": "2026-2027/1023",
+   "retrieved_at": "2026-12-03T10:02:52.563162+00:00"
+  },
+  {
+   "prid": 63484,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-08-31",
+   "source_identifier": "2026-2027/1006",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63484",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-31",
+   "document_number": "2026-2027/1006",
+   "retrieved_at": "2026-12-03T10:02:58.250746+00:00"
+  },
+  {
+   "prid": 63465,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-08-28",
+   "source_identifier": "2026-2027/987",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63465",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-28",
+   "document_number": "2026-2027/987",
+   "retrieved_at": "2026-12-03T10:03:00.454950+00:00"
+  },
+  {
+   "prid": 63461,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-08-28",
+   "source_identifier": "2026-2027/983",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63461",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-28",
+   "document_number": "2026-2027/983",
+   "retrieved_at": "2026-12-03T10:03:02.771482+00:00"
+  },
+  {
+   "prid": 63451,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-08-27",
+   "source_identifier": "2026-2027/973",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63451",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-27",
+   "document_number": "2026-2027/973",
+   "retrieved_at": "2026-12-03T10:03:04.850003+00:00"
+  },
+  {
+   "prid": 63437,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-08-24",
+   "source_identifier": "2026-2027/959",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63437",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-24",
+   "document_number": "2026-2027/959",
+   "retrieved_at": "2026-12-03T10:03:07.527222+00:00"
+  },
+  {
+   "prid": 63423,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-08-21",
+   "source_identifier": "2026-2027/945",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63423",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-21",
+   "document_number": "2026-2027/945",
+   "retrieved_at": "2026-12-03T10:03:08.246450+00:00"
+  },
+  {
+   "prid": 63418,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-08-21",
+   "source_identifier": "2026-2027/940",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63418",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-21",
+   "document_number": "2026-2027/940",
+   "retrieved_at": "2026-12-03T10:03:10.388421+00:00"
+  },
+  {
+   "prid": 63402,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-08-19",
+   "source_identifier": "2026-2027/924",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63402",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-19",
+   "document_number": "2026-2027/924",
+   "retrieved_at": "2026-12-03T10:03:12.173157+00:00"
+  },
+  {
+   "prid": 63389,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-08-17",
+   "source_identifier": "2026-2027/911",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63389",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-17",
+   "document_number": "2026-2027/911",
+   "retrieved_at": "2026-12-03T10:03:14.736186+00:00"
+  },
+  {
+   "prid": 63377,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-08-14",
+   "source_identifier": "2026-2027/899",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63377",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-14",
+   "document_number": "2026-2027/899",
+   "retrieved_at": "2026-12-03T10:03:16.212551+00:00"
+  },
+  {
+   "prid": 63369,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-08-14",
+   "source_identifier": "2026-2027/891",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63369",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-14",
+   "document_number": "2026-2027/891",
+   "retrieved_at": "2026-12-03T10:03:18.367563+00:00"
+  },
+  {
+   "prid": 63353,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-08-12",
+   "source_identifier": "2026-2027/875",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63353",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-12",
+   "document_number": "2026-2027/875",
+   "retrieved_at": "2026-12-03T10:03:20.661302+00:00"
+  },
+  {
+   "prid": 63330,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-08-10",
+   "source_identifier": "2026-2027/852",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63330",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-10",
+   "document_number": "2026-2027/852",
+   "retrieved_at": "2026-12-03T10:03:22.391934+00:00"
+  },
+  {
+   "prid": 63320,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-08-07",
+   "source_identifier": "2026-2027/842",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63320",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-07",
+   "document_number": "2026-2027/842",
+   "retrieved_at": "2026-12-03T10:03:24.175524+00:00"
+  },
+  {
+   "prid": 63311,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-08-07",
+   "source_identifier": "2026-2027/833",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63311",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-07",
+   "document_number": "2026-2027/833",
+   "retrieved_at": "2026-12-03T10:03:26.312221+00:00"
+  },
+  {
+   "prid": 63291,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-08-05",
+   "source_identifier": "2026-2027/813",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63291",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-05",
+   "document_number": "2026-2027/813",
+   "retrieved_at": "2026-12-03T10:03:29.227642+00:00"
+  },
+  {
+   "prid": 63278,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-08-03",
+   "source_identifier": "2026-2027/800",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63278",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-08-03",
+   "document_number": "2026-2027/800",
+   "retrieved_at": "2026-12-03T10:03:30.921320+00:00"
+  },
+  {
+   "prid": 63269,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-07-31",
+   "source_identifier": "2026-2027/791",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63269",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-31",
+   "document_number": "2026-2027/791",
+   "retrieved_at": "2026-12-03T10:03:37.068924+00:00"
+  },
+  {
+   "prid": 63264,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-07-31",
+   "source_identifier": "2026-2027/786",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63264",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-31",
+   "document_number": "2026-2027/786",
+   "retrieved_at": "2026-12-03T10:03:38.230403+00:00"
+  },
+  {
+   "prid": 63255,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-07-29",
+   "source_identifier": "2026-2027/777",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63255",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-29",
+   "document_number": "2026-2027/777",
+   "retrieved_at": "2026-12-03T10:03:40.498567+00:00"
+  },
+  {
+   "prid": 63245,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-07-27",
+   "source_identifier": "2026-2027/767",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63245",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-27",
+   "document_number": "2026-2027/767",
+   "retrieved_at": "2026-12-03T10:03:42.264738+00:00"
+  },
+  {
+   "prid": 63230,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-07-24",
+   "source_identifier": "2026-2027/752",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63230",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-24",
+   "document_number": "2026-2027/752",
+   "retrieved_at": "2026-12-03T10:03:44.136964+00:00"
+  },
+  {
+   "prid": 63227,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-07-24",
+   "source_identifier": "2026-2027/749",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63227",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-24",
+   "document_number": "2026-2027/749",
+   "retrieved_at": "2026-12-03T10:03:46.483426+00:00"
+  },
+  {
+   "prid": 63211,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-07-22",
+   "source_identifier": "2026-2027/733",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63211",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-22",
+   "document_number": "2026-2027/733",
+   "retrieved_at": "2026-12-03T10:03:48.484298+00:00"
+  },
+  {
+   "prid": 63197,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-07-20",
+   "source_identifier": "2026-2027/719",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63197",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-20",
+   "document_number": "2026-2027/719",
+   "retrieved_at": "2026-12-03T10:03:51.081887+00:00"
+  },
+  {
+   "prid": 63182,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-07-17",
+   "source_identifier": "2026-2027/704",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63182",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-17",
+   "document_number": "2026-2027/704",
+   "retrieved_at": "2026-12-03T10:03:52.476035+00:00"
+  },
+  {
+   "prid": 63174,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-07-17",
+   "source_identifier": "2026-2027/696",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63174",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-17",
+   "document_number": "2026-2027/696",
+   "retrieved_at": "2026-12-03T10:03:54.286310+00:00"
+  },
+  {
+   "prid": 63150,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-07-15",
+   "source_identifier": "2026-2027/672",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63150",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-15",
+   "document_number": "2026-2027/672",
+   "retrieved_at": "2026-12-03T10:03:57.044650+00:00"
+  },
+  {
+   "prid": 63138,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-07-13",
+   "source_identifier": "2026-2027/660",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63138",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-13",
+   "document_number": "2026-2027/660",
+   "retrieved_at": "2026-12-03T10:03:58.235147+00:00"
+  },
+  {
+   "prid": 63123,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-07-10",
+   "source_identifier": "2026-2027/645",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63123",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-10",
+   "document_number": "2026-2027/645",
+   "retrieved_at": "2026-12-03T10:04:01.593935+00:00"
+  },
+  {
+   "prid": 63121,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-07-10",
+   "source_identifier": "2026-2027/643",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63121",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-10",
+   "document_number": "2026-2027/643",
+   "retrieved_at": "2026-12-03T10:04:02.474782+00:00"
+  },
+  {
+   "prid": 63107,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-07-08",
+   "source_identifier": "2026-2027/629",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63107",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-08",
+   "document_number": "2026-2027/629",
+   "retrieved_at": "2026-12-03T10:04:04.447421+00:00"
+  },
+  {
+   "prid": 63094,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-07-06",
+   "source_identifier": "2026-2027/616",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63094",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-06",
+   "document_number": "2026-2027/616",
+   "retrieved_at": "2026-12-03T10:04:06.926376+00:00"
+  },
+  {
+   "prid": 63086,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-07-03",
+   "source_identifier": "2026-2027/608",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63086",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-03",
+   "document_number": "2026-2027/608",
+   "retrieved_at": "2026-12-03T10:04:08.968315+00:00"
+  },
+  {
+   "prid": 63079,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-07-03",
+   "source_identifier": "2026-2027/601",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63079",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-03",
+   "document_number": "2026-2027/601",
+   "retrieved_at": "2026-12-03T10:04:10.390423+00:00"
+  },
+  {
+   "prid": 63062,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-07-01",
+   "source_identifier": "2026-2027/584",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63062",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-07-01",
+   "document_number": "2026-2027/584",
+   "retrieved_at": "2026-12-03T10:04:12.656820+00:00"
+  },
+  {
+   "prid": 63042,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-06-29",
+   "source_identifier": "2026-2027/564",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63042",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-29",
+   "document_number": "2026-2027/564",
+   "retrieved_at": "2026-12-03T10:04:18.660067+00:00"
+  },
+  {
+   "prid": 63026,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-06-25",
+   "source_identifier": "2026-2027/548",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63026",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-25",
+   "document_number": "2026-2027/548",
+   "retrieved_at": "2026-12-03T10:04:20.557732+00:00"
+  },
+  {
+   "prid": 63017,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-06-25",
+   "source_identifier": "2026-2027/539",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63017",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-25",
+   "document_number": "2026-2027/539",
+   "retrieved_at": "2026-12-03T10:04:22.660373+00:00"
+  },
+  {
+   "prid": 63005,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-06-24",
+   "source_identifier": "2026-2027/527",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63005",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-24",
+   "document_number": "2026-2027/527",
+   "retrieved_at": "2026-12-03T10:04:24.706536+00:00"
+  },
+  {
+   "prid": 62993,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-06-22",
+   "source_identifier": "2026-2027/515",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62993",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-22",
+   "document_number": "2026-2027/515",
+   "retrieved_at": "2026-12-03T10:04:26.607917+00:00"
+  },
+  {
+   "prid": 62978,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-06-19",
+   "source_identifier": "2026-2027/500",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62978",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-19",
+   "document_number": "2026-2027/500",
+   "retrieved_at": "2026-12-03T10:04:28.409623+00:00"
+  },
+  {
+   "prid": 62973,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-06-19",
+   "source_identifier": "2026-2027/495",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62973",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-19",
+   "document_number": "2026-2027/495",
+   "retrieved_at": "2026-12-03T10:04:30.722321+00:00"
+  },
+  {
+   "prid": 62953,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-06-17",
+   "source_identifier": "2026-2027/475",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62953",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-17",
+   "document_number": "2026-2027/475",
+   "retrieved_at": "2026-12-03T10:04:32.348134+00:00"
+  },
+  {
+   "prid": 62936,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-06-15",
+   "source_identifier": "2026-2027/458",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62936",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-15",
+   "document_number": "2026-2027/458",
+   "retrieved_at": "2026-12-03T10:04:34.920981+00:00"
+  },
+  {
+   "prid": 62927,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-06-12",
+   "source_identifier": "2026-2027/449",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62927",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-12",
+   "document_number": "2026-2027/449",
+   "retrieved_at": "2026-12-03T10:04:36.245592+00:00"
+  },
+  {
+   "prid": 62920,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-06-12",
+   "source_identifier": "2026-2027/442",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62920",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-12",
+   "document_number": "2026-2027/442",
+   "retrieved_at": "2026-12-03T10:04:38.392899+00:00"
+  },
+  {
+   "prid": 62902,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-06-10",
+   "source_identifier": "2026-2027/424",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62902",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-10",
+   "document_number": "2026-2027/424",
+   "retrieved_at": "2026-12-03T10:04:40.669321+00:00"
+  },
+  {
+   "prid": 62893,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-06-08",
+   "source_identifier": "2026-2027/414",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62893",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-08",
+   "document_number": "2026-2027/414",
+   "retrieved_at": "2026-12-03T10:04:42.264707+00:00"
+  },
+  {
+   "prid": 62873,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-06-05",
+   "source_identifier": "2026-2027/394",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62873",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-05",
+   "document_number": "2026-2027/394",
+   "retrieved_at": "2026-12-03T10:04:44.073049+00:00"
+  },
+  {
+   "prid": 62868,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-06-05",
+   "source_identifier": "2026-2027/390",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62868",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-05",
+   "document_number": "2026-2027/390",
+   "retrieved_at": "2026-12-03T10:04:46.336548+00:00"
+  },
+  {
+   "prid": 62856,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-06-03",
+   "source_identifier": "2026-2027/378",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62856",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-03",
+   "document_number": "2026-2027/378",
+   "retrieved_at": "2026-12-03T10:04:48.513669+00:00"
+  },
+  {
+   "prid": 62844,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-06-01",
+   "source_identifier": "2026-2027/366",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62844",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-06-01",
+   "document_number": "2026-2027/366",
+   "retrieved_at": "2026-12-03T10:04:51.044174+00:00"
+  },
+  {
+   "prid": 62837,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-05-29",
+   "source_identifier": "2026-2027/359",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62837",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-29",
+   "document_number": "2026-2027/359",
+   "retrieved_at": "2026-12-03T10:04:57.677210+00:00"
+  },
+  {
+   "prid": 62824,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-05-29",
+   "source_identifier": "2026-2027/346",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62824",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-29",
+   "document_number": "2026-2027/346",
+   "retrieved_at": "2026-12-03T10:04:59.434736+00:00"
+  },
+  {
+   "prid": 62813,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-05-27",
+   "source_identifier": "2026-2027/335",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62813",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-27",
+   "document_number": "2026-2027/335",
+   "retrieved_at": "2026-12-03T10:05:01.016670+00:00"
+  },
+  {
+   "prid": 62805,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-05-25",
+   "source_identifier": "2026-2027/327",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62805",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-25",
+   "document_number": "2026-2027/327",
+   "retrieved_at": "2026-12-03T10:05:02.715394+00:00"
+  },
+  {
+   "prid": 62791,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-05-22",
+   "source_identifier": "2026-2027/313",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62791",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-22",
+   "document_number": "2026-2027/313",
+   "retrieved_at": "2026-12-03T10:05:04.344465+00:00"
+  },
+  {
+   "prid": 62788,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-05-22",
+   "source_identifier": "2026-2027/310",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62788",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-22",
+   "document_number": "2026-2027/310",
+   "retrieved_at": "2026-12-03T10:05:07.256921+00:00"
+  },
+  {
+   "prid": 62773,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-05-20",
+   "source_identifier": "2026-2027/295",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62773",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-20",
+   "document_number": "2026-2027/295",
+   "retrieved_at": "2026-12-03T10:05:09.282179+00:00"
+  },
+  {
+   "prid": 62760,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-05-18",
+   "source_identifier": "2026-2027/282",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62760",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-18",
+   "document_number": "2026-2027/282",
+   "retrieved_at": "2026-12-03T10:05:10.544241+00:00"
+  },
+  {
+   "prid": 62747,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-05-15",
+   "source_identifier": "2026-2027/269",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62747",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-15",
+   "document_number": "2026-2027/269",
+   "retrieved_at": "2026-12-03T10:05:12.455262+00:00"
+  },
+  {
+   "prid": 62743,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-05-15",
+   "source_identifier": "2026-2027/265",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62743",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-15",
+   "document_number": "2026-2027/265",
+   "retrieved_at": "2026-12-03T10:05:14.537233+00:00"
+  },
+  {
+   "prid": 62729,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-05-13",
+   "source_identifier": "2026-2027/251",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62729",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-13",
+   "document_number": "2026-2027/251",
+   "retrieved_at": "2026-12-03T10:05:16.374481+00:00"
+  },
+  {
+   "prid": 62718,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-05-11",
+   "source_identifier": "2026-2027/240",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62718",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-11",
+   "document_number": "2026-2027/240",
+   "retrieved_at": "2026-12-03T10:05:18.626908+00:00"
+  },
+  {
+   "prid": 62706,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-05-08",
+   "source_identifier": "2026-2027/228",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62706",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-08",
+   "document_number": "2026-2027/228",
+   "retrieved_at": "2026-12-03T10:05:20.250374+00:00"
+  },
+  {
+   "prid": 62701,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-05-08",
+   "source_identifier": "2026-2027/223",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62701",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-08",
+   "document_number": "2026-2027/223",
+   "retrieved_at": "2026-12-03T10:05:23.746260+00:00"
+  },
+  {
+   "prid": 62689,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-05-06",
+   "source_identifier": "2026-2027/211",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62689",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-06",
+   "document_number": "2026-2027/211",
+   "retrieved_at": "2026-12-03T10:05:24.879986+00:00"
+  },
+  {
+   "prid": 62679,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-05-04",
+   "source_identifier": "2026-2027/201",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62679",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-05-04",
+   "document_number": "2026-2027/201",
+   "retrieved_at": "2026-12-03T10:05:26.403618+00:00"
+  },
+  {
+   "prid": 62661,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-04-30",
+   "source_identifier": "2026-2027/183",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62661",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-30",
+   "document_number": "2026-2027/183",
+   "retrieved_at": "2026-12-03T10:05:33.575274+00:00"
+  },
+  {
+   "prid": 62659,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-04-30",
+   "source_identifier": "2026-2027/181",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62659",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-30",
+   "document_number": "2026-2027/181",
+   "retrieved_at": "2026-12-03T10:05:34.484183+00:00"
+  },
+  {
+   "prid": 62644,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-04-29",
+   "source_identifier": "2026-2027/166",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62644",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-29",
+   "document_number": "2026-2027/166",
+   "retrieved_at": "2026-12-03T10:05:36.705979+00:00"
+  },
+  {
+   "prid": 62633,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-04-27",
+   "source_identifier": "2026-2027/155",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62633",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-27",
+   "document_number": "2026-2027/155",
+   "retrieved_at": "2026-12-03T10:05:38.795253+00:00"
+  },
+  {
+   "prid": 62622,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-04-24",
+   "source_identifier": "2026-2027/144",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62622",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-24",
+   "document_number": "2026-2027/144",
+   "retrieved_at": "2026-12-03T10:05:40.324243+00:00"
+  },
+  {
+   "prid": 62614,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-04-24",
+   "source_identifier": "2026-2027/136",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62614",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-24",
+   "document_number": "2026-2027/136",
+   "retrieved_at": "2026-12-03T10:05:42.446968+00:00"
+  },
+  {
+   "prid": 62598,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-04-22",
+   "source_identifier": "2026-2027/120",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62598",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-22",
+   "document_number": "2026-2027/120",
+   "retrieved_at": "2026-12-03T10:05:44.398868+00:00"
+  },
+  {
+   "prid": 62589,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-04-20",
+   "source_identifier": "2026-2027/111",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62589",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-20",
+   "document_number": "2026-2027/111",
+   "retrieved_at": "2026-12-03T10:05:46.564792+00:00"
+  },
+  {
+   "prid": 62577,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-04-17",
+   "source_identifier": "2026-2027/100",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62577",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-17",
+   "document_number": "2026-2027/100",
+   "retrieved_at": "2026-12-03T10:05:49.023190+00:00"
+  },
+  {
+   "prid": 62576,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-04-17",
+   "source_identifier": "2026-2027/98",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62576",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-17",
+   "document_number": "2026-2027/98",
+   "retrieved_at": "2026-12-03T10:05:50.669834+00:00"
+  },
+  {
+   "prid": 62564,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-04-15",
+   "source_identifier": "2026-2027/86",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62564",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-15",
+   "document_number": "2026-2027/86",
+   "retrieved_at": "2026-12-03T10:05:52.520858+00:00"
+  },
+  {
+   "prid": 62558,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-04-13",
+   "source_identifier": "2026-2027/79",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62558",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-13",
+   "document_number": "2026-2027/79",
+   "retrieved_at": "2026-12-03T10:05:54.517797+00:00"
+  },
+  {
+   "prid": 62546,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-04-10",
+   "source_identifier": "2026-2027/68",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62546",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-10",
+   "document_number": "2026-2027/68",
+   "retrieved_at": "2026-12-03T10:05:56.736748+00:00"
+  },
+  {
+   "prid": 62540,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-04-10",
+   "source_identifier": "2026-2027/62",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62540",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-10",
+   "document_number": "2026-2027/62",
+   "retrieved_at": "2026-12-03T10:05:58.586605+00:00"
+  },
+  {
+   "prid": 62520,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-04-08",
+   "source_identifier": "2026-2027/42",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62520",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-08",
+   "document_number": "2026-2027/42",
+   "retrieved_at": "2026-12-03T10:06:00.357829+00:00"
+  },
+  {
+   "prid": 62507,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-04-06",
+   "source_identifier": "2026-2027/29",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62507",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-06",
+   "document_number": "2026-2027/29",
+   "retrieved_at": "2026-12-03T10:06:02.545950+00:00"
+  },
+  {
+   "prid": 62495,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-04-02",
+   "source_identifier": "2026-2027/17",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62495",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-02",
+   "document_number": "2026-2027/17",
+   "retrieved_at": "2026-12-03T10:06:04.527170+00:00"
+  },
+  {
+   "prid": 62491,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-04-02",
+   "source_identifier": "2026-2027/13",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62491",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-04-02",
+   "document_number": "2026-2027/13",
+   "retrieved_at": "2026-12-03T10:06:06.348635+00:00"
+  },
+  {
+   "prid": 62459,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-03-28",
+   "source_identifier": "2025-2026/2343",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62459",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-28",
+   "document_number": "2025-2026/2343",
+   "retrieved_at": "2026-12-03T10:06:12.735664+00:00"
+  },
+  {
+   "prid": 62440,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-03-25",
+   "source_identifier": "2025-2026/2324",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62440",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-25",
+   "document_number": "2025-2026/2324",
+   "retrieved_at": "2026-12-03T10:06:14.385805+00:00"
+  },
+  {
+   "prid": 62411,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-03-20",
+   "source_identifier": "2025-2026/2295",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62411",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-20",
+   "document_number": "2025-2026/2295",
+   "retrieved_at": "2026-12-03T10:06:16.536276+00:00"
+  },
+  {
+   "prid": 62402,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-03-18",
+   "source_identifier": "2025-2026/2286",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62402",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-18",
+   "document_number": "2025-2026/2286",
+   "retrieved_at": "2026-12-03T10:06:18.643794+00:00"
+  },
+  {
+   "prid": 62380,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-03-13",
+   "source_identifier": "2025-2026/2264",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62380",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-13",
+   "document_number": "2025-2026/2264",
+   "retrieved_at": "2026-12-03T10:06:20.606226+00:00"
+  },
+  {
+   "prid": 62363,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-03-11",
+   "source_identifier": "2025-2026/2247",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62363",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-11",
+   "document_number": "2025-2026/2247",
+   "retrieved_at": "2026-12-03T10:06:22.484214+00:00"
+  },
+  {
+   "prid": 62342,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-03-06",
+   "source_identifier": "2025-2026/2226",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62342",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-06",
+   "document_number": "2025-2026/2226",
+   "retrieved_at": "2026-12-03T10:06:24.409995+00:00"
+  },
+  {
+   "prid": 62338,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-03-06",
+   "source_identifier": "2025-2026/2222",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62338",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-06",
+   "document_number": "2025-2026/2222",
+   "retrieved_at": "2026-12-03T10:06:26.822377+00:00"
+  },
+  {
+   "prid": 62325,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-03-04",
+   "source_identifier": "2025-2026/2209",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62325",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-04",
+   "document_number": "2025-2026/2209",
+   "retrieved_at": "2026-12-03T10:06:28.517780+00:00"
+  },
+  {
+   "prid": 62319,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-03-02",
+   "source_identifier": "2025-2026/2203",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62319",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-03-02",
+   "document_number": "2025-2026/2203",
+   "retrieved_at": "2026-12-03T10:06:30.478503+00:00"
+  },
+  {
+   "prid": 62306,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-02-27",
+   "source_identifier": "2025-2026/2190",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62306",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-27",
+   "document_number": "2025-2026/2190",
+   "retrieved_at": "2026-12-03T10:06:36.844695+00:00"
+  },
+  {
+   "prid": 62300,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-02-27",
+   "source_identifier": "2025-2026/2184",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62300",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-27",
+   "document_number": "2025-2026/2184",
+   "retrieved_at": "2026-12-03T10:06:38.286646+00:00"
+  },
+  {
+   "prid": 62281,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-02-25",
+   "source_identifier": "2025-2026/2165",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62281",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-25",
+   "document_number": "2025-2026/2165",
+   "retrieved_at": "2026-12-03T10:06:40.408317+00:00"
+  },
+  {
+   "prid": 62275,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-02-23",
+   "source_identifier": "2025-2026/2159",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62275",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-23",
+   "document_number": "2025-2026/2159",
+   "retrieved_at": "2026-12-03T10:06:42.357579+00:00"
+  },
+  {
+   "prid": 62263,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-02-20",
+   "source_identifier": "2025-2026/2147",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62263",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-20",
+   "document_number": "2025-2026/2147",
+   "retrieved_at": "2026-12-03T10:06:44.732148+00:00"
+  },
+  {
+   "prid": 62259,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-02-20",
+   "source_identifier": "2025-2026/2143",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62259",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-20",
+   "document_number": "2025-2026/2143",
+   "retrieved_at": "2026-12-03T10:06:47.160156+00:00"
+  },
+  {
+   "prid": 62252,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-02-18",
+   "source_identifier": "2025-2026/2136",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62252",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-18",
+   "document_number": "2025-2026/2136",
+   "retrieved_at": "2026-12-03T10:06:48.589471+00:00"
+  },
+  {
+   "prid": 62242,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-02-16",
+   "source_identifier": "2025-2026/2126",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62242",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-16",
+   "document_number": "2025-2026/2126",
+   "retrieved_at": "2026-12-03T10:06:50.450386+00:00"
+  },
+  {
+   "prid": 62226,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-02-13",
+   "source_identifier": "2025-2026/2110",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62226",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-13",
+   "document_number": "2025-2026/2110",
+   "retrieved_at": "2026-12-03T10:06:52.578320+00:00"
+  },
+  {
+   "prid": 62223,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-02-13",
+   "source_identifier": "2025-2026/2107",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62223",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-13",
+   "document_number": "2025-2026/2107",
+   "retrieved_at": "2026-12-03T10:06:54.342305+00:00"
+  },
+  {
+   "prid": 62205,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-02-11",
+   "source_identifier": "2025-2026/2089",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62205",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-11",
+   "document_number": "2025-2026/2089",
+   "retrieved_at": "2026-12-03T10:06:56.276102+00:00"
+  },
+  {
+   "prid": 62192,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-02-09",
+   "source_identifier": "2025-2026/2076",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62192",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-09",
+   "document_number": "2025-2026/2076",
+   "retrieved_at": "2026-12-03T10:06:58.639050+00:00"
+  },
+  {
+   "prid": 62179,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-02-06",
+   "source_identifier": "2025-2026/2063",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62179",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-06",
+   "document_number": "2025-2026/2063",
+   "retrieved_at": "2026-12-03T10:07:00.483582+00:00"
+  },
+  {
+   "prid": 62174,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-02-06",
+   "source_identifier": "2025-2026/2058",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62174",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-06",
+   "document_number": "2025-2026/2058",
+   "retrieved_at": "2026-12-03T10:07:02.970395+00:00"
+  },
+  {
+   "prid": 62157,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-02-04",
+   "source_identifier": "2025-2026/2041",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62157",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-04",
+   "document_number": "2025-2026/2041",
+   "retrieved_at": "2026-12-03T10:07:05.166679+00:00"
+  },
+  {
+   "prid": 62148,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-02-02",
+   "source_identifier": "2025-2026/2032",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62148",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-02-02",
+   "document_number": "2025-2026/2032",
+   "retrieved_at": "2026-12-03T10:07:06.433088+00:00"
+  },
+  {
+   "prid": 62140,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-01-30",
+   "source_identifier": "2025-2026/2024",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62140",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-30",
+   "document_number": "2025-2026/2024",
+   "retrieved_at": "2026-12-03T10:07:12.761414+00:00"
+  },
+  {
+   "prid": 62134,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-01-30",
+   "source_identifier": "2025-2026/2018",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62134",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-30",
+   "document_number": "2025-2026/2018",
+   "retrieved_at": "2026-12-03T10:07:14.688184+00:00"
+  },
+  {
+   "prid": 62121,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-01-28",
+   "source_identifier": "2025-2026/2005",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62121",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-28",
+   "document_number": "2025-2026/2005",
+   "retrieved_at": "2026-12-03T10:07:16.641121+00:00"
+  },
+  {
+   "prid": 62102,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-01-23",
+   "source_identifier": "2025-2026/1986",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62102",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-23",
+   "document_number": "2025-2026/1986",
+   "retrieved_at": "2026-12-03T10:07:18.439504+00:00"
+  },
+  {
+   "prid": 62101,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-01-23",
+   "source_identifier": "2025-2026/1985",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62101",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-23",
+   "document_number": "2025-2026/1985",
+   "retrieved_at": "2026-12-03T10:07:20.485555+00:00"
+  },
+  {
+   "prid": 62096,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-01-23",
+   "source_identifier": "2025-2026/1980",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62096",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-23",
+   "document_number": "2025-2026/1980",
+   "retrieved_at": "2026-12-03T10:07:22.617465+00:00"
+  },
+  {
+   "prid": 62076,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-01-21",
+   "source_identifier": "2025-2026/1960",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62076",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-21",
+   "document_number": "2025-2026/1960",
+   "retrieved_at": "2026-12-03T10:07:24.368674+00:00"
+  },
+  {
+   "prid": 62065,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-01-19",
+   "source_identifier": "2025-2026/1949",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62065",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-19",
+   "document_number": "2025-2026/1949",
+   "retrieved_at": "2026-12-03T10:07:26.695491+00:00"
+  },
+  {
+   "prid": 62054,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-01-16",
+   "source_identifier": "2025-2026/1938",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62054",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-16",
+   "document_number": "2025-2026/1938",
+   "retrieved_at": "2026-12-03T10:07:28.314988+00:00"
+  },
+  {
+   "prid": 62051,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-01-16",
+   "source_identifier": "2025-2026/1935",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62051",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-16",
+   "document_number": "2025-2026/1935",
+   "retrieved_at": "2026-12-03T10:07:30.528217+00:00"
+  },
+  {
+   "prid": 62036,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-01-14",
+   "source_identifier": "2025-2026/1920",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62036",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-14",
+   "document_number": "2025-2026/1920",
+   "retrieved_at": "2026-12-03T10:07:32.527609+00:00"
+  },
+  {
+   "prid": 62022,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-01-12",
+   "source_identifier": "2025-2026/1906",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62022",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-12",
+   "document_number": "2025-2026/1906",
+   "retrieved_at": "2026-12-03T10:07:34.744524+00:00"
+  },
+  {
+   "prid": 62010,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-01-09",
+   "source_identifier": "2025-2026/1894",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62010",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-09",
+   "document_number": "2025-2026/1894",
+   "retrieved_at": "2026-12-03T10:07:36.490630+00:00"
+  },
+  {
+   "prid": 62008,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-01-09",
+   "source_identifier": "2025-2026/1892",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62008",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-09",
+   "document_number": "2025-2026/1892",
+   "retrieved_at": "2026-12-03T10:07:38.484885+00:00"
+  },
+  {
+   "prid": 61987,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2026-01-07",
+   "source_identifier": "2025-2026/1871",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61987",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-07",
+   "document_number": "2025-2026/1871",
+   "retrieved_at": "2026-12-03T10:07:40.677712+00:00"
+  },
+  {
+   "prid": 61971,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2026-01-05",
+   "source_identifier": "2025-2026/1855",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61971",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-05",
+   "document_number": "2025-2026/1855",
+   "retrieved_at": "2026-12-03T10:07:43.188026+00:00"
+  },
+  {
+   "prid": 61952,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2026-01-02",
+   "source_identifier": "2025-2026/1836",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61952",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-02",
+   "document_number": "2025-2026/1836",
+   "retrieved_at": "2026-12-03T10:07:45.376697+00:00"
+  },
+  {
+   "prid": 61949,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2026-01-02",
+   "source_identifier": "2025-2026/1833",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61949",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2026-01-02",
+   "document_number": "2025-2026/1833",
+   "retrieved_at": "2026-12-03T10:07:46.404284+00:00"
+  },
+  {
+   "prid": 61909,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2025-12-29",
+   "source_identifier": "2025-2026/1793",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61909",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-29",
+   "document_number": "2025-2026/1793",
+   "retrieved_at": "2026-12-03T10:07:52.778719+00:00"
+  },
+  {
+   "prid": 61895,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2025-12-26",
+   "source_identifier": "2025-2026/1779",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61895",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-26",
+   "document_number": "2025-2026/1779",
+   "retrieved_at": "2026-12-03T10:07:54.711025+00:00"
+  },
+  {
+   "prid": 61882,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2025-12-24",
+   "source_identifier": "2025-2026/1766",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61882",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-24",
+   "document_number": "2025-2026/1766",
+   "retrieved_at": "2026-12-03T10:07:56.632564+00:00"
+  },
+  {
+   "prid": 61865,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2025-12-22",
+   "source_identifier": "2025-2026/1749",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61865",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-22",
+   "document_number": "2025-2026/1749",
+   "retrieved_at": "2026-12-03T10:07:58.782379+00:00"
+  },
+  {
+   "prid": 61857,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2025-12-19",
+   "source_identifier": "2025-2026/1741",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61857",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-19",
+   "document_number": "2025-2026/1741",
+   "retrieved_at": "2026-12-03T10:08:00.467098+00:00"
+  },
+  {
+   "prid": 61853,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2025-12-19",
+   "source_identifier": "2025-2026/1737",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61853",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-19",
+   "document_number": "2025-2026/1737",
+   "retrieved_at": "2026-12-03T10:08:03.032287+00:00"
+  },
+  {
+   "prid": 61836,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2025-12-17",
+   "source_identifier": "2025-2026/1720",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61836",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-17",
+   "document_number": "2025-2026/1720",
+   "retrieved_at": "2026-12-03T10:08:04.707724+00:00"
+  },
+  {
+   "prid": 61820,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2025-12-15",
+   "source_identifier": "2025-2026/1704",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61820",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-15",
+   "document_number": "2025-2026/1704",
+   "retrieved_at": "2026-12-03T10:08:06.411214+00:00"
+  },
+  {
+   "prid": 61809,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2025-12-12",
+   "source_identifier": "2025-2026/1693",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61809",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-12",
+   "document_number": "2025-2026/1693",
+   "retrieved_at": "2026-12-03T10:08:08.464659+00:00"
+  },
+  {
+   "prid": 61806,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2025-12-12",
+   "source_identifier": "2025-2026/1690",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61806",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-12",
+   "document_number": "2025-2026/1690",
+   "retrieved_at": "2026-12-03T10:08:10.525823+00:00"
+  },
+  {
+   "prid": 61788,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2025-12-10",
+   "source_identifier": "2025-2026/1672",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61788",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-10",
+   "document_number": "2025-2026/1672",
+   "retrieved_at": "2026-12-03T10:08:12.467297+00:00"
+  },
+  {
+   "prid": 61778,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2025-12-08",
+   "source_identifier": "2025-2026/1662",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61778",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-08",
+   "document_number": "2025-2026/1662",
+   "retrieved_at": "2026-12-03T10:08:14.967596+00:00"
+  },
+  {
+   "prid": 61760,
+   "category": "TBILL_NOTICE",
+   "manifest_published": "2025-12-05",
+   "source_identifier": "2025-2026/1643",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61760",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-05",
+   "document_number": "2025-2026/1643",
+   "retrieved_at": "2026-12-03T10:08:16.359260+00:00"
+  },
+  {
+   "prid": 61755,
+   "category": "GSEC_RESULT",
+   "manifest_published": "2025-12-05",
+   "source_identifier": "2025-2026/1639",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61755",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-05",
+   "document_number": "2025-2026/1639",
+   "retrieved_at": "2026-12-03T10:08:18.497217+00:00"
+  },
+  {
+   "prid": 61734,
+   "category": "TBILL_RESULT",
+   "manifest_published": "2025-12-03",
+   "source_identifier": "2025-2026/1618",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61734",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-03",
+   "document_number": "2025-2026/1618",
+   "retrieved_at": "2026-12-03T10:08:20.605169+00:00"
+  },
+  {
+   "prid": 61720,
+   "category": "GSEC_NOTICE",
+   "manifest_published": "2025-12-01",
+   "source_identifier": "2025-2026/1604",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61720",
+   "problems": [],
+   "sha256_ok": true,
+   "document_date": "2025-12-01",
+   "document_number": "2025-2026/1604",
+   "retrieved_at": "2026-12-03T10:08:22.576000+00:00"
+  }
+ ],
+ "observations": [],
+ "bonds": [
+  {
+   "code": "6.48% GS 2035",
+   "type": "FIXED",
+   "coupon": "0.06480000",
+   "maturity": "2035-10-06",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-03-12",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-03-12",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-06-11",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-06-11",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-10",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-10",
+   "problems": []
+  },
+  {
+   "code": "6.68% GS 2040",
+   "type": "FIXED",
+   "coupon": "0.06680000",
+   "maturity": "2040-07-07",
+   "problems": []
+  },
+  {
+   "code": "6.90% GS 2065",
+   "type": "FIXED",
+   "coupon": "0.06900000",
+   "maturity": "2065-04-15",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-03-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-03-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-06-18",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-06-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-17",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-17",
+   "problems": []
+  },
+  {
+   "code": "6.01% GS 2030",
+   "type": "FIXED",
+   "coupon": "0.06010000",
+   "maturity": "2030-07-21",
+   "problems": []
+  },
+  {
+   "code": "7.09% GS 2074",
+   "type": "FIXED",
+   "coupon": "0.07090000",
+   "maturity": "2074-11-25",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-03-27",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-03-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-06-26",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-06-26",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-25",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-25",
+   "problems": []
+  },
+  {
+   "code": "5.91% GS 2028",
+   "type": "FIXED",
+   "coupon": "0.05910000",
+   "maturity": "2028-06-30",
+   "problems": []
+  },
+  {
+   "code": "6.28% GS 2032",
+   "type": "FIXED",
+   "coupon": "0.06280000",
+   "maturity": "2032-07-14",
+   "problems": []
+  },
+  {
+   "code": "7.24% GS 2055",
+   "type": "FIXED",
+   "coupon": "0.07240000",
+   "maturity": "2055-08-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-04-09",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-04-09",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-07-09",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-07-09",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-01-07",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-01-07",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-04-17",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-04-17",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-07-17",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-07-17",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-01-15",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-01-15",
+   "problems": []
+  },
+  {
+   "code": "7.43% GS 2076",
+   "type": "FIXED",
+   "coupon": "0.07430000",
+   "maturity": "2076-01-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-04-23",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-04-23",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-07-23",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-07-23",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-01-21",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-01-21",
+   "problems": []
+  },
+  {
+   "code": "6.03% GS 2029",
+   "type": "FIXED",
+   "coupon": "0.06030000",
+   "maturity": "2029-01-27",
+   "problems": []
+  },
+  {
+   "code": "6.68% GS 2033",
+   "type": "FIXED",
+   "coupon": "0.06680000",
+   "maturity": "2033-01-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-04-30",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-04-30",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-07-30",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-07-30",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-01-28",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-01-28",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-05-07",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-05-07",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-06",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-06",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-04",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-04",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-05-14",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-05-14",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-13",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-13",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-11",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-11",
+   "problems": []
+  },
+  {
+   "code": "6.36% GS 2031",
+   "type": "FIXED",
+   "coupon": "0.06360000",
+   "maturity": "2031-02-16",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-05-22",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-05-22",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-21",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-21",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-05-28",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-05-28",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-27",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-25",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-25",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-06-04",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-06-04",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-09-03",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-09-03",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-03-04",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-03-04",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-09-10",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-09-10",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-03-11",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-03-11",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-06-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-06-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-09-18",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-09-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-03-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-03-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-10-08",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-10-08",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-04-08",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-04-08",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-07-16",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-07-16",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-10-15",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-10-15",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-04-15",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-04-15",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-10-22",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-10-22",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-04-22",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-04-22",
+   "problems": []
+  },
+  {
+   "code": "7.50% GOI SGrB 2056",
+   "type": "FIXED",
+   "coupon": "0.07500000",
+   "maturity": "2056-04-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-10-29",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-10-29",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-04-29",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-04-29",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-11-05",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-11-05",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-05-06",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-05-06",
+   "problems": []
+  },
+  {
+   "code": "6.94% GS 2036",
+   "type": "FIXED",
+   "coupon": "0.06940000",
+   "maturity": "2036-05-11",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-11-12",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-11-12",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-05-13",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-05-13",
+   "problems": []
+  },
+  {
+   "code": "7.71% GS 2066",
+   "type": "FIXED",
+   "coupon": "0.07710000",
+   "maturity": "2066-05-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-20",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-20",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-11-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-11-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-05-20",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-05-20",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-08-28",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-08-28",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-11-27",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-11-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-05-28",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-05-28",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-06-10",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-06-10",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-09-17",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-09-17",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-06-17",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-06-17",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-09-24",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-09-24",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-24",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-24",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-06-24",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-06-24",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-10-01",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-10-01",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-31",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-31",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-07-01",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-07-01",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-07-08",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-07-08",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-01-14",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-01-14",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-07-15",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-07-15",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-07-22",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-07-22",
+   "problems": []
+  },
+  {
+   "code": "7.06% GS 2041",
+   "type": "FIXED",
+   "coupon": "0.07060000",
+   "maturity": "2041-07-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-07-29",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-07-29",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-08-05",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-08-05",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-08-12",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-08-12",
+   "problems": []
+  },
+  {
+   "code": "6.20% GS 2029",
+   "type": "FIXED",
+   "coupon": "0.06200000",
+   "maturity": "2029-08-17",
+   "problems": []
+  },
+  {
+   "code": "6.57% GS 2033",
+   "type": "FIXED",
+   "coupon": "0.06570000",
+   "maturity": "2033-08-17",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-18",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-08-19",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-08-19",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-02-26",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-02-26",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-08-27",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-08-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2026-12-03",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2026-12-03",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-09-02",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-09-02",
+   "problems": []
+  },
+  {
+   "code": "6.53% GS 2031",
+   "type": "FIXED",
+   "coupon": "0.06530000",
+   "maturity": "2031-09-07",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-09-09",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-09-09",
+   "problems": []
+  },
+  {
+   "code": "7.63% GS 2056",
+   "type": "FIXED",
+   "coupon": "0.07630000",
+   "maturity": "2056-09-15",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-03-18",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-03-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-09-16",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-09-16",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-03-25",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-03-25",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-09-23",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-09-23",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-04-01",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-04-01",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-09-30",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-09-30",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-10-07",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-10-07",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-10-14",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-10-14",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-10-28",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-10-28",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-11-04",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-11-04",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-11-11",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-11-11",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-11-18",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-11-18",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-05-27",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-05-27",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-11-25",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-11-25",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-06-03",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-06-03",
+   "problems": []
+  },
+  {
+   "code": "T-Bill 2027-12-02",
+   "type": "TBILL",
+   "coupon": "0E-8",
+   "maturity": "2027-12-02",
+   "problems": []
+  }
+ ],
+ "rejections": [
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "outlier_vs_previous",
+   "severity": "WARNING",
+   "subject": "6.53% GS 2031 @ 2026-10-23",
+   "message": "change +82.9bp over 49d vs limit 77bp"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-11-04",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-11-04",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "settlement_date",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2025-12-03",
+   "message": "settlement date not found in matching auction notice"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-03-25",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-06-03",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "91-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "364-Day @ 2026-10-21",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "outlier_vs_previous",
+   "severity": "WARNING",
+   "subject": "6.53% GS 2031 @ 2026-10-23",
+   "message": "change +82.9bp over 49d vs limit 77bp"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-11-04",
+   "message": "AUCTION_CUTOFF_PRICE missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  },
+  {
+   "check": "missing_value",
+   "severity": "ERROR",
+   "subject": "182-Day @ 2026-11-04",
+   "message": "AUCTION_CUTOFF_YIELD missing or not numeric in source (source shows 'blank': no competitive bids accepted / not applicable)"
+  }
+ ],
+ "cross_check": [
+  {
+   "security": "6.48% GS 2035",
+   "auction": "2025-12-05",
+   "settlement": "2025-12-08",
+   "price": "99.93",
+   "published_yield_pct": "(YTM: 6.4881%)",
+   "diff_bp": 0.00214127
+  },
+  {
+   "security": "T-Bill 2026-03-12",
+   "auction": "2025-12-10",
+   "settlement": "2025-12-11",
+   "price": "98.7031",
+   "published_yield_pct": "(YTM: 5.2702%)",
+   "diff_bp": 8.836e-05
+  },
+  {
+   "security": "T-Bill 2026-06-11",
+   "auction": "2025-12-10",
+   "settlement": "2025-12-11",
+   "price": "97.3409",
+   "published_yield_pct": "(YTM: 5.4785%)",
+   "diff_bp": -0.00110611
+  },
+  {
+   "security": "T-Bill 2026-12-10",
+   "auction": "2025-12-10",
+   "settlement": "2025-12-11",
+   "price": "94.8048",
+   "published_yield_pct": "(YTM: 5.4949%)",
+   "diff_bp": 0.004596
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2025-12-12",
+   "settlement": "2025-12-15",
+   "price": "96.88",
+   "published_yield_pct": "(YTM: 7.0250%)",
+   "diff_bp": -0.00270944
+  },
+  {
+   "security": "6.90% GS 2065",
+   "auction": "2025-12-12",
+   "settlement": "2025-12-15",
+   "price": "93.21",
+   "published_yield_pct": "(YTM: 7.4340%)",
+   "diff_bp": -0.00253961
+  },
+  {
+   "security": "T-Bill 2026-03-19",
+   "auction": "2025-12-17",
+   "settlement": "2025-12-18",
+   "price": "98.7012",
+   "published_yield_pct": "(YTM: 5.2780%)",
+   "diff_bp": 0.00234966
+  },
+  {
+   "security": "T-Bill 2026-06-18",
+   "auction": "2025-12-17",
+   "settlement": "2025-12-18",
+   "price": "97.3326",
+   "published_yield_pct": "(YTM: 5.4961%)",
+   "diff_bp": -0.00421078
+  },
+  {
+   "security": "T-Bill 2026-12-17",
+   "auction": "2025-12-17",
+   "settlement": "2025-12-18",
+   "price": "94.7963",
+   "published_yield_pct": "(YTM: 5.5044%)",
+   "diff_bp": 0.00298977
+  },
+  {
+   "security": "6.01% GS 2030",
+   "auction": "2025-12-19",
+   "settlement": "2025-12-22",
+   "price": "98.65",
+   "published_yield_pct": "(YTM: 6.3527%)",
+   "diff_bp": -0.00196986
+  },
+  {
+   "security": "7.09% GS 2074",
+   "auction": "2025-12-19",
+   "settlement": "2025-12-22",
+   "price": "96.30",
+   "published_yield_pct": "(YTM: 7.3702%)",
+   "diff_bp": 0.00196703
+  },
+  {
+   "security": "T-Bill 2026-03-27",
+   "auction": "2025-12-24",
+   "settlement": "2025-12-26",
+   "price": "98.7061",
+   "published_yield_pct": "(YTM: 5.2579%)",
+   "diff_bp": -0.00499975
+  },
+  {
+   "security": "T-Bill 2026-06-26",
+   "auction": "2025-12-24",
+   "settlement": "2025-12-26",
+   "price": "97.3423",
+   "published_yield_pct": "(YTM: 5.4755%)",
+   "diff_bp": 0.00257963
+  },
+  {
+   "security": "T-Bill 2026-12-25",
+   "auction": "2025-12-24",
+   "settlement": "2025-12-26",
+   "price": "94.7656",
+   "published_yield_pct": "(YTM: 5.5387%)",
+   "diff_bp": -0.00021816
+  },
+  {
+   "security": "5.91% GS 2028",
+   "auction": "2025-12-26",
+   "settlement": "2025-12-29",
+   "price": "100.18",
+   "published_yield_pct": "(YTM: 5.8316%)",
+   "diff_bp": -0.00403701
+  },
+  {
+   "security": "6.28% GS 2032",
+   "auction": "2025-12-26",
+   "settlement": "2025-12-29",
+   "price": "98.40",
+   "published_yield_pct": "(YTM: 6.5842%)",
+   "diff_bp": 0.00296103
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2025-12-26",
+   "settlement": "2025-12-29",
+   "price": "99.16",
+   "published_yield_pct": "(YTM: 7.3086%)",
+   "diff_bp": 0.00262274
+  },
+  {
+   "security": "6.48% GS 2035",
+   "auction": "2026-01-02",
+   "settlement": "2026-01-05",
+   "price": "99.03",
+   "published_yield_pct": "(YTM: 6.6147%)",
+   "diff_bp": -0.00078049
+  },
+  {
+   "security": "T-Bill 2026-04-09",
+   "auction": "2026-01-07",
+   "settlement": "2026-01-08",
+   "price": "98.6932",
+   "published_yield_pct": "(YTM: 5.3110%)",
+   "diff_bp": -0.00358813
+  },
+  {
+   "security": "T-Bill 2026-07-09",
+   "auction": "2026-01-07",
+   "settlement": "2026-01-08",
+   "price": "97.3132",
+   "published_yield_pct": "(YTM: 5.5371%)",
+   "diff_bp": 0.00343634
+  },
+  {
+   "security": "T-Bill 2027-01-07",
+   "auction": "2026-01-07",
+   "settlement": "2026-01-08",
+   "price": "94.7280",
+   "published_yield_pct": "(YTM: 5.5807%)",
+   "diff_bp": -0.00020897
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-01-09",
+   "settlement": "2026-01-12",
+   "price": "96.23",
+   "published_yield_pct": "(YTM: 7.1007%)",
+   "diff_bp": -0.00108782
+  },
+  {
+   "security": "6.90% GS 2065",
+   "auction": "2026-01-09",
+   "settlement": "2026-01-12",
+   "price": "93.18",
+   "published_yield_pct": "(YTM: 7.4365%)",
+   "diff_bp": 0.00297035
+  },
+  {
+   "security": "T-Bill 2026-04-17",
+   "auction": "2026-01-14",
+   "settlement": "2026-01-16",
+   "price": "98.6850",
+   "published_yield_pct": "(YTM: 5.3447%)",
+   "diff_bp": 0.00337989
+  },
+  {
+   "security": "T-Bill 2026-07-17",
+   "auction": "2026-01-14",
+   "settlement": "2026-01-16",
+   "price": "97.2853",
+   "published_yield_pct": "(YTM: 5.5962%)",
+   "diff_bp": 0.00369793
+  },
+  {
+   "security": "T-Bill 2027-01-15",
+   "auction": "2026-01-14",
+   "settlement": "2026-01-16",
+   "price": "94.6859",
+   "published_yield_pct": "(YTM: 5.6278%)",
+   "diff_bp": -0.00358072
+  },
+  {
+   "security": "6.01% GS 2030",
+   "auction": "2026-01-16",
+   "settlement": "2026-01-19",
+   "price": "98.21",
+   "published_yield_pct": "(YTM: 6.4743%)",
+   "diff_bp": -0.00403757
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-01-16",
+   "settlement": "2026-01-19",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 7.4300%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "T-Bill 2026-04-23",
+   "auction": "2026-01-21",
+   "settlement": "2026-01-22",
+   "price": "98.6500",
+   "published_yield_pct": "(YTM: 5.4889%)",
+   "diff_bp": 0.00357981
+  },
+  {
+   "security": "T-Bill 2026-07-23",
+   "auction": "2026-01-21",
+   "settlement": "2026-01-22",
+   "price": "97.2539",
+   "published_yield_pct": "(YTM: 5.6628%)",
+   "diff_bp": -0.00055398
+  },
+  {
+   "security": "T-Bill 2027-01-21",
+   "auction": "2026-01-21",
+   "settlement": "2026-01-22",
+   "price": "94.6035",
+   "published_yield_pct": "(YTM: 5.7200%)",
+   "diff_bp": 0.00056546
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-01-23",
+   "settlement": "2026-01-27",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.0300%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-01-23",
+   "settlement": "2026-01-27",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.6800%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-01-23",
+   "settlement": "2026-01-27",
+   "price": "97.78",
+   "published_yield_pct": "(YTM: 7.4259%)",
+   "diff_bp": -0.00119262
+  },
+  {
+   "security": "T-Bill 2026-04-30",
+   "auction": "2026-01-28",
+   "settlement": "2026-01-29",
+   "price": "98.6474",
+   "published_yield_pct": "(YTM: 5.4997%)",
+   "diff_bp": -0.00479704
+  },
+  {
+   "security": "T-Bill 2026-07-30",
+   "auction": "2026-01-28",
+   "settlement": "2026-01-29",
+   "price": "97.2461",
+   "published_yield_pct": "(YTM: 5.6793%)",
+   "diff_bp": 0.00345118
+  },
+  {
+   "security": "T-Bill 2027-01-28",
+   "auction": "2026-01-28",
+   "settlement": "2026-01-29",
+   "price": "94.5865",
+   "published_yield_pct": "(YTM: 5.7391%)",
+   "diff_bp": -0.00439479
+  },
+  {
+   "security": "6.48% GS 2035",
+   "auction": "2026-01-30",
+   "settlement": "2026-02-02",
+   "price": "98.28",
+   "published_yield_pct": "(YTM: 6.7229%)",
+   "diff_bp": -0.0009268
+  },
+  {
+   "security": "T-Bill 2026-05-07",
+   "auction": "2026-02-04",
+   "settlement": "2026-02-05",
+   "price": "98.6850",
+   "published_yield_pct": "(YTM: 5.3447%)",
+   "diff_bp": 0.00337989
+  },
+  {
+   "security": "T-Bill 2026-08-06",
+   "auction": "2026-02-04",
+   "settlement": "2026-02-05",
+   "price": "97.2848",
+   "published_yield_pct": "(YTM: 5.5973%)",
+   "diff_bp": -0.00035248
+  },
+  {
+   "security": "T-Bill 2027-02-04",
+   "auction": "2026-02-04",
+   "settlement": "2026-02-05",
+   "price": "94.6683",
+   "published_yield_pct": "(YTM: 5.6475%)",
+   "diff_bp": -0.00472334
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-02-06",
+   "settlement": "2026-02-09",
+   "price": "95.67",
+   "published_yield_pct": "(YTM: 7.1658%)",
+   "diff_bp": -0.0014699
+  },
+  {
+   "security": "6.90% GS 2065",
+   "auction": "2026-02-06",
+   "settlement": "2026-02-09",
+   "price": "92.53",
+   "published_yield_pct": "(YTM: 7.4917%)",
+   "diff_bp": -0.00248981
+  },
+  {
+   "security": "T-Bill 2026-05-14",
+   "auction": "2026-02-11",
+   "settlement": "2026-02-12",
+   "price": "98.6910",
+   "published_yield_pct": "(YTM: 5.3200%)",
+   "diff_bp": 0.0023726
+  },
+  {
+   "security": "T-Bill 2026-08-13",
+   "auction": "2026-02-11",
+   "settlement": "2026-02-12",
+   "price": "97.3033",
+   "published_yield_pct": "(YTM: 5.5581%)",
+   "diff_bp": 0.00023798
+  },
+  {
+   "security": "T-Bill 2027-02-11",
+   "auction": "2026-02-11",
+   "settlement": "2026-02-12",
+   "price": "94.7018",
+   "published_yield_pct": "(YTM: 5.6100%)",
+   "diff_bp": -0.00163518
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-02-13",
+   "settlement": "2026-02-16",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.3600%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-02-13",
+   "settlement": "2026-02-16",
+   "price": "99.31",
+   "published_yield_pct": "(YTM: 7.4823%)",
+   "diff_bp": 0.00162804
+  },
+  {
+   "security": "T-Bill 2026-05-22",
+   "auction": "2026-02-18",
+   "settlement": "2026-02-20",
+   "price": "98.6916",
+   "published_yield_pct": "(YTM: 5.3176%)",
+   "diff_bp": -0.00471161
+  },
+  {
+   "security": "T-Bill 2026-08-21",
+   "auction": "2026-02-18",
+   "settlement": "2026-02-20",
+   "price": "97.3137",
+   "published_yield_pct": "(YTM: 5.5361%)",
+   "diff_bp": -0.00245141
+  },
+  {
+   "security": "T-Bill 2027-02-19",
+   "auction": "2026-02-18",
+   "settlement": "2026-02-20",
+   "price": "94.711",
+   "published_yield_pct": "(YTM: 5.5997%)",
+   "diff_bp": -0.00017392
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-02-20",
+   "settlement": "2026-02-23",
+   "price": "100.16",
+   "published_yield_pct": "(YTM: 5.9676%)",
+   "diff_bp": -0.00307478
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-02-20",
+   "settlement": "2026-02-23",
+   "price": "99.84",
+   "published_yield_pct": "(YTM: 6.7080%)",
+   "diff_bp": 0.00144593
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-02-20",
+   "settlement": "2026-02-23",
+   "price": "97.06",
+   "published_yield_pct": "(YTM: 7.4885%)",
+   "diff_bp": -0.00397469
+  },
+  {
+   "security": "T-Bill 2026-05-28",
+   "auction": "2026-02-25",
+   "settlement": "2026-02-26",
+   "price": "98.6959",
+   "published_yield_pct": "(YTM: 5.2998%)",
+   "diff_bp": 0.00460617
+  },
+  {
+   "security": "T-Bill 2026-08-27",
+   "auction": "2026-02-25",
+   "settlement": "2026-02-26",
+   "price": "97.3262",
+   "published_yield_pct": "(YTM: 5.5096%)",
+   "diff_bp": 0.0007083
+  },
+  {
+   "security": "T-Bill 2027-02-25",
+   "auction": "2026-02-25",
+   "settlement": "2026-02-26",
+   "price": "94.7230",
+   "published_yield_pct": "(YTM: 5.5863%)",
+   "diff_bp": -0.00144593
+  },
+  {
+   "security": "6.48% GS 2035",
+   "auction": "2026-02-27",
+   "settlement": "2026-03-02",
+   "price": "98.36",
+   "published_yield_pct": "(YTM: 6.7134%)",
+   "diff_bp": 0.00334514
+  },
+  {
+   "security": "T-Bill 2026-06-04",
+   "auction": "2026-03-04",
+   "settlement": "2026-03-05",
+   "price": "98.6928",
+   "published_yield_pct": "(YTM: 5.3126%)",
+   "diff_bp": 0.00112899
+  },
+  {
+   "security": "T-Bill 2026-09-03",
+   "auction": "2026-03-04",
+   "settlement": "2026-03-05",
+   "price": "97.3142",
+   "published_yield_pct": "(YTM: 5.5350%)",
+   "diff_bp": 0.00166192
+  },
+  {
+   "security": "T-Bill 2027-03-04",
+   "auction": "2026-03-04",
+   "settlement": "2026-03-05",
+   "price": "94.7107",
+   "published_yield_pct": "(YTM: 5.6000%)",
+   "diff_bp": 0.00336223
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-03-06",
+   "settlement": "2026-03-09",
+   "price": "96.38",
+   "published_yield_pct": "(YTM: 7.0848%)",
+   "diff_bp": 0.00446844
+  },
+  {
+   "security": "6.90% GS 2065",
+   "auction": "2026-03-06",
+   "settlement": "2026-03-09",
+   "price": "92.51",
+   "published_yield_pct": "(YTM: 7.4940%)",
+   "diff_bp": -0.00058178
+  },
+  {
+   "security": "T-Bill 2026-06-11",
+   "auction": "2026-03-11",
+   "settlement": "2026-03-12",
+   "price": "98.6917",
+   "published_yield_pct": "(YTM: 5.3171%)",
+   "diff_bp": 0.00410798
+  },
+  {
+   "security": "T-Bill 2026-09-10",
+   "auction": "2026-03-11",
+   "settlement": "2026-03-12",
+   "price": "97.3120",
+   "published_yield_pct": "(YTM: 5.5397%)",
+   "diff_bp": -0.0024286
+  },
+  {
+   "security": "T-Bill 2027-03-11",
+   "auction": "2026-03-11",
+   "settlement": "2026-03-12",
+   "price": "94.6709",
+   "published_yield_pct": "(YTM: 5.6445%)",
+   "diff_bp": 0.00437665
+  },
+  {
+   "security": "T-Bill 2026-06-19",
+   "auction": "2026-03-18",
+   "settlement": "2026-03-20",
+   "price": "98.6891",
+   "published_yield_pct": "(YTM: 5.3278%)",
+   "diff_bp": 0.00482573
+  },
+  {
+   "security": "T-Bill 2026-09-18",
+   "auction": "2026-03-18",
+   "settlement": "2026-03-20",
+   "price": "97.3128",
+   "published_yield_pct": "(YTM: 5.5380%)",
+   "diff_bp": -0.00185267
+  },
+  {
+   "security": "T-Bill 2027-03-19",
+   "auction": "2026-03-18",
+   "settlement": "2026-03-20",
+   "price": "94.6705",
+   "published_yield_pct": "(YTM: 5.6450%)",
+   "diff_bp": -0.00087054
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-04-02",
+   "settlement": "2026-04-06",
+   "price": "92.63",
+   "published_yield_pct": "(YTM: 7.5303%)",
+   "diff_bp": 0.00235666
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-04-02",
+   "settlement": "2026-04-06",
+   "price": "94.38",
+   "published_yield_pct": "(YTM: 7.8812%)",
+   "diff_bp": -0.00468908
+  },
+  {
+   "security": "T-Bill 2026-07-09",
+   "auction": "2026-04-08",
+   "settlement": "2026-04-09",
+   "price": "98.6943",
+   "published_yield_pct": "(YTM: 5.3064%)",
+   "diff_bp": 0.00344665
+  },
+  {
+   "security": "T-Bill 2026-10-08",
+   "auction": "2026-04-08",
+   "settlement": "2026-04-09",
+   "price": "97.3166",
+   "published_yield_pct": "(YTM: 5.5299%)",
+   "diff_bp": 0.00342107
+  },
+  {
+   "security": "T-Bill 2027-04-08",
+   "auction": "2026-04-08",
+   "settlement": "2026-04-09",
+   "price": "94.6859",
+   "published_yield_pct": "(YTM: 5.6278%)",
+   "diff_bp": -0.00358072
+  },
+  {
+   "security": "6.48% GS 2035",
+   "auction": "2026-04-10",
+   "settlement": "2026-04-13",
+   "price": "96.67",
+   "published_yield_pct": "(YTM: 6.9655%)",
+   "diff_bp": -0.00392655
+  },
+  {
+   "security": "T-Bill 2026-07-16",
+   "auction": "2026-04-15",
+   "settlement": "2026-04-16",
+   "price": "98.7178",
+   "published_yield_pct": "(YTM: 5.2097%)",
+   "diff_bp": -0.00112611
+  },
+  {
+   "security": "T-Bill 2026-10-15",
+   "auction": "2026-04-15",
+   "settlement": "2026-04-16",
+   "price": "97.3412",
+   "published_yield_pct": "(YTM: 5.4779%)",
+   "diff_bp": -0.00460274
+  },
+  {
+   "security": "T-Bill 2027-04-15",
+   "auction": "2026-04-15",
+   "settlement": "2026-04-16",
+   "price": "94.7176",
+   "published_yield_pct": "(YTM: 5.5923%)",
+   "diff_bp": 0.00208442
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-04-17",
+   "settlement": "2026-04-20",
+   "price": "98.98",
+   "published_yield_pct": "(YTM: 6.6075%)",
+   "diff_bp": 0.0049074
+  },
+  {
+   "security": "6.90% GS 2065",
+   "auction": "2026-04-17",
+   "settlement": "2026-04-20",
+   "price": "91.44",
+   "published_yield_pct": "(YTM: 7.5870%)",
+   "diff_bp": -0.00018901
+  },
+  {
+   "security": "T-Bill 2026-07-23",
+   "auction": "2026-04-22",
+   "settlement": "2026-04-23",
+   "price": "98.7165",
+   "published_yield_pct": "(YTM: 5.2150%)",
+   "diff_bp": 0.00394266
+  },
+  {
+   "security": "T-Bill 2026-10-22",
+   "auction": "2026-04-22",
+   "settlement": "2026-04-23",
+   "price": "97.3449",
+   "published_yield_pct": "(YTM: 5.4700%)",
+   "diff_bp": 0.00230434
+  },
+  {
+   "security": "T-Bill 2027-04-22",
+   "auction": "2026-04-22",
+   "settlement": "2026-04-23",
+   "price": "94.7116",
+   "published_yield_pct": "(YTM: 5.5990%)",
+   "diff_bp": 0.00275441
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-04-24",
+   "settlement": "2026-04-27",
+   "price": "99.30",
+   "published_yield_pct": "(YTM: 6.3065%)",
+   "diff_bp": 0.00379257
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-04-24",
+   "settlement": "2026-04-27",
+   "price": "98.55",
+   "published_yield_pct": "(YTM: 6.9501%)",
+   "diff_bp": -0.00094961
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-04-24",
+   "settlement": "2026-04-27",
+   "price": "96.20",
+   "published_yield_pct": "(YTM: 7.5628%)",
+   "diff_bp": 0.00419137
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-04-24",
+   "settlement": "2026-04-27",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 7.5000%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "T-Bill 2026-07-30",
+   "auction": "2026-04-29",
+   "settlement": "2026-04-30",
+   "price": "98.7056",
+   "published_yield_pct": "(YTM: 5.2599%)",
+   "diff_bp": 0.00084305
+  },
+  {
+   "security": "T-Bill 2026-10-29",
+   "auction": "2026-04-29",
+   "settlement": "2026-04-30",
+   "price": "97.3315",
+   "published_yield_pct": "(YTM: 5.4984%)",
+   "diff_bp": -0.00134675
+  },
+  {
+   "security": "T-Bill 2027-04-29",
+   "auction": "2026-04-29",
+   "settlement": "2026-04-30",
+   "price": "94.6650",
+   "published_yield_pct": "(YTM: 5.6511%)",
+   "diff_bp": 0.00451893
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-04-30",
+   "settlement": "2026-05-04",
+   "price": "93.59",
+   "published_yield_pct": "(YTM: 7.4168%)",
+   "diff_bp": 0.00417221
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-04-30",
+   "settlement": "2026-05-04",
+   "price": "96.33",
+   "published_yield_pct": "(YTM: 7.7186%)",
+   "diff_bp": 0.0042952
+  },
+  {
+   "security": "T-Bill 2026-08-06",
+   "auction": "2026-05-06",
+   "settlement": "2026-05-07",
+   "price": "98.6983",
+   "published_yield_pct": "(YTM: 5.2900%)",
+   "diff_bp": -0.00361449
+  },
+  {
+   "security": "T-Bill 2026-11-05",
+   "auction": "2026-05-06",
+   "settlement": "2026-05-07",
+   "price": "97.3325",
+   "published_yield_pct": "(YTM: 5.4963%)",
+   "diff_bp": -0.00304154
+  },
+  {
+   "security": "T-Bill 2027-05-06",
+   "auction": "2026-05-06",
+   "settlement": "2026-05-07",
+   "price": "94.6300",
+   "published_yield_pct": "(YTM: 5.6903%)",
+   "diff_bp": 0.00230976
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-05-08",
+   "settlement": "2026-05-11",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.9400%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "T-Bill 2026-08-13",
+   "auction": "2026-05-13",
+   "settlement": "2026-05-14",
+   "price": "98.6862",
+   "published_yield_pct": "(YTM: 5.3398%)",
+   "diff_bp": -0.00084561
+  },
+  {
+   "security": "T-Bill 2026-11-12",
+   "auction": "2026-05-13",
+   "settlement": "2026-05-14",
+   "price": "97.3143",
+   "published_yield_pct": "(YTM: 5.5348%)",
+   "diff_bp": 0.00048472
+  },
+  {
+   "security": "T-Bill 2027-05-13",
+   "auction": "2026-05-13",
+   "settlement": "2026-05-14",
+   "price": "94.5600",
+   "published_yield_pct": "(YTM: 5.7688%)",
+   "diff_bp": -0.00340789
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-05-15",
+   "settlement": "2026-05-18",
+   "price": "97.92",
+   "published_yield_pct": "(YTM: 6.8779%)",
+   "diff_bp": -0.00151524
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-05-15",
+   "settlement": "2026-05-18",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 7.7100%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "T-Bill 2026-08-20",
+   "auction": "2026-05-20",
+   "settlement": "2026-05-21",
+   "price": "98.6416",
+   "published_yield_pct": "(YTM: 5.5236%)",
+   "diff_bp": -0.00404952
+  },
+  {
+   "security": "T-Bill 2026-11-19",
+   "auction": "2026-05-20",
+   "settlement": "2026-05-21",
+   "price": "97.2125",
+   "published_yield_pct": "(YTM: 5.7506%)",
+   "diff_bp": 0.00143079
+  },
+  {
+   "security": "T-Bill 2027-05-20",
+   "auction": "2026-05-20",
+   "settlement": "2026-05-21",
+   "price": "94.3765",
+   "published_yield_pct": "(YTM: 5.9750%)",
+   "diff_bp": -0.00494818
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-05-22",
+   "settlement": "2026-05-25",
+   "price": "98.30",
+   "published_yield_pct": "(YTM: 6.7310%)",
+   "diff_bp": 0.00352746
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-05-22",
+   "settlement": "2026-05-25",
+   "price": "97.94",
+   "published_yield_pct": "(YTM: 7.0701%)",
+   "diff_bp": -0.00043762
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-05-22",
+   "settlement": "2026-05-25",
+   "price": "94.82",
+   "published_yield_pct": "(YTM: 7.6860%)",
+   "diff_bp": 0.00278076
+  },
+  {
+   "security": "T-Bill 2026-08-28",
+   "auction": "2026-05-27",
+   "settlement": "2026-05-29",
+   "price": "98.6325",
+   "published_yield_pct": "(YTM: 5.5611%)",
+   "diff_bp": -0.00248244
+  },
+  {
+   "security": "T-Bill 2026-11-27",
+   "auction": "2026-05-27",
+   "settlement": "2026-05-29",
+   "price": "97.2199",
+   "published_yield_pct": "(YTM: 5.7349%)",
+   "diff_bp": 0.00115507
+  },
+  {
+   "security": "T-Bill 2027-05-28",
+   "auction": "2026-05-27",
+   "settlement": "2026-05-29",
+   "price": "94.3300",
+   "published_yield_pct": "(YTM: 6.0273%)",
+   "diff_bp": 0.00263257
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-05-29",
+   "settlement": "2026-06-01",
+   "price": "94.22",
+   "published_yield_pct": "(YTM: 7.3439%)",
+   "diff_bp": 0.00031875
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-05-29",
+   "settlement": "2026-06-01",
+   "price": "96.44",
+   "published_yield_pct": "(YTM: 7.7100%)",
+   "diff_bp": -0.00350297
+  },
+  {
+   "security": "T-Bill 2026-09-03",
+   "auction": "2026-06-03",
+   "settlement": "2026-06-04",
+   "price": "98.6331",
+   "published_yield_pct": "(YTM: 5.5586%)",
+   "diff_bp": 0.00014017
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-06-05",
+   "settlement": "2026-06-08",
+   "price": "99.79",
+   "published_yield_pct": "(YTM: 6.9686%)",
+   "diff_bp": -9.738e-05
+  },
+  {
+   "security": "T-Bill 2026-09-10",
+   "auction": "2026-06-10",
+   "settlement": "2026-06-11",
+   "price": "98.6959",
+   "published_yield_pct": "(YTM: 5.2998%)",
+   "diff_bp": 0.00460617
+  },
+  {
+   "security": "T-Bill 2026-12-10",
+   "auction": "2026-06-10",
+   "settlement": "2026-06-11",
+   "price": "97.3072",
+   "published_yield_pct": "(YTM: 5.5498%)",
+   "diff_bp": 0.00417428
+  },
+  {
+   "security": "T-Bill 2027-06-10",
+   "auction": "2026-06-10",
+   "settlement": "2026-06-11",
+   "price": "94.4342",
+   "published_yield_pct": "(YTM: 5.9100%)",
+   "diff_bp": 0.00311744
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-06-12",
+   "settlement": "2026-06-15",
+   "price": "99.43",
+   "published_yield_pct": "(YTM: 6.5006%)",
+   "diff_bp": 0.00179367
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-06-12",
+   "settlement": "2026-06-15",
+   "price": "100.93",
+   "published_yield_pct": "(YTM: 7.6345%)",
+   "diff_bp": 0.0008074
+  },
+  {
+   "security": "T-Bill 2026-09-17",
+   "auction": "2026-06-17",
+   "settlement": "2026-06-18",
+   "price": "98.7055",
+   "published_yield_pct": "(YTM: 5.2603%)",
+   "diff_bp": 0.00201187
+  },
+  {
+   "security": "T-Bill 2026-12-17",
+   "auction": "2026-06-17",
+   "settlement": "2026-06-18",
+   "price": "97.3305",
+   "published_yield_pct": "(YTM: 5.5005%)",
+   "diff_bp": 0.0003524
+  },
+  {
+   "security": "T-Bill 2027-06-17",
+   "auction": "2026-06-17",
+   "settlement": "2026-06-18",
+   "price": "94.5422",
+   "published_yield_pct": "(YTM: 5.7887%)",
+   "diff_bp": 0.00313348
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-06-19",
+   "settlement": "2026-06-22",
+   "price": "99.52",
+   "published_yield_pct": "(YTM: 6.2300%)",
+   "diff_bp": -0.00478106
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-06-19",
+   "settlement": "2026-06-22",
+   "price": "99.69",
+   "published_yield_pct": "(YTM: 6.7373%)",
+   "diff_bp": 0.0023478
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-06-19",
+   "settlement": "2026-06-22",
+   "price": "97.10",
+   "published_yield_pct": "(YTM: 7.4847%)",
+   "diff_bp": 0.00107631
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-06-19",
+   "settlement": "2026-06-22",
+   "price": "100.52",
+   "published_yield_pct": "(YTM: 7.4551%)",
+   "diff_bp": -0.00015055
+  },
+  {
+   "security": "T-Bill 2026-09-24",
+   "auction": "2026-06-24",
+   "settlement": "2026-06-25",
+   "price": "98.7086",
+   "published_yield_pct": "(YTM: 5.2476%)",
+   "diff_bp": -0.00418249
+  },
+  {
+   "security": "T-Bill 2026-12-24",
+   "auction": "2026-06-24",
+   "settlement": "2026-06-25",
+   "price": "97.3544",
+   "published_yield_pct": "(YTM: 5.4499%)",
+   "diff_bp": 0.00193295
+  },
+  {
+   "security": "T-Bill 2027-06-24",
+   "auction": "2026-06-24",
+   "settlement": "2026-06-25",
+   "price": "94.6761",
+   "published_yield_pct": "(YTM: 5.6387%)",
+   "diff_bp": 0.00262455
+  },
+  {
+   "security": "6.68% GS 2040",
+   "auction": "2026-06-25",
+   "settlement": "2026-06-29",
+   "price": "96.71",
+   "published_yield_pct": "(YTM: 7.0530%)",
+   "diff_bp": -0.00128974
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-06-25",
+   "settlement": "2026-06-29",
+   "price": "98.64",
+   "published_yield_pct": "(YTM: 7.5346%)",
+   "diff_bp": 0.00359634
+  },
+  {
+   "security": "T-Bill 2026-10-01",
+   "auction": "2026-07-01",
+   "settlement": "2026-07-02",
+   "price": "98.7075",
+   "published_yield_pct": "(YTM: 5.2521%)",
+   "diff_bp": -0.00134851
+  },
+  {
+   "security": "T-Bill 2026-12-31",
+   "auction": "2026-07-01",
+   "settlement": "2026-07-02",
+   "price": "97.3448",
+   "published_yield_pct": "(YTM: 5.4702%)",
+   "diff_bp": 0.00346823
+  },
+  {
+   "security": "T-Bill 2027-07-01",
+   "auction": "2026-07-01",
+   "settlement": "2026-07-02",
+   "price": "94.6542",
+   "published_yield_pct": "(YTM: 5.6632%)",
+   "diff_bp": 0.00312816
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-07-03",
+   "settlement": "2026-07-06",
+   "price": "101.50",
+   "published_yield_pct": "(YTM: 6.7275%)",
+   "diff_bp": 0.0019797
+  },
+  {
+   "security": "T-Bill 2026-10-08",
+   "auction": "2026-07-08",
+   "settlement": "2026-07-09",
+   "price": "98.6966",
+   "published_yield_pct": "(YTM: 5.2970%)",
+   "diff_bp": -0.00362982
+  },
+  {
+   "security": "T-Bill 2027-01-07",
+   "auction": "2026-07-08",
+   "settlement": "2026-07-09",
+   "price": "97.3378",
+   "published_yield_pct": "(YTM: 5.4851%)",
+   "diff_bp": -0.00495134
+  },
+  {
+   "security": "T-Bill 2027-07-08",
+   "auction": "2026-07-08",
+   "settlement": "2026-07-09",
+   "price": "94.6575",
+   "published_yield_pct": "(YTM: 5.6595%)",
+   "diff_bp": 0.00380163
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-07-10",
+   "settlement": "2026-07-13",
+   "price": "99.75",
+   "published_yield_pct": "(YTM: 6.4218%)",
+   "diff_bp": 0.00066407
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-07-10",
+   "settlement": "2026-07-13",
+   "price": "103.23",
+   "published_yield_pct": "(YTM: 7.4543%)",
+   "diff_bp": -0.00294307
+  },
+  {
+   "security": "T-Bill 2026-10-15",
+   "auction": "2026-07-15",
+   "settlement": "2026-07-16",
+   "price": "98.6880",
+   "published_yield_pct": "(YTM: 5.3324%)",
+   "diff_bp": -0.00216131
+  },
+  {
+   "security": "T-Bill 2027-01-14",
+   "auction": "2026-07-15",
+   "settlement": "2026-07-16",
+   "price": "97.2980",
+   "published_yield_pct": "(YTM: 5.5693%)",
+   "diff_bp": 0.00294352
+  },
+  {
+   "security": "T-Bill 2027-07-15",
+   "auction": "2026-07-15",
+   "settlement": "2026-07-16",
+   "price": "94.6038",
+   "published_yield_pct": "(YTM: 5.7197%)",
+   "diff_bp": -0.00304674
+  },
+  {
+   "security": "6.03% GS 2029",
+   "auction": "2026-07-17",
+   "settlement": "2026-07-20",
+   "price": "99.61",
+   "published_yield_pct": "(YTM: 6.1988%)",
+   "diff_bp": 0.00288305
+  },
+  {
+   "security": "6.68% GS 2033",
+   "auction": "2026-07-17",
+   "settlement": "2026-07-20",
+   "price": "100.31",
+   "published_yield_pct": "(YTM: 6.6203%)",
+   "diff_bp": -0.00091556
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-07-17",
+   "settlement": "2026-07-20",
+   "price": "98.16",
+   "published_yield_pct": "(YTM: 7.3941%)",
+   "diff_bp": -0.00346229
+  },
+  {
+   "security": "T-Bill 2026-10-22",
+   "auction": "2026-07-22",
+   "settlement": "2026-07-23",
+   "price": "98.6827",
+   "published_yield_pct": "(YTM: 5.3542%)",
+   "diff_bp": 0.00067902
+  },
+  {
+   "security": "T-Bill 2027-01-21",
+   "auction": "2026-07-22",
+   "settlement": "2026-07-23",
+   "price": "97.2789",
+   "published_yield_pct": "(YTM: 5.6098%)",
+   "diff_bp": -6.51e-05
+  },
+  {
+   "security": "T-Bill 2027-07-22",
+   "auction": "2026-07-22",
+   "settlement": "2026-07-23",
+   "price": "94.5634",
+   "published_yield_pct": "(YTM: 5.7650%)",
+   "diff_bp": -0.00468423
+  },
+  {
+   "security": "7.06% GS 2041",
+   "auction": "2026-07-24",
+   "settlement": "2026-07-27",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 7.0600%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-07-24",
+   "settlement": "2026-07-27",
+   "price": "97.55",
+   "published_yield_pct": "(YTM: 7.6212%)",
+   "diff_bp": 0.00204885
+  },
+  {
+   "security": "T-Bill 2026-10-29",
+   "auction": "2026-07-29",
+   "settlement": "2026-07-30",
+   "price": "98.6861",
+   "published_yield_pct": "(YTM: 5.3402%)",
+   "diff_bp": 0.00033939
+  },
+  {
+   "security": "T-Bill 2027-01-28",
+   "auction": "2026-07-29",
+   "settlement": "2026-07-30",
+   "price": "97.2846",
+   "published_yield_pct": "(YTM: 5.5977%)",
+   "diff_bp": 0.00202766
+  },
+  {
+   "security": "T-Bill 2027-07-29",
+   "auction": "2026-07-29",
+   "settlement": "2026-07-30",
+   "price": "94.5863",
+   "published_yield_pct": "(YTM: 5.7393%)",
+   "diff_bp": -0.00197848
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-07-31",
+   "settlement": "2026-08-03",
+   "price": "100.89",
+   "published_yield_pct": "(YTM: 6.8117%)",
+   "diff_bp": 0.0044661
+  },
+  {
+   "security": "T-Bill 2026-11-05",
+   "auction": "2026-08-05",
+   "settlement": "2026-08-06",
+   "price": "98.7012",
+   "published_yield_pct": "(YTM: 5.2780%)",
+   "diff_bp": 0.00234966
+  },
+  {
+   "security": "T-Bill 2027-02-04",
+   "auction": "2026-08-05",
+   "settlement": "2026-08-06",
+   "price": "97.3071",
+   "published_yield_pct": "(YTM: 5.5501%)",
+   "diff_bp": -0.00464542
+  },
+  {
+   "security": "T-Bill 2027-08-05",
+   "auction": "2026-08-05",
+   "settlement": "2026-08-06",
+   "price": "94.6215",
+   "published_yield_pct": "(YTM: 5.6998%)",
+   "diff_bp": 0.00421066
+  },
+  {
+   "security": "6.36% GS 2031",
+   "auction": "2026-08-07",
+   "settlement": "2026-08-10",
+   "price": "99.98",
+   "published_yield_pct": "(YTM: 6.3647%)",
+   "diff_bp": 0.00481047
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-08-07",
+   "settlement": "2026-08-10",
+   "price": "101.84",
+   "published_yield_pct": "(YTM: 7.5618%)",
+   "diff_bp": -0.00196503
+  },
+  {
+   "security": "T-Bill 2026-11-12",
+   "auction": "2026-08-12",
+   "settlement": "2026-08-13",
+   "price": "98.7050",
+   "published_yield_pct": "(YTM: 5.2624%)",
+   "diff_bp": -0.00214283
+  },
+  {
+   "security": "T-Bill 2027-02-11",
+   "auction": "2026-08-12",
+   "settlement": "2026-08-13",
+   "price": "97.3123",
+   "published_yield_pct": "(YTM: 5.5390%)",
+   "diff_bp": 0.00403705
+  },
+  {
+   "security": "T-Bill 2027-08-12",
+   "auction": "2026-08-12",
+   "settlement": "2026-08-13",
+   "price": "94.6130",
+   "published_yield_pct": "(YTM: 5.7094%)",
+   "diff_bp": -0.0037174
+  },
+  {
+   "security": "6.20% GS 2029",
+   "auction": "2026-08-14",
+   "settlement": "2026-08-17",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.2000%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "6.57% GS 2033",
+   "auction": "2026-08-14",
+   "settlement": "2026-08-17",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.5700%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "7.24% GS 2055",
+   "auction": "2026-08-14",
+   "settlement": "2026-08-17",
+   "price": "98.66",
+   "published_yield_pct": "(YTM: 7.3523%)",
+   "diff_bp": 0.00313542
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-08-14",
+   "settlement": "2026-08-17",
+   "price": "102.19",
+   "published_yield_pct": "(YTM: 7.3169%)",
+   "diff_bp": 0.00141593
+  },
+  {
+   "security": "T-Bill 2026-11-19",
+   "auction": "2026-08-19",
+   "settlement": "2026-08-20",
+   "price": "98.7055",
+   "published_yield_pct": "(YTM: 5.2603%)",
+   "diff_bp": 0.00201187
+  },
+  {
+   "security": "T-Bill 2027-02-18",
+   "auction": "2026-08-19",
+   "settlement": "2026-08-20",
+   "price": "97.2987",
+   "published_yield_pct": "(YTM: 5.5678%)",
+   "diff_bp": 0.00465465
+  },
+  {
+   "security": "T-Bill 2027-08-19",
+   "auction": "2026-08-19",
+   "settlement": "2026-08-20",
+   "price": "94.5881",
+   "published_yield_pct": "(YTM: 5.7373%)",
+   "diff_bp": -0.00372184
+  },
+  {
+   "security": "7.06% GS 2041",
+   "auction": "2026-08-21",
+   "settlement": "2026-08-24",
+   "price": "99.93",
+   "published_yield_pct": "(YTM: 7.0668%)",
+   "diff_bp": 0.00134462
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-08-21",
+   "settlement": "2026-08-24",
+   "price": "98.22",
+   "published_yield_pct": "(YTM: 7.5674%)",
+   "diff_bp": -0.00132512
+  },
+  {
+   "security": "T-Bill 2026-11-27",
+   "auction": "2026-08-27",
+   "settlement": "2026-08-28",
+   "price": "98.7046",
+   "published_yield_pct": "(YTM: 5.2640%)",
+   "diff_bp": 0.00253492
+  },
+  {
+   "security": "T-Bill 2027-02-26",
+   "auction": "2026-08-27",
+   "settlement": "2026-08-28",
+   "price": "97.2750",
+   "published_yield_pct": "(YTM: 5.6181%)",
+   "diff_bp": -0.00352069
+  },
+  {
+   "security": "T-Bill 2027-08-27",
+   "auction": "2026-08-27",
+   "settlement": "2026-08-28",
+   "price": "94.5350",
+   "published_yield_pct": "(YTM: 5.7968%)",
+   "diff_bp": 0.00093682
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-08-28",
+   "settlement": "2026-08-31",
+   "price": "100.17",
+   "published_yield_pct": "(YTM: 6.9136%)",
+   "diff_bp": 0.00308071
+  },
+  {
+   "security": "T-Bill 2026-12-03",
+   "auction": "2026-09-02",
+   "settlement": "2026-09-03",
+   "price": "98.7056",
+   "published_yield_pct": "(YTM: 5.2599%)",
+   "diff_bp": 0.00084305
+  },
+  {
+   "security": "T-Bill 2027-03-04",
+   "auction": "2026-09-02",
+   "settlement": "2026-09-03",
+   "price": "97.2558",
+   "published_yield_pct": "(YTM: 5.6588%)",
+   "diff_bp": -0.00341249
+  },
+  {
+   "security": "T-Bill 2027-09-02",
+   "auction": "2026-09-02",
+   "settlement": "2026-09-03",
+   "price": "94.4351",
+   "published_yield_pct": "(YTM: 5.9090%)",
+   "diff_bp": 0.00191961
+  },
+  {
+   "security": "6.53% GS 2031",
+   "auction": "2026-09-04",
+   "settlement": "2026-09-07",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 6.5300%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-09-04",
+   "settlement": "2026-09-07",
+   "price": "100.58",
+   "published_yield_pct": "(YTM: 7.6618%)",
+   "diff_bp": -0.00031121
+  },
+  {
+   "security": "T-Bill 2026-12-10",
+   "auction": "2026-09-09",
+   "settlement": "2026-09-10",
+   "price": "98.7180",
+   "published_yield_pct": "(YTM: 5.2089%)",
+   "diff_bp": -0.00344313
+  },
+  {
+   "security": "T-Bill 2027-03-11",
+   "auction": "2026-09-09",
+   "settlement": "2026-09-10",
+   "price": "97.2753",
+   "published_yield_pct": "(YTM: 5.6174%)",
+   "diff_bp": 0.00289662
+  },
+  {
+   "security": "T-Bill 2027-09-09",
+   "auction": "2026-09-09",
+   "settlement": "2026-09-10",
+   "price": "94.4300",
+   "published_yield_pct": "(YTM: 5.9148%)",
+   "diff_bp": -0.00460047
+  },
+  {
+   "security": "6.20% GS 2029",
+   "auction": "2026-09-11",
+   "settlement": "2026-09-15",
+   "price": "99.46",
+   "published_yield_pct": "(YTM: 6.4031%)",
+   "diff_bp": 0.00187129
+  },
+  {
+   "security": "6.57% GS 2033",
+   "auction": "2026-09-11",
+   "settlement": "2026-09-15",
+   "price": "98.36",
+   "published_yield_pct": "(YTM: 6.8703%)",
+   "diff_bp": 0.00405981
+  },
+  {
+   "security": "7.63% GS 2056",
+   "auction": "2026-09-11",
+   "settlement": "2026-09-15",
+   "price": "100.00",
+   "published_yield_pct": "(YTM: 7.6300%)",
+   "diff_bp": 0.0
+  },
+  {
+   "security": "T-Bill 2026-12-17",
+   "auction": "2026-09-16",
+   "settlement": "2026-09-17",
+   "price": "98.7007",
+   "published_yield_pct": "(YTM: 5.2801%)",
+   "diff_bp": -0.00178709
+  },
+  {
+   "security": "T-Bill 2027-03-18",
+   "auction": "2026-09-16",
+   "settlement": "2026-09-17",
+   "price": "97.2128",
+   "published_yield_pct": "(YTM: 5.7500%)",
+   "diff_bp": -0.00223369
+  },
+  {
+   "security": "T-Bill 2027-09-16",
+   "auction": "2026-09-16",
+   "settlement": "2026-09-17",
+   "price": "94.3200",
+   "published_yield_pct": "(YTM: 6.0386%)",
+   "diff_bp": -0.00033125
+  },
+  {
+   "security": "7.06% GS 2041",
+   "auction": "2026-09-18",
+   "settlement": "2026-09-21",
+   "price": "98.45",
+   "published_yield_pct": "(YTM: 7.2305%)",
+   "diff_bp": 0.00052266
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-09-18",
+   "settlement": "2026-09-21",
+   "price": "96.73",
+   "published_yield_pct": "(YTM: 7.6863%)",
+   "diff_bp": 0.00392025
+  },
+  {
+   "security": "T-Bill 2026-12-24",
+   "auction": "2026-09-23",
+   "settlement": "2026-09-24",
+   "price": "98.6740",
+   "published_yield_pct": "(YTM: 5.3900%)",
+   "diff_bp": 0.00434041
+  },
+  {
+   "security": "T-Bill 2027-03-25",
+   "auction": "2026-09-23",
+   "settlement": "2026-09-24",
+   "price": "97.1800",
+   "published_yield_pct": "(YTM: 5.8196%)",
+   "diff_bp": 0.00074352
+  },
+  {
+   "security": "T-Bill 2027-09-23",
+   "auction": "2026-09-23",
+   "settlement": "2026-09-24",
+   "price": "94.2749",
+   "published_yield_pct": "(YTM: 6.0895%)",
+   "diff_bp": -0.00442735
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-09-25",
+   "settlement": "2026-09-28",
+   "price": "98.58",
+   "published_yield_pct": "(YTM: 7.1450%)",
+   "diff_bp": 0.00193181
+  },
+  {
+   "security": "T-Bill 2026-12-31",
+   "auction": "2026-09-30",
+   "settlement": "2026-10-01",
+   "price": "98.6425",
+   "published_yield_pct": "(YTM: 5.5199%)",
+   "diff_bp": -0.00504601
+  },
+  {
+   "security": "T-Bill 2027-04-01",
+   "auction": "2026-09-30",
+   "settlement": "2026-10-01",
+   "price": "97.1139",
+   "published_yield_pct": "(YTM: 5.9601%)",
+   "diff_bp": -0.00286896
+  },
+  {
+   "security": "T-Bill 2027-09-30",
+   "auction": "2026-09-30",
+   "settlement": "2026-10-01",
+   "price": "94.1949",
+   "published_yield_pct": "(YTM: 6.1798%)",
+   "diff_bp": -0.00088681
+  },
+  {
+   "security": "6.20% GS 2029",
+   "auction": "2026-10-01",
+   "settlement": "2026-10-05",
+   "price": "98.53",
+   "published_yield_pct": "(YTM: 6.7688%)",
+   "diff_bp": 0.00317029
+  },
+  {
+   "security": "6.57% GS 2033",
+   "auction": "2026-10-01",
+   "settlement": "2026-10-05",
+   "price": "96.79",
+   "published_yield_pct": "(YTM: 7.1680%)",
+   "diff_bp": -0.00222897
+  },
+  {
+   "security": "7.63% GS 2056",
+   "auction": "2026-10-01",
+   "settlement": "2026-10-05",
+   "price": "99.30",
+   "published_yield_pct": "(YTM: 7.6895%)",
+   "diff_bp": -0.00054787
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-10-01",
+   "settlement": "2026-10-05",
+   "price": "98.20",
+   "published_yield_pct": "(YTM: 7.6539%)",
+   "diff_bp": -0.00020292
+  },
+  {
+   "security": "T-Bill 2027-01-07",
+   "auction": "2026-10-07",
+   "settlement": "2026-10-08",
+   "price": "98.6292",
+   "published_yield_pct": "(YTM: 5.5747%)",
+   "diff_bp": -0.00185301
+  },
+  {
+   "security": "T-Bill 2027-04-08",
+   "auction": "2026-10-07",
+   "settlement": "2026-10-08",
+   "price": "97.0482",
+   "published_yield_pct": "(YTM: 6.0999%)",
+   "diff_bp": -0.00252148
+  },
+  {
+   "security": "T-Bill 2027-10-07",
+   "auction": "2026-10-07",
+   "settlement": "2026-10-08",
+   "price": "94.1002",
+   "published_yield_pct": "(YTM: 6.2869%)",
+   "diff_bp": 0.00241954
+  },
+  {
+   "security": "7.06% GS 2041",
+   "auction": "2026-10-09",
+   "settlement": "2026-10-12",
+   "price": "96.18",
+   "published_yield_pct": "(YTM: 7.4898%)",
+   "diff_bp": -0.00314936
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-10-09",
+   "settlement": "2026-10-12",
+   "price": "95.33",
+   "published_yield_pct": "(YTM: 7.8015%)",
+   "diff_bp": 0.00116145
+  },
+  {
+   "security": "T-Bill 2027-01-14",
+   "auction": "2026-10-14",
+   "settlement": "2026-10-15",
+   "price": "98.5920",
+   "published_yield_pct": "(YTM: 5.7281%)",
+   "diff_bp": 0.00245207
+  },
+  {
+   "security": "T-Bill 2027-04-15",
+   "auction": "2026-10-14",
+   "settlement": "2026-10-15",
+   "price": "96.9592",
+   "published_yield_pct": "(YTM: 6.2896%)",
+   "diff_bp": -0.00393474
+  },
+  {
+   "security": "T-Bill 2027-10-14",
+   "auction": "2026-10-14",
+   "settlement": "2026-10-15",
+   "price": "93.9220",
+   "published_yield_pct": "(YTM: 6.4891%)",
+   "diff_bp": 0.00056432
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-10-16",
+   "settlement": "2026-10-19",
+   "price": "96.91",
+   "published_yield_pct": "(YTM: 7.3955%)",
+   "diff_bp": -0.00018852
+  },
+  {
+   "security": "6.53% GS 2031",
+   "auction": "2026-10-23",
+   "settlement": "2026-10-26",
+   "price": "96.65",
+   "published_yield_pct": "(YTM: 7.3589%)",
+   "diff_bp": 0.00184982
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-10-23",
+   "settlement": "2026-10-26",
+   "price": "97.30",
+   "published_yield_pct": "(YTM: 7.9339%)",
+   "diff_bp": -0.00172315
+  },
+  {
+   "security": "T-Bill 2027-01-28",
+   "auction": "2026-10-28",
+   "settlement": "2026-10-29",
+   "price": "98.5422",
+   "published_yield_pct": "(YTM: 5.9337%)",
+   "diff_bp": 0.00215733
+  },
+  {
+   "security": "T-Bill 2027-04-29",
+   "auction": "2026-10-28",
+   "settlement": "2026-10-29",
+   "price": "96.8376",
+   "published_yield_pct": "(YTM: 6.5493%)",
+   "diff_bp": -0.00094102
+  },
+  {
+   "security": "T-Bill 2027-10-28",
+   "auction": "2026-10-28",
+   "settlement": "2026-10-29",
+   "price": "93.7456",
+   "published_yield_pct": "(YTM: 6.6900%)",
+   "diff_bp": 0.00018962
+  },
+  {
+   "security": "6.20% GS 2029",
+   "auction": "2026-10-30",
+   "settlement": "2026-11-02",
+   "price": "97.69",
+   "published_yield_pct": "(YTM: 7.1218%)",
+   "diff_bp": -0.00427281
+  },
+  {
+   "security": "6.57% GS 2033",
+   "auction": "2026-10-30",
+   "settlement": "2026-11-02",
+   "price": "95.71",
+   "published_yield_pct": "(YTM: 7.3818%)",
+   "diff_bp": -0.00224096
+  },
+  {
+   "security": "7.63% GS 2056",
+   "auction": "2026-10-30",
+   "settlement": "2026-11-02",
+   "price": "97.51",
+   "published_yield_pct": "(YTM: 7.8459%)",
+   "diff_bp": 0.00325995
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-10-30",
+   "settlement": "2026-11-02",
+   "price": "96.23",
+   "published_yield_pct": "(YTM: 7.8292%)",
+   "diff_bp": 0.00091002
+  },
+  {
+   "security": "T-Bill 2027-02-04",
+   "auction": "2026-11-04",
+   "settlement": "2026-11-05",
+   "price": "98.5511",
+   "published_yield_pct": "(YTM: 5.8970%)",
+   "diff_bp": -0.0036924
+  },
+  {
+   "security": "T-Bill 2027-11-04",
+   "auction": "2026-11-04",
+   "settlement": "2026-11-05",
+   "price": "93.7820",
+   "published_yield_pct": "(YTM: 6.6485%)",
+   "diff_bp": -0.00147709
+  },
+  {
+   "security": "7.06% GS 2041",
+   "auction": "2026-11-06",
+   "settlement": "2026-11-09",
+   "price": "97.07",
+   "published_yield_pct": "(YTM: 7.3881%)",
+   "diff_bp": 0.00175451
+  },
+  {
+   "security": "7.43% GS 2076",
+   "auction": "2026-11-06",
+   "settlement": "2026-11-09",
+   "price": "95.70",
+   "published_yield_pct": "(YTM: 7.7708%)",
+   "diff_bp": 0.00496966
+  },
+  {
+   "security": "T-Bill 2027-02-11",
+   "auction": "2026-11-11",
+   "settlement": "2026-11-12",
+   "price": "98.5581",
+   "published_yield_pct": "(YTM: 5.8681%)",
+   "diff_bp": -0.00434375
+  },
+  {
+   "security": "T-Bill 2027-05-13",
+   "auction": "2026-11-11",
+   "settlement": "2026-11-12",
+   "price": "96.8521",
+   "published_yield_pct": "(YTM: 6.5183%)",
+   "diff_bp": -0.00147446
+  },
+  {
+   "security": "T-Bill 2027-11-11",
+   "auction": "2026-11-11",
+   "settlement": "2026-11-12",
+   "price": "93.7900",
+   "published_yield_pct": "(YTM: 6.6394%)",
+   "diff_bp": -0.00349935
+  },
+  {
+   "security": "6.94% GS 2036",
+   "auction": "2026-11-13",
+   "settlement": "2026-11-16",
+   "price": "97.43",
+   "published_yield_pct": "(YTM: 7.3203%)",
+   "diff_bp": -0.00214411
+  },
+  {
+   "security": "T-Bill 2027-02-18",
+   "auction": "2026-11-18",
+   "settlement": "2026-11-19",
+   "price": "98.5600",
+   "published_yield_pct": "(YTM: 5.8602%)",
+   "diff_bp": 0.00112174
+  },
+  {
+   "security": "T-Bill 2027-05-20",
+   "auction": "2026-11-18",
+   "settlement": "2026-11-19",
+   "price": "96.8466",
+   "published_yield_pct": "(YTM: 6.5300%)",
+   "diff_bp": 0.00448066
+  },
+  {
+   "security": "T-Bill 2027-11-18",
+   "auction": "2026-11-18",
+   "settlement": "2026-11-19",
+   "price": "93.7982",
+   "published_yield_pct": "(YTM: 6.6300%)",
+   "diff_bp": 0.00183928
+  },
+  {
+   "security": "6.53% GS 2031",
+   "auction": "2026-11-20",
+   "settlement": "2026-11-23",
+   "price": "97.66",
+   "published_yield_pct": "(YTM: 7.1116%)",
+   "diff_bp": 0.00300436
+  },
+  {
+   "security": "7.71% GS 2066",
+   "auction": "2026-11-20",
+   "settlement": "2026-11-23",
+   "price": "98.80",
+   "published_yield_pct": "(YTM: 7.8083%)",
+   "diff_bp": 0.00216201
+  },
+  {
+   "security": "T-Bill 2027-02-25",
+   "auction": "2026-11-25",
+   "settlement": "2026-11-26",
+   "price": "98.5541",
+   "published_yield_pct": "(YTM: 5.8846%)",
+   "diff_bp": -0.00259326
+  },
+  {
+   "security": "T-Bill 2027-05-27",
+   "auction": "2026-11-25",
+   "settlement": "2026-11-26",
+   "price": "96.8472",
+   "published_yield_pct": "(YTM: 6.5288%)",
+   "diff_bp": -0.00381185
+  },
+  {
+   "security": "T-Bill 2027-11-25",
+   "auction": "2026-11-25",
+   "settlement": "2026-11-26",
+   "price": "93.7906",
+   "published_yield_pct": "(YTM: 6.6387%)",
+   "diff_bp": -0.00189475
+  },
+  {
+   "security": "6.20% GS 2029",
+   "auction": "2026-11-27",
+   "settlement": "2026-11-30",
+   "price": "98.05",
+   "published_yield_pct": "(YTM: 6.9960%)",
+   "diff_bp": -0.00128819
+  },
+  {
+   "security": "6.57% GS 2033",
+   "auction": "2026-11-27",
+   "settlement": "2026-11-30",
+   "price": "96.30",
+   "published_yield_pct": "(YTM: 7.2736%)",
+   "diff_bp": -0.00082828
+  },
+  {
+   "security": "7.63% GS 2056",
+   "auction": "2026-11-27",
+   "settlement": "2026-11-30",
+   "price": "98.03",
+   "published_yield_pct": "(YTM: 7.7996%)",
+   "diff_bp": 0.00304235
+  },
+  {
+   "security": "7.50% GOI SGrB 2056",
+   "auction": "2026-11-27",
+   "settlement": "2026-11-30",
+   "price": "96.86",
+   "published_yield_pct": "(YTM: 7.7721%)",
+   "diff_bp": 0.00169703
+  },
+  {
+   "security": "T-Bill 2027-03-04",
+   "auction": "2026-12-02",
+   "settlement": "2026-12-03",
+   "price": "98.5000",
+   "published_yield_pct": "(YTM: 6.1081%)",
+   "diff_bp": 0.00050929
+  },
+  {
+   "security": "T-Bill 2027-06-03",
+   "auction": "2026-12-02",
+   "settlement": "2026-12-03",
+   "price": "96.7946",
+   "published_yield_pct": "(YTM: 6.6413%)",
+   "diff_bp": -0.00079363
+  },
+  {
+   "security": "T-Bill 2027-12-02",
+   "auction": "2026-12-02",
+   "settlement": "2026-12-03",
+   "price": "93.6974",
+   "published_yield_pct": "(YTM: 6.7450%)",
+   "diff_bp": 0.00269006
+  }
+ ],
+ "observation_counts": {
+  "checked": 2250
+ },
+ "observation_dates": {
+  "min": "2025-12-03",
+  "max": "2026-12-02",
+  "max_settlement": "2026-12-03",
+  "after_audit_date": 0,
+  "settlement_after_audit_date": 0
+ },
+ "by_month": {
+  "2025-12": 20,
+  "2026-01": 21,
+  "2026-02": 20,
+  "2026-03": 11,
+  "2026-04": 23,
+  "2026-05": 20,
+  "2026-06": 19,
+  "2026-07": 24,
+  "2026-08": 21,
+  "2026-09": 23,
+  "2026-10": 22,
+  "2026-11": 20,
+  "2026-12": 3
+ }
+}

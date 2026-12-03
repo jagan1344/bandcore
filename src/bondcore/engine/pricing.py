@@ -119,6 +119,8 @@ def solve_yield(cfs: CashFlowSchedule, dirty_target: float) -> tuple[float, Solv
         f = cfs.flows[0]
         t = float(f.yield_time)
         y = (float(f.amount) / dirty_target - 1.0) / t
+        if not YIELD_LOWER_BOUND <= y <= YIELD_UPPER_BOUND:
+            raise ConvergenceError(f"Implied money-market yield {y:.2%} is outside [{YIELD_LOWER_BOUND:.0%}, {YIELD_UPPER_BOUND:.0%}]")
         resid = _mm_price_and_derivs(float(f.amount), t, y)[0] - dirty_target
         return y, SolverReport("closed_form", 0, resid)
 
@@ -143,7 +145,9 @@ def solve_yield(cfs: CashFlowSchedule, dirty_target: float) -> tuple[float, Solv
             y_new = y - step
         if abs(y_new - y) < YTM_TOLERANCE:
             resid = dirty_price_from_yield(cfs, y_new) - dirty_target
-            if abs(resid) <= PRICE_TOLERANCE * max(1.0, dirty_target / 100.0):
+            # a Newton root outside the documented range is not accepted: the bracketed
+            # solver below then reports that no yield in range reproduces the price
+            if abs(resid) <= PRICE_TOLERANCE * max(1.0, dirty_target / 100.0) and lower < y_new <= YIELD_UPPER_BOUND:
                 return y_new, SolverReport("newton", it, resid)
             break
         y = y_new
@@ -247,6 +251,8 @@ def price_from_yield(bond: Bond, settlement: date, ytm: float | Decimal) -> Pric
 
 def yield_from_price(bond: Bond, settlement: date, clean_price: float | Decimal) -> PricingResult:
     """Solve the yield to maturity implied by a clean price (per 100 face)."""
+    if not Decimal(str(clean_price)) > 0:
+        raise ConvergenceError("Clean price must be positive")
     cfs = build_cashflows(bond, settlement)
     dirty_target = Decimal(str(clean_price)) + cfs.accrued
     y, report = solve_yield(cfs, float(dirty_target))

@@ -49,6 +49,20 @@ Each commit was made after the test suite passed, so any of them is a working re
 | A test assumed a price of 100,000 has no yield | It does at very negative yields | Lower bound documented at −50%; test corrected |
 | Submission overstated the round-trip tolerance (1e-12) | Checked against the test while writing docs | Corrected to 1e-9, the tested value |
 
+## Final audit (2026-12-03)
+
+Recovery tag `pre-audit-2026-12-03` was created before any change. Findings and fixes, with evidence, are in `FINAL_AUDIT_REPORT.md`:
+
+| Problem | Fix |
+|---|---|
+| A clean price of 0 returned a 2172% yield; the Newton path ignored the 500% bound | Newton roots outside the range are rejected; money-market closed form checks the range; non-positive clean prices rejected |
+| One intraday quote without a timezone made the whole batch raise `TypeError` | Ordering treats naive timestamps as UTC; the quote is rejected as INVALID |
+| Overview reported 44 data-quality failures; each of 22 was stored twice (original ingest and idempotent re-ingest) | Alert counts distinct failures |
+| System page requested the audit log with a key that cannot read it (403 on every visit) | `/system/status` reports the caller's role; the page explains instead of requesting |
+| Below 1100 px the sidebar filled the first screen and pages overflowed horizontally | Compact header with a scrollable nav row; tables, tabs and selects fit the viewport |
+
+Audit tooling added: `audit/audit_dataset.py` (archive, database and live RBI verification), `audit/oos_error_report.py` (out-of-sample breakdown), `tests/engine/test_independent_audit.py`.
+
 ## Checks run before the final snapshot
 
 - Full test suite (297 tests).

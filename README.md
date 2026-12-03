@@ -100,7 +100,7 @@ Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `b
 python -m pytest -q
 ```
 
-297 tests: 233 engine (including 80 random cases checked against QuantLib and the pricing invariants), 20 market-data, 43 API/database integration tests against a separate `bondcore_test` database (skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
+332 tests: 265 engine (including 80 random and 14 edge-case comparisons with QuantLib, a from-scratch reference and the pricing invariants), 21 market-data, 45 API/database integration tests against a separate `bondcore_test` database (skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
 
 ## Results (measured)
 
@@ -131,6 +131,9 @@ docs/                      design and operations documentation
 ```
 
 ## Documentation
+
+The final audit, with what is and is not verified, is in `FINAL_AUDIT_REPORT.md`.
+
 
 `docs/ARCHITECTURE.md`, `docs/PRICING_METHODOLOGY.md`, `docs/MARKET_DATA_SOURCES.md`, `docs/DATA_PROVENANCE.md`, `docs/API_DOCUMENTATION.md`, `docs/DATABASE_SCHEMA.md`, `docs/TESTING.md`, `docs/PERFORMANCE_REPORT.md`, `docs/DEPLOYMENT.md`, `docs/SECURITY.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/IMPLEMENTATION_LOG.md`.
 

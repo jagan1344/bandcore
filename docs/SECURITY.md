@@ -43,6 +43,11 @@ Ingestion, RBI fetches, file and curve imports, curve fits and rebuilds, bond cr
 
 Python packages are pinned in `requirements.lock`; npm packages are pinned exactly in `package.json` with `package-lock.json`. On 2026-12-03, `pip-audit` found no known vulnerabilities and `npm audit --omit=dev` found none.
 
+## Open findings (final audit, 2026-12-03)
+
+- Database role: the API connects as the schema owner, which is a PostgreSQL superuser in the local cluster and in compose (`POSTGRES_USER`). Use one role to run migrations and a separate runtime role limited to SELECT, INSERT, UPDATE and DELETE on the BondCore tables and USAGE on their sequences.
+- Dashboard access: the dashboard has no login of its own and every visitor acts with the server-side analyst key. Keep port 3000 on localhost or put authentication in front of it.
+
 ## Containers
 
 The API image runs as a non-root user (uid 10001) on a pinned slim base. The PostgreSQL container is not reachable from the host network.

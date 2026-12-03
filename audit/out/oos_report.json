@@ -1,0 +1,667 @@
+{
+ "service_headline": {
+  "n": 229,
+  "rmse": 18.133604892373146,
+  "mae": 12.896409732143743
+ },
+ "recomputed_headline": {
+  "n": 229,
+  "rmse": 18.133597380044144,
+  "mae": 12.896401503661439
+ },
+ "look_ahead_violations": [],
+ "overall": {
+  "n": 229,
+  "mean": -4.529496786814776,
+  "mae": 12.896401503661439,
+  "rmse": 18.133597380044144,
+  "max_abs": 114.12063244992103
+ },
+ "by_bond_type": {
+  "FIXED": {
+   "n": 100,
+   "mean": -5.11379372903316,
+   "mae": 15.119524955934901,
+   "rmse": 22.081869850851565,
+   "max_abs": 114.12063244992103
+  },
+  "TBILL": {
+   "n": 129,
+   "mean": -4.076553420754012,
+   "mae": 11.173049990271156,
+   "rmse": 14.343668468311307,
+   "max_abs": 53.96027355407597
+  }
+ },
+ "by_bucket": {
+  "0-1y": {
+   "n": 129,
+   "mean": -4.076553420754012,
+   "mae": 11.173049990271156,
+   "rmse": 14.343668468311307,
+   "max_abs": 53.96027355407597
+  },
+  "1-3y": {
+   "n": 10,
+   "mean": -15.387746480644372,
+   "mae": 17.67367963445766,
+   "rmse": 24.04644015989098,
+   "max_abs": 48.87369802785979
+  },
+  "15-30y": {
+   "n": 17,
+   "mean": 0.8005688940158906,
+   "mae": 7.79946057410308,
+   "rmse": 9.500898895719608,
+   "max_abs": 16.647887371335905
+  },
+  "3-7y": {
+   "n": 23,
+   "mean": -14.344557191126265,
+   "mae": 21.213351010200448,
+   "rmse": 33.40376651777509,
+   "max_abs": 114.12063244992103
+  },
+  "30y+": {
+   "n": 25,
+   "mean": -0.9748138780183602,
+   "mae": 10.819051410982599,
+   "rmse": 14.680091451287643,
+   "max_abs": 40.920953848847255
+  },
+  "7-15y": {
+   "n": 25,
+   "mean": -0.6726566779511722,
+   "mae": 17.769660439199434,
+   "rmse": 20.38896768416874,
+   "max_abs": 45.19040507258362
+  }
+ },
+ "by_segment": {
+  "long (>10y)": {
+   "n": 54,
+   "mean": -2.086647732022346,
+   "mae": 12.123136642271618,
+   "rmse": 15.847489107457926,
+   "max_abs": 45.19040507258362
+  },
+  "medium (3-10y)": {
+   "n": 36,
+   "mean": -6.800636960212933,
+   "mae": 18.904620015729062,
+   "rmse": 28.58557696382365,
+   "max_abs": 114.12063244992103
+  },
+  "short (<=3y)": {
+   "n": 139,
+   "mean": -4.890308317149002,
+   "mae": 11.640721187694648,
+   "rmse": 15.249219648686685,
+   "max_abs": 53.96027355407597
+  }
+ },
+ "by_quarter": {
+  "2025Q4": {
+   "n": 8,
+   "mean": -13.528763918968295,
+   "mae": 21.191144456165134,
+   "rmse": 41.231319541951,
+   "max_abs": 114.12063244992103
+  },
+  "2026Q1": {
+   "n": 52,
+   "mean": -1.11596741463706,
+   "mae": 8.892272386373556,
+   "rmse": 11.729609467103437,
+   "max_abs": 30.37058470958018
+  },
+  "2026Q2": {
+   "n": 56,
+   "mean": -1.693793017081282,
+   "mae": 16.86848591694466,
+   "rmse": 21.500027352889834,
+   "max_abs": 76.06268704460663
+  },
+  "2026Q3": {
+   "n": 68,
+   "mean": -3.8902014772225897,
+   "mae": 9.5366853698204,
+   "rmse": 11.396694255746668,
+   "max_abs": 30.34705859961677
+  },
+  "2026Q4": {
+   "n": 45,
+   "mean": -11.369071952444937,
+   "mae": 16.18264018002301,
+   "rmse": 20.99138161309679,
+   "max_abs": 53.96027355407597
+  }
+ },
+ "by_month": {
+  "2025-12": {
+   "n": 8,
+   "mean": -13.528763918968295,
+   "mae": 21.191144456165134,
+   "rmse": 41.231319541951,
+   "max_abs": 114.12063244992103
+  },
+  "2026-01": {
+   "n": 21,
+   "mean": -5.825398069813263,
+   "mae": 11.355807416319676,
+   "rmse": 13.977589268983479,
+   "max_abs": 26.258304125257105
+  },
+  "2026-02": {
+   "n": 20,
+   "mean": 3.870501144227268,
+   "mae": 8.755956632788477,
+   "rmse": 11.665521602190841,
+   "max_abs": 30.37058470958018
+  },
+  "2026-03": {
+   "n": 11,
+   "mean": -1.1915426345085405,
+   "mae": 4.437006881176559,
+   "rmse": 5.475843370457234,
+   "max_abs": 9.726816878422168
+  },
+  "2026-04": {
+   "n": 17,
+   "mean": -8.55776455809019,
+   "mae": 20.00999806116701,
+   "rmse": 27.50983073222401,
+   "max_abs": 76.06268704460663
+  },
+  "2026-05": {
+   "n": 20,
+   "mean": -11.26701338428493,
+   "mae": 15.41648804123813,
+   "rmse": 18.137459913486452,
+   "max_abs": 32.56698806486394
+  },
+  "2026-06": {
+   "n": 19,
+   "mean": 14.524729274562105,
+   "mae": 15.586078078121007,
+   "rmse": 18.41234346554188,
+   "max_abs": 44.787487828198415
+  },
+  "2026-07": {
+   "n": 24,
+   "mean": -1.624283739925361,
+   "mae": 7.085592181521146,
+   "rmse": 8.71148362795068,
+   "max_abs": 16.32460121198838
+  },
+  "2026-08": {
+   "n": 21,
+   "mean": 1.179155322173983,
+   "mae": 8.175884424664613,
+   "rmse": 9.508665018993925,
+   "max_abs": 17.18077352843156
+  },
+  "2026-09": {
+   "n": 23,
+   "mean": -10.883180541677438,
+   "mae": 13.33681825536186,
+   "rmse": 14.90854419437044,
+   "max_abs": 30.34705859961677
+  },
+  "2026-10": {
+   "n": 22,
+   "mean": -19.869738520708196,
+   "mae": 20.130012183680098,
+   "rmse": 25.455280149464308,
+   "max_abs": 53.96027355407597
+  },
+  "2026-11": {
+   "n": 20,
+   "mean": -1.4927862781755374,
+   "mae": 12.037013760957112,
+   "rmse": 15.479472604981334,
+   "max_abs": 38.270939176678205
+  },
+  "2026-12": {
+   "n": 3,
+   "mean": -14.872754946977025,
+   "mae": 14.872754946977025,
+   "rmse": 16.1355180053467,
+   "max_abs": 23.091577862936127
+  }
+ },
+ "by_extrapolated": {
+  "False": {
+   "n": 219,
+   "mean": -4.6788943320601755,
+   "mae": 12.998303457319297,
+   "rmse": 18.2438316882324,
+   "max_abs": 114.12063244992103
+  },
+  "True": {
+   "n": 10,
+   "mean": -1.257690545940507,
+   "mae": 10.664748718554371,
+   "rmse": 15.524415029882782,
+   "max_abs": 40.920953848847255
+  }
+ },
+ "by_security_in_training_window": {
+  "False": {
+   "n": 220,
+   "mean": -4.027093554045732,
+   "mae": 12.46937849377413,
+   "rmse": 17.64414539018613,
+   "max_abs": 114.12063244992103
+  },
+  "True": {
+   "n": 9,
+   "mean": -16.810464698946948,
+   "mae": 23.3347417453512,
+   "rmse": 27.51156001798302,
+   "max_abs": 48.87369802785979
+  }
+ },
+ "by_gap_bucket": {
+  "0.5-2y": {
+   "n": 26,
+   "mean": -7.483693593589793,
+   "mae": 14.439139338852833,
+   "rmse": 18.57769257912268,
+   "max_abs": 44.787487828198415
+  },
+  "<0.5y": {
+   "n": 139,
+   "mean": -4.9139795327234,
+   "mae": 11.92237198513599,
+   "rmse": 15.498210342872689,
+   "max_abs": 53.96027355407597
+  },
+  ">2y": {
+   "n": 64,
+   "mean": -2.4943058702921292,
+   "mae": 14.385134618662393,
+   "rmse": 22.687079210733344,
+   "max_abs": 114.12063244992103
+  }
+ },
+ "naive_baseline_same_rows": {
+  "n": 9,
+  "model": {
+   "n": 9,
+   "mean": -16.810464698946948,
+   "mae": 23.3347417453512,
+   "rmse": 27.51156001798302,
+   "max_abs": 48.87369802785979
+  },
+  "last_own_yield": {
+   "n": 9,
+   "mean": -14.745875586601082,
+   "mae": 25.107585230423275,
+   "rmse": 27.548514447282674,
+   "max_abs": 44.55235665930438
+  }
+ },
+ "worst_15": [
+  {
+   "date": "2025-12-19",
+   "month": "2025-12",
+   "quarter": "2025Q4",
+   "security": "6.01% GS 2030",
+   "bond_type": "FIXED",
+   "years": 4.581,
+   "bucket": "3-7y",
+   "segment": "medium (3-10y)",
+   "observed_yield_pct": 6.3527,
+   "predicted_yield_pct": 5.2115,
+   "error_bp": -114.12063244992103,
+   "observed_clean": 98.65,
+   "predicted_clean": 103.2116907924518,
+   "train_n": 9,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 39.359,
+   "extrapolated": false,
+   "nearest_train_gap_years": 3.584,
+   "gap_bucket": ">2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-04-17",
+   "month": "2026-04",
+   "quarter": "2026Q2",
+   "security": "6.36% GS 2031",
+   "bond_type": "FIXED",
+   "years": 4.83,
+   "bucket": "3-7y",
+   "segment": "medium (3-10y)",
+   "observed_yield_pct": 6.6075,
+   "predicted_yield_pct": 5.8469,
+   "error_bp": -76.06268704460663,
+   "observed_clean": 98.98,
+   "predicted_clean": 102.11867396925167,
+   "train_n": 9,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 49.822,
+   "extrapolated": false,
+   "nearest_train_gap_years": 3.833,
+   "gap_bucket": ">2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-10-28",
+   "month": "2026-10",
+   "quarter": "2026Q4",
+   "security": "T-Bill 2027-04-29",
+   "bond_type": "TBILL",
+   "years": 0.499,
+   "bucket": "0-1y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.5493,
+   "predicted_yield_pct": 6.0097,
+   "error_bp": -53.96027355407597,
+   "observed_clean": 96.8376,
+   "predicted_clean": 97.09057275282528,
+   "train_n": 15,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 49.304,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.0,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-10-01",
+   "month": "2026-10",
+   "quarter": "2026Q4",
+   "security": "6.20% GS 2029",
+   "bond_type": "FIXED",
+   "years": 2.868,
+   "bucket": "1-3y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.7688,
+   "predicted_yield_pct": 6.2801,
+   "error_bp": -48.87369802785979,
+   "observed_clean": 98.53,
+   "predicted_clean": 99.78348120445466,
+   "train_n": 20,
+   "train_tbills": 12,
+   "train_min_years": 0.249,
+   "train_max_years": 49.362,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.055,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": true,
+   "naive_error_bp": -36.5731702916193
+  },
+  {
+   "date": "2026-10-14",
+   "month": "2026-10",
+   "quarter": "2026Q4",
+   "security": "T-Bill 2027-04-15",
+   "bond_type": "TBILL",
+   "years": 0.499,
+   "bucket": "0-1y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.2896,
+   "predicted_yield_pct": 5.8374,
+   "error_bp": -45.21343787457999,
+   "observed_clean": 96.9592,
+   "predicted_clean": 97.17160976330688,
+   "train_n": 16,
+   "train_tbills": 9,
+   "train_min_years": 0.249,
+   "train_max_years": 49.304,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.0,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-04-02",
+   "month": "2026-04",
+   "quarter": "2026Q2",
+   "security": "6.68% GS 2040",
+   "bond_type": "FIXED",
+   "years": 14.263,
+   "bucket": "7-15y",
+   "segment": "long (>10y)",
+   "observed_yield_pct": 7.5303,
+   "predicted_yield_pct": 7.0784,
+   "error_bp": -45.19040507258362,
+   "observed_clean": 92.63,
+   "predicted_clean": 96.4453209895448,
+   "train_n": 8,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 39.129,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.077,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": true,
+   "naive_error_bp": -44.55235665930438
+  },
+  {
+   "date": "2026-06-12",
+   "month": "2026-06",
+   "quarter": "2026Q2",
+   "security": "6.36% GS 2031",
+   "bond_type": "FIXED",
+   "years": 4.677,
+   "bucket": "3-7y",
+   "segment": "medium (3-10y)",
+   "observed_yield_pct": 6.5006,
+   "predicted_yield_pct": 6.9485,
+   "error_bp": 44.787487828198415,
+   "observed_clean": 99.43,
+   "predicted_clean": 97.67494875736223,
+   "train_n": 16,
+   "train_tbills": 10,
+   "train_min_years": 0.249,
+   "train_max_years": 49.668,
+   "extrapolated": false,
+   "nearest_train_gap_years": 1.997,
+   "gap_bucket": "0.5-2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-04-02",
+   "month": "2026-04",
+   "quarter": "2026Q2",
+   "security": "7.43% GS 2076",
+   "bond_type": "FIXED",
+   "years": 49.822,
+   "bucket": "30y+",
+   "segment": "long (>10y)",
+   "observed_yield_pct": 7.8812,
+   "predicted_yield_pct": 7.4719,
+   "error_bp": -40.920953848847255,
+   "observed_clean": 94.38,
+   "predicted_clean": 99.43654854349893,
+   "train_n": 8,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 39.129,
+   "extrapolated": true,
+   "nearest_train_gap_years": 10.693,
+   "gap_bucket": ">2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-10-07",
+   "month": "2026-10",
+   "quarter": "2026Q4",
+   "security": "T-Bill 2027-04-08",
+   "bond_type": "TBILL",
+   "years": 0.499,
+   "bucket": "0-1y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.0999,
+   "predicted_yield_pct": 5.716,
+   "error_bp": -38.39038929582886,
+   "observed_clean": 97.0482,
+   "predicted_clean": 97.22882737575777,
+   "train_n": 16,
+   "train_tbills": 9,
+   "train_min_years": 0.249,
+   "train_max_years": 49.362,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.0,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-11-27",
+   "month": "2026-11",
+   "quarter": "2026Q4",
+   "security": "6.20% GS 2029",
+   "bond_type": "FIXED",
+   "years": 2.715,
+   "bucket": "1-3y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.996,
+   "predicted_yield_pct": 6.6133,
+   "error_bp": -38.270939176678205,
+   "observed_clean": 98.05,
+   "predicted_clean": 98.9761325349839,
+   "train_n": 16,
+   "train_tbills": 11,
+   "train_min_years": 0.249,
+   "train_max_years": 49.227,
+   "extrapolated": false,
+   "nearest_train_gap_years": 1.718,
+   "gap_bucket": "0.5-2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-05-22",
+   "month": "2026-05",
+   "quarter": "2026Q2",
+   "security": "6.03% GS 2029",
+   "bond_type": "FIXED",
+   "years": 2.679,
+   "bucket": "1-3y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 6.731,
+   "predicted_yield_pct": 6.4054,
+   "error_bp": -32.56698806486394,
+   "observed_clean": 98.3,
+   "predicted_clean": 99.08061246827138,
+   "train_n": 17,
+   "train_tbills": 12,
+   "train_min_years": 0.249,
+   "train_max_years": 49.745,
+   "extrapolated": false,
+   "nearest_train_gap_years": 1.682,
+   "gap_bucket": "0.5-2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-10-01",
+   "month": "2026-10",
+   "quarter": "2026Q4",
+   "security": "6.57% GS 2033",
+   "bond_type": "FIXED",
+   "years": 6.871,
+   "bucket": "3-7y",
+   "segment": "medium (3-10y)",
+   "observed_yield_pct": 7.168,
+   "predicted_yield_pct": 6.8452,
+   "error_bp": -32.27762132464437,
+   "observed_clean": 96.79,
+   "predicted_clean": 98.50134041883356,
+   "train_n": 20,
+   "train_tbills": 12,
+   "train_min_years": 0.249,
+   "train_max_years": 49.362,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.055,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": true,
+   "naive_error_bp": -29.76777103408948
+  },
+  {
+   "date": "2026-04-17",
+   "month": "2026-04",
+   "quarter": "2026Q2",
+   "security": "6.90% GS 2065",
+   "bond_type": "FIXED",
+   "years": 39.014,
+   "bucket": "30y+",
+   "segment": "long (>10y)",
+   "observed_yield_pct": 7.587,
+   "predicted_yield_pct": 7.9044,
+   "error_bp": 31.738525659218837,
+   "observed_clean": 91.44,
+   "predicted_clean": 87.91023405104985,
+   "train_n": 9,
+   "train_tbills": 6,
+   "train_min_years": 0.249,
+   "train_max_years": 49.822,
+   "extrapolated": false,
+   "nearest_train_gap_years": 10.808,
+   "gap_bucket": ">2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-02-27",
+   "month": "2026-02",
+   "quarter": "2026Q1",
+   "security": "6.48% GS 2035",
+   "bond_type": "FIXED",
+   "years": 9.603,
+   "bucket": "7-15y",
+   "segment": "medium (3-10y)",
+   "observed_yield_pct": 6.7134,
+   "predicted_yield_pct": 7.0171,
+   "error_bp": 30.37058470958018,
+   "observed_clean": 98.36,
+   "predicted_clean": 96.28628895114531,
+   "train_n": 19,
+   "train_tbills": 12,
+   "train_min_years": 0.249,
+   "train_max_years": 49.956,
+   "extrapolated": false,
+   "nearest_train_gap_years": 2.671,
+   "gap_bucket": ">2y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  },
+  {
+   "date": "2026-09-30",
+   "month": "2026-09",
+   "quarter": "2026Q3",
+   "security": "T-Bill 2027-04-01",
+   "bond_type": "TBILL",
+   "years": 0.499,
+   "bucket": "0-1y",
+   "segment": "short (<=3y)",
+   "observed_yield_pct": 5.9601,
+   "predicted_yield_pct": 5.6566,
+   "error_bp": -30.34705859961677,
+   "observed_clean": 97.1139,
+   "predicted_clean": 97.25682117985535,
+   "train_n": 17,
+   "train_tbills": 9,
+   "train_min_years": 0.249,
+   "train_max_years": 49.362,
+   "extrapolated": false,
+   "nearest_train_gap_years": 0.0,
+   "gap_bucket": "<0.5y",
+   "security_in_training_window": false,
+   "naive_error_bp": null
+  }
+ ]
+}
