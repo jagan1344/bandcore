@@ -18,6 +18,7 @@ import pytest
 from bondcore.config import PROJECT_ROOT, Settings
 
 ADMIN_KEY = "bc_test_admin_" + secrets.token_urlsafe(24)  # generated per run; not a real credential
+UI_KEY = "bc_test_ui_" + secrets.token_urlsafe(24)
 
 
 def _test_url() -> str | None:
@@ -59,10 +60,11 @@ def seeded_db(tmp_path_factory):
     shutil.copytree(PROJECT_ROOT / "data" / "raw" / "rbi", data_dir / "raw" / "rbi")
     saved = {k: os.environ.get(k) for k in ("BONDCORE_DATABASE_URL", "BONDCORE_ADMIN_API_KEY", "BONDCORE_DATA_DIR",
                                             "BONDCORE_RATE_LIMIT_PER_MINUTE", "BONDCORE_RATE_LIMIT_BURST",
-                                            "BONDCORE_WARM_ANALYTICS_CACHE")}
+                                            "BONDCORE_WARM_ANALYTICS_CACHE", "BONDCORE_UI_API_KEY")}
     os.environ.update({"BONDCORE_DATABASE_URL": url, "BONDCORE_ADMIN_API_KEY": ADMIN_KEY, "BONDCORE_DATA_DIR": str(data_dir),
                        "BONDCORE_RATE_LIMIT_PER_MINUTE": "100000", "BONDCORE_RATE_LIMIT_BURST": "100000",
-                       "BONDCORE_WARM_ANALYTICS_CACHE": "false"})
+                       "BONDCORE_WARM_ANALYTICS_CACHE": "false",
+                       "BONDCORE_UI_API_KEY": UI_KEY})
     _reset_caches()
 
     from alembic import command
@@ -129,3 +131,8 @@ def pytest_collection_modifyitems(items):
     for it in items:
         if here in Path(it.fspath).parents:
             it.add_marker(pytest.mark.db)
+
+
+@pytest.fixture(scope="session")
+def ui_key():
+    return {"X-API-Key": UI_KEY}

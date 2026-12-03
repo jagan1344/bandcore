@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-03T11:05:05.718964+00:00",
+  "database": "PostgreSQL (local, separate benchmark database)",
+  "migrate_from_empty_s": 0.7826075999764726,
+  "ingestion": {
+    "documents": 200,
+    "observations_inserted": 2250,
+    "parsed_securities": 256,
+    "seconds": 7.690949600015301,
+    "documents_per_s": 26.0045911625272,
+    "observations_per_s": 292.551650578431
+  },
+  "curve_rebuild": {
+    "curves": 47,
+    "seconds": 9.857431900018128,
+    "seconds_per_curve": 0.20973259361740698
+  },
+  "reingest_idempotent": {
+    "seconds": 5.850371300010011,
+    "duplicates_detected": 2250
+  },
+  "queries": {
+    "latest_observation_per_bond_50_bonds": {
+      "runs": 50,
+      "p50_ms": 4.7926500119501725,
+      "p95_ms": 5.424500006483868,
+      "max_ms": 11.51499999104999
+    },
+    "observations_page_100": {
+      "runs": 50,
+      "p50_ms": 3.4713000059127808,
+      "p95_ms": 4.751300002681091,
+      "max_ms": 5.202300002565607
+    },
+    "curve_fit_inputs_28d_window": {
+      "runs": 50,
+      "p50_ms": 1.697800005786121,
+      "p95_ms": 2.2461999906226993,
+      "max_ms": 3.1384000030811876
+    },
+    "latest_curve_with_points": {
+      "runs": 50,
+      "p50_ms": 1.3770000077784061,
+      "p95_ms": 1.6229000175371766,
+      "max_ms": 4.428899992490187
+    }
+  }
+}

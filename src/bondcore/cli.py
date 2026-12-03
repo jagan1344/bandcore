@@ -7,6 +7,7 @@
     bondcore create-user NAME ROLE create an API user and print its key once
     bondcore serve                 run the API (uvicorn)
     bondcore report                print validation / accuracy summary
+    bondcore demo                  one-command run on the bundled sample data (no database server needed)
 """
 
 from __future__ import annotations
@@ -112,7 +113,13 @@ def main(argv=None):
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
     sub.add_parser("report")
+    dm = sub.add_parser("demo")
+    dm.add_argument("--out", default=None, help="output directory for demo_report.json (default: out/)")
     args = ap.parse_args(argv)
+    if args.cmd == "demo":
+        from bondcore.demo import main as demo_main
+
+        return demo_main(args.out)
 
     from bondcore.logging_setup import configure_logging
 

@@ -37,6 +37,11 @@ from sqlalchemy import (
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
+# BIGINT on PostgreSQL; INTEGER on SQLite (only "INTEGER PRIMARY KEY" auto-increments there,
+# used by the database-free demo). Identical schema on PostgreSQL.
+BIGID = BigInteger().with_variant(Integer, "sqlite")
+
+
 class Base(DeclarativeBase):
     pass
 
@@ -153,7 +158,7 @@ class Bond(Base):
 
 class CouponSchedule(Base):
     __tablename__ = "coupon_schedules"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     bond_id: Mapped[int] = mapped_column(ForeignKey("bonds.id", ondelete="CASCADE"))
     accrual_start: Mapped[date] = mapped_column(Date)
     accrual_end: Mapped[date] = mapped_column(Date)
@@ -202,7 +207,7 @@ class RawDocument(Base):
 
 class MarketObservation(Base):
     __tablename__ = "market_observations"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     provider_id: Mapped[int] = mapped_column(ForeignKey("market_data_providers.id"))
     bond_id: Mapped[int | None] = mapped_column(ForeignKey("bonds.id"))
     instrument_ref: Mapped[str] = mapped_column(String(120))  # identifier as published by the source
@@ -236,7 +241,7 @@ class MarketObservation(Base):
 
 class DataQualityResult(Base):
     __tablename__ = "data_quality_results"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     ingestion_job_id: Mapped[int | None] = mapped_column(ForeignKey("ingestion_jobs.id"))
     observation_id: Mapped[int | None] = mapped_column(ForeignKey("market_observations.id", ondelete="CASCADE"))
     curve_id: Mapped[int | None] = mapped_column(ForeignKey("yield_curves.id", ondelete="CASCADE"))
@@ -251,7 +256,7 @@ class DataQualityResult(Base):
 
 class ProviderHealth(Base):
     __tablename__ = "provider_health"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     provider_id: Mapped[int] = mapped_column(ForeignKey("market_data_providers.id"))
     checked_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     status: Mapped[HealthStatus] = mapped_column(_enum(HealthStatus))
@@ -287,7 +292,7 @@ class YieldCurve(Base):
 
 class YieldCurvePoint(Base):
     __tablename__ = "yield_curve_points"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     curve_id: Mapped[int] = mapped_column(ForeignKey("yield_curves.id", ondelete="CASCADE"))
     tenor_years: Mapped[float] = mapped_column(Float)
     zero_rate: Mapped[float] = mapped_column(Float)  # continuous compounding, decimal
@@ -298,7 +303,7 @@ class YieldCurvePoint(Base):
 
 class DiscountFactor(Base):
     __tablename__ = "discount_factors"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     curve_id: Mapped[int] = mapped_column(ForeignKey("yield_curves.id", ondelete="CASCADE"))
     tenor_years: Mapped[float] = mapped_column(Float)
     discount_factor: Mapped[float] = mapped_column(Float)
@@ -319,7 +324,7 @@ class Scenario(Base):
 
 class ValuationRequest(Base):
     __tablename__ = "valuation_requests"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     bond_id: Mapped[int | None] = mapped_column(ForeignKey("bonds.id"))
     settlement_date: Mapped[date] = mapped_column(Date)
     method: Mapped[str] = mapped_column(String(16))  # yield / price / curve
@@ -337,7 +342,7 @@ class ValuationRequest(Base):
 
 class ValuationResult(Base):
     __tablename__ = "valuation_results"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     request_id: Mapped[int] = mapped_column(ForeignKey("valuation_requests.id", ondelete="CASCADE"), unique=True)
     status: Mapped[str] = mapped_column(String(16))  # OK / ERROR
     error_code: Mapped[str | None] = mapped_column(String(40))
@@ -359,7 +364,7 @@ class ValuationResult(Base):
 
 class CashFlowRow(Base):
     __tablename__ = "cash_flows"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     valuation_result_id: Mapped[int] = mapped_column(ForeignKey("valuation_results.id", ondelete="CASCADE"))
     accrual_start: Mapped[date] = mapped_column(Date)
     accrual_end: Mapped[date] = mapped_column(Date)
@@ -373,7 +378,7 @@ class CashFlowRow(Base):
 
 class RiskMetricRow(Base):
     __tablename__ = "risk_metrics"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     valuation_result_id: Mapped[int] = mapped_column(ForeignKey("valuation_results.id", ondelete="CASCADE"), unique=True)
     macaulay_duration: Mapped[Decimal] = mapped_column(Numeric(20, 10))
     modified_duration: Mapped[Decimal] = mapped_column(Numeric(20, 10))
@@ -404,7 +409,7 @@ class RolePermission(Base):
 
 class AuditEvent(Base):
     __tablename__ = "audit_events"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
     ts: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     actor: Mapped[str] = mapped_column(String(80))
     action: Mapped[str] = mapped_column(String(80))

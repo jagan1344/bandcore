@@ -1,0 +1,14 @@
+.venv
+.pgdata
+.env
+.env.*
+!.env.example
+logs
+out
+frontend
+.git
+.claude
+**/__pycache__
+**/.pytest_cache
+benchmarks/results/*.csv
+data/raw/manual

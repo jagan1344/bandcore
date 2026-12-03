@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     env: str = "local"
     database_url: SecretStr = Field(..., description="SQLAlchemy URL, e.g. postgresql+psycopg://user:pass@host/db")
     admin_api_key: SecretStr | None = None
+    # optional key for the dashboard's server-side proxy; granted the analyst role (read, price, import, fit, scenarios)
+    ui_api_key: SecretStr | None = None
     allow_anonymous_read: bool = True  # read-only endpoints without a key (local deployments)
     cors_origins: str = "http://localhost:3000"
     rate_limit_per_minute: int = 240

@@ -34,8 +34,11 @@ def get_principal(request: Request, x_api_key: str | None = Header(default=None)
     settings = get_settings()
     if x_api_key:
         admin = settings.admin_api_key.get_secret_value() if settings.admin_api_key else None
+        ui = settings.ui_api_key.get_secret_value() if settings.ui_api_key else None
         if admin and constant_time_equal(x_api_key, admin):
             p = Principal("admin", "admin")
+        elif ui and constant_time_equal(x_api_key, ui):
+            p = Principal("dashboard", "analyst")
         else:
             user = db.scalar(select(m.User).where(m.User.api_key_hash == hash_key(x_api_key), m.User.active.is_(True)))
             if user is None:

@@ -78,6 +78,13 @@ class TestAuth:
         assert r.status_code == 200
         _err(client.post(f"{API}/market-data/ingest/rbi", headers=analyst, json={"mode": "archive"}), 403, "forbidden")
 
+    def test_dashboard_key_is_analyst(self, client, ui_key, gsec):
+        r = client.post(f"{API}/pricing/value", headers=ui_key, json={"bond_id": gsec["bond"]["id"],
+                        "settlement_date": gsec["yield"]["settlement_date"], "method": "yield", "value": "7"})
+        assert r.status_code == 200 and r.json()["status"] == "OK"
+        _err(client.post(f"{API}/market-data/ingest/rbi", headers=ui_key, json={"mode": "archive"}), 403, "forbidden")
+        _err(client.get(f"{API}/audit", headers=ui_key), 403, "forbidden")
+
     def test_audit_log_restricted(self, client, admin, analyst):
         _err(client.get(f"{API}/audit"), 403, "forbidden")
         _err(client.get(f"{API}/audit", headers=analyst), 403, "forbidden")
