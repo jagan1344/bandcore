@@ -1,0 +1,137 @@
+# BondCore
+
+A deterministic bond pricing engine for Indian Government securities, with a market-data pipeline built on real RBI auction results, a REST API and an analytics dashboard.
+
+Problem 1 of the Yubi Engineering Campus Challenge: High-Precision Bond Pricing Engine.
+
+## Run it (one command)
+
+```bash
+make run
+```
+
+This builds the Docker image and runs the end-to-end demo on the bundled sample data: 200 archived RBI press releases (SHA-256 verified) are parsed, validated and stored, RBI's published cut-off yields are reproduced from the published prices, 47 yield curves are fitted, a walk-forward out-of-sample test is run and one security is priced with full risk. It needs no database server. The demo itself takes about 30 seconds; the report is written to `out/demo_report.json`.
+
+Without `make`:
+
+```bash
+docker build -t bondcore . && docker run --rm bondcore
+```
+
+Without Docker (Python 3.13, see "Local setup" below):
+
+```bash
+python -m bondcore.demo
+```
+
+Measured on the development machine: the demo ran in 28.5 s. The Docker build could not be run on that machine because the Docker engine was not available (see `docs/KNOWN_LIMITATIONS.md`). The compose file validates with `docker compose config`.
+
+## Full stack (database, API, dashboard)
+
+```bash
+cp .env.example .env        # fill in POSTGRES_PASSWORD, BONDCORE_ADMIN_API_KEY, BONDCORE_UI_API_KEY
+docker compose up --build   # or: make up
+```
+
+- Dashboard: http://localhost:3000
+- API docs (OpenAPI): http://localhost:8000/api/docs
+
+The API container applies migrations and loads the archived RBI data on start. Loading is idempotent, so restarts insert nothing new.
+
+## What it does
+
+The engine prices fixed-coupon G-Secs, zero-coupon bonds and Treasury Bills from a yield, solves yield from a price, discounts on a zero curve and computes accrued interest, Macaulay and modified duration, convexity, DV01, effective duration and key-rate DV01. Day counts supported: 30E/360 (Indian G-Sec convention), 30/360, ACT/365F, ACT/360, ACT/ACT-ISDA and ACT/ACT-ICMA. Contractual amounts use exact rational arithmetic, and every price is reproducible bit for bit.
+
+Market data comes from RBI primary-auction press releases (notices and full results), which RBI permits to be reproduced with acknowledgement. CCIL and FBIL publish official curves but their terms do not allow automated collection, so those are supported through a validated manual file import. No live price feed is configured, and the system never presents data as live. See `docs/MARKET_DATA_SOURCES.md`.
+
+The model curve is a Nelson-Siegel-Svensson fit to RBI auction cut-off prices over a trailing 28-day window. It is labelled `MODEL_DERIVED` everywhere and is kept separate from observed data.
+
+Price elasticity of demand is estimated from auction bid-to-cover ratios against the cut-off price relative to the out-of-sample model price, with robust standard errors and explicit caveats about simultaneity bias.
+
+## Execution flow
+
+```
+RBI website ──(polite HTTP, RSS / monthly archive)──> data/raw/rbi/*.html.gz + manifest (SHA-256)
+     │
+     ▼
+parse notices & results ──> validate (presence, ranges, engine-vs-RBI yield cross-check, jumps)
+     │                          │
+     ▼                          ▼
+PostgreSQL: bonds, market_observations (with provenance), data_quality_results, ingestion_jobs
+     │
+     ├──> NSS curve fit per auction date ──> yield_curves (+ points, discount factors)
+     │
+     ▼
+FastAPI (/api/v1, API-key RBAC, rate limiting, audit log)
+     │
+     ▼
+Next.js dashboard (server-side proxy holds the API key)
+```
+
+Details: `docs/ARCHITECTURE.md`.
+
+## Local setup (without Docker)
+
+Requires Python 3.13 and PostgreSQL (any recent version; developed against 18). Node 24 for the dashboard.
+
+```bash
+python -m venv .venv && . .venv/Scripts/activate        # Linux/macOS: . .venv/bin/activate
+pip install -r requirements.lock && pip install --no-deps -e .
+cp .env.example .env                                     # set BONDCORE_DATABASE_URL and keys
+bondcore migrate
+bondcore seed                                            # ingest data/raw/rbi + fit curves (~45 s)
+bondcore serve                                           # API on http://127.0.0.1:8000
+```
+
+Dashboard:
+
+```bash
+cd frontend
+npm ci
+cp .env.local.example .env.local                         # BONDCORE_API_URL, BONDCORE_UI_API_KEY
+npm run dev                                              # http://127.0.0.1:3000
+```
+
+Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `bondcore poll-rbi` (daily update from RBI's RSS feed), `bondcore create-user NAME ROLE`, `bondcore report` (accuracy summary).
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+297 tests: 233 engine (including 80 random cases checked against QuantLib and the pricing invariants), 20 market-data, 43 API/database integration tests against a separate `bondcore_test` database (skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
+
+## Results (measured)
+
+| Check | Result |
+|---|---|
+| Engine yield vs RBI published yield (244 auctions) | MAE 0.0024 bp, max 0.0050 bp |
+| Out-of-sample curve price of next auction (229 predictions) | yield RMSE 18.1 bp (G-Sec 22.1, T-Bill 14.3) |
+| Single valuation, 10y G-Sec, price from yield | p50 283 µs, p99 688 µs |
+| Vectorised batch, 10,000 bonds | 486k prices/s, 76k yields/s |
+| API, 1 worker, 1 user | p50 12 ms, p95 59 ms |
+| API, 4 workers, 50 users | 115 req/s, 0 failures |
+
+Environment and method: `docs/PERFORMANCE_REPORT.md`. Raw output: `benchmarks/results/`.
+
+## Repository layout
+
+```
+src/bondcore/engine/       pricing engine (pure, no I/O)
+src/bondcore/marketdata/   RBI connector, parsers, validation, freshness, file import, intraday framework
+src/bondcore/services/     curve building, valuation, analytics
+src/bondcore/api/          FastAPI app, auth, routers
+src/bondcore/db/           SQLAlchemy models; migrations/ holds Alembic revisions
+frontend/                  Next.js dashboard
+tests/                     engine, marketdata, integration, demo
+benchmarks/                engine, pipeline and Locust API benchmarks + results
+data/raw/rbi/              archived RBI press releases (gzip) + manifest
+docs/                      design and operations documentation
+```
+
+## Documentation
+
+`docs/ARCHITECTURE.md`, `docs/PRICING_METHODOLOGY.md`, `docs/MARKET_DATA_SOURCES.md`, `docs/DATA_PROVENANCE.md`, `docs/API_DOCUMENTATION.md`, `docs/DATABASE_SCHEMA.md`, `docs/TESTING.md`, `docs/PERFORMANCE_REPORT.md`, `docs/DEPLOYMENT.md`, `docs/SECURITY.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/IMPLEMENTATION_LOG.md`.
+
+Source acknowledgement: market data in this repository is from the Reserve Bank of India's press releases (https://www.rbi.org.in).

@@ -21,8 +21,8 @@ around the auction price. We measure:
     Q_i = competitive bids received / notified amount       (bid-to-cover)
     P_i = cut-off price / model "fair" price                (relative price)
 
-where the fair price comes from a yield curve fitted to the *other*
-observations (leave-one-out), so the regressor captures how rich or cheap the
+where the fair price comes from a yield curve fitted only to *earlier*
+auctions (walk-forward, out-of-sample), so the regressor captures how rich or cheap the
 auction cleared relative to the rest of the curve.
 
 Estimator

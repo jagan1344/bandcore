@@ -1,6 +1,6 @@
 # BondCore backend (API, ingestion, CLI, tests). Exact dependency versions from requirements.lock.
 #   docker build -t bondcore .
-#   docker run --rm bondcore bondcore demo          # one-command run on bundled sample data (no DB needed)
+#   docker run --rm bondcore                        # one-command run on bundled sample data (no DB needed)
 FROM python:3.13.5-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -28,6 +28,6 @@ RUN pip install --no-deps -e . \
 
 USER bondcore
 EXPOSE 8000
-HEALTHCHECK --interval=15s --timeout=5s --start-period=120s --retries=5 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)" || exit 1
-CMD ["sh", "/app/docker/entrypoint.sh"]
+# Default: the one-command demo on the bundled sample data (no database needed).
+# docker compose runs the API instead (command: sh /app/docker/entrypoint.sh).
+CMD ["bondcore", "demo"]

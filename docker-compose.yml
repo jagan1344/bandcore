@@ -20,6 +20,13 @@ services:
 
   api:
     build: .
+    command: ["sh", "/app/docker/entrypoint.sh"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 180s
+      retries: 5
     depends_on:
       db:
         condition: service_healthy

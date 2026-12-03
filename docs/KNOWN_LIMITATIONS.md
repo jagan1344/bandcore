@@ -1,0 +1,34 @@
+# Known limitations
+
+## Data
+
+- No live or intraday data. The intraday connector is built and tested, but no licensed provider or credentials are configured, so every price in the system is historical (RBI auction results) or model-derived. Connecting a feed needs a provider contract, which is the operator's decision.
+- CCIL and FBIL data can only be imported manually from files the user downloaded, because their terms prohibit automated collection or were not confirmed. No CCIL or FBIL data is bundled.
+- Primary-auction cut-offs are the only observed prices. They cover the securities auctioned in the last year (119 securities), not the full outstanding G-Sec universe, and there are no secondary-market trades between auctions. A bond that was not auctioned recently has no observed price and can only be priced on the model curve.
+- 18 auction rows have no published cut-off ("–" in RBI's release) and are rejected. 6 observations have no known settlement date because the matching notice is not in the archive window; they are kept but left out of curve fitting and the validation analytics.
+- Issue dates and first-coupon dates are often absent from auction releases. For re-issued securities the schedule is generated backward from maturity, which is correct for regular G-Secs but would miss an irregular first coupon on an unseen original issue.
+- The archive covers 2025-12-03 to 2026-12-02. Older history needs `bondcore fetch-rbi --months N`, which is rate-limited to one request per 2 s.
+
+## Model
+
+- The NSS curve is fitted to auction cut-offs only. Each curve reflects which securities happened to be auctioned in its 28-day window, so day-to-day curve changes partly reflect the auction mix rather than market moves.
+- Out-of-sample error is 18.1 bp RMSE (G-Sec 22.1, T-Bill 14.3) with a worst case of 114 bp. That is fine for analytics but not for trading-grade fair values.
+- The short end has a real hump in this period (91-day bills near 5.88%, 182-day near 6.52%). NSS with τ1 ≥ 0.25 y follows it only approximately.
+- The elasticity estimate is weak: G-Sec E = 2.17 with a 95% interval of −0.32 to 4.66 and R² 0.03. Cut-off prices are set by demand (simultaneity bias), bid schedules are not public, and there is no instrument. The T-Bill estimate (about 152) is not meaningful.
+
+## Engine
+
+- The calendar knows only weekends. Without an official holiday list loaded, a payment date on a public holiday is not moved. Accrual uses unadjusted dates, so prices and accrued interest are unaffected; only reported payment dates can be off by a day.
+- Floating-rate bonds, inflation-indexed bonds, callable bonds, STRIPS and state development loans with special features are not modelled.
+- No ex-coupon (shut period) handling.
+- Scalar pricing takes 0.2 to 1.3 ms per bond because contractual amounts use exact rational arithmetic. Large books should use the batch path.
+
+## Platform
+
+- The Docker images were not built on the development machine because its Docker engine was unavailable. The compose file validates and every step in the Dockerfiles was run directly on the host, but a container build has not been observed end to end.
+- The rate limiter is per process. With several workers or instances the effective limit multiplies.
+- The API saturates near 60 to 70 req/s per worker on the test machine because each valuation writes about 20 rows through the ORM.
+- The walk-forward backtest takes about 20 s and is recomputed when data changes (in a background thread at start-up).
+- Tests and benchmarks were run on Windows 11 only. The Linux code paths in the containers are standard, but untested here.
+- The dashboard screenshots in `docs/screenshots/` were captured while the Next.js development indicator was still enabled, so a small badge may appear in a corner.
+- Anonymous read access is on by default for local convenience.
