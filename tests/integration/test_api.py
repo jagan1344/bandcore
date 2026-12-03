@@ -52,6 +52,12 @@ class TestSystem:
         r = client.get(f"{API}/bonds", headers={"X-Request-ID": "abc123"})
         assert r.headers["X-Request-ID"] == "abc123" and r.headers["X-Content-Type-Options"] == "nosniff"
 
+    def test_system_status(self, client):
+        r = client.get(f"{API}/system/status")
+        assert r.status_code == 200, r.text
+        d = r.json()
+        assert d["database"]["revision"] and d["counts"]["observations"] > 0 and d["intraday"]["status"] == "UNCONFIGURED"
+
     def test_unknown_route_error_format(self, client):
         _err(client.get(f"{API}/bonds/999999999"), 404, "not_found")
 
@@ -253,3 +259,27 @@ class TestCurvesAndMarketData:
         # a SYNTHETIC curve imported by another test must never become the default curve
         assert ov["curve"]["category"] == "MODEL_DERIVED"
         assert any(a["source"] == "INTRADAY" for a in ov["alerts"])
+
+
+DASHBOARD_GETS = [
+    "/api/health/ready", f"{API}/analytics/overview", f"{API}/bonds?size=5", f"{API}/bonds/summary",
+    f"{API}/curves?size=5", f"{API}/curves/latest", f"{API}/market-data/providers", f"{API}/market-data/freshness",
+    f"{API}/market-data/jobs", f"{API}/market-data/quality?passed=false", f"{API}/market-data/observations?size=5",
+    f"{API}/analytics/validation/convention", f"{API}/analytics/elasticity", f"{API}/system/status",
+]
+
+
+@pytest.mark.parametrize("path", DASHBOARD_GETS)
+def test_dashboard_read_endpoints(client, path):
+    """Every read endpoint the dashboard calls answers 200 for an anonymous (viewer) client."""
+    r = client.get(path)
+    assert r.status_code == 200, f"{path}: {r.status_code} {r.text[:300]}"
+
+
+def test_bond_pages(client):
+    b = client.get(f"{API}/bonds", params={"bond_type": "FIXED", "size": 1}).json()["items"][0]
+    for sub in ("", "/history", "/schedule", "/observations"):
+        assert client.get(f"{API}/bonds/{b['id']}{sub}").status_code == 200, sub
+    c = client.get(f"{API}/curves/latest").json()
+    assert client.get(f"{API}/curves/compare", params={"ids": str(c["id"])}).status_code == 200
+    assert client.post(f"{API}/risk/portfolio", json={}).status_code == 200

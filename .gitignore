@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.local.example
 .pgdata/
 .venv/
 __pycache__/
@@ -18,3 +19,4 @@ frontend/next-env.d.ts
 # large / regenerable artefacts
 benchmarks/results/*.tmp
 logs/
+*.tsbuildinfo

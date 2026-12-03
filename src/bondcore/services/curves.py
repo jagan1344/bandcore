@@ -209,10 +209,17 @@ def import_curve(session: Session, *, provider_code: str, curve_date: date, data
     return row
 
 
-def grid_values(curve) -> dict:
-    ts = np.array(GRID, dtype=float)
+# denser grid for charts (display only; stored curve points use GRID). Starts at the shortest
+# input maturity (91-day bills) so the chart does not show extrapolation below the data.
+DISPLAY_GRID = [0.25, 0.375, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 14.0,
+                16.0, 18.0, 20.0, 22.5, 25.0, 27.5, 30.0, 35.0, 40.0]
+
+
+def grid_values(curve, tenors: list[float] | None = None) -> dict:
+    tenors = tenors or DISPLAY_GRID
+    ts = np.array(tenors, dtype=float)
     return {
-        "tenors": GRID,
+        "tenors": tenors,
         "zero": [curve.zero_rate(float(t)) for t in ts],
         "par": [curve.par_yield(float(t), 2) if t >= 0.5 else None for t in ts],
         "df": [curve.discount_factor(float(t)) for t in ts],

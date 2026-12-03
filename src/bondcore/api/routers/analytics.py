@@ -159,8 +159,8 @@ def system_status(db: Session = Depends(get_db), _: Principal = Depends(get_prin
                     .group_by(m.DataQualityResult.severity, m.DataQualityResult.passed)).all()
     from alembic.runtime.migration import MigrationContext
 
-    with db.connection() as conn:
-        rev = MigrationContext.configure(conn).get_current_revision()
+    # do not use the connection as a context manager: that would close the session's connection
+    rev = MigrationContext.configure(db.connection()).get_current_revision()
     return {
         "engine_version": __version__, "environment": s.env, "database": {"revision": rev, "reachable": True},
         "counts": counts,
