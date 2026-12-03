@@ -1,0 +1,20 @@
+# secrets & local state
+.env
+.env.*
+!.env.example
+.pgdata/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+# large / regenerable artefacts
+benchmarks/results/*.tmp
+logs/
