@@ -21,7 +21,15 @@ if config.config_file_name is not None:
 from bondcore.config import get_settings  # noqa: E402
 from bondcore.db.models import Base  # noqa: E402
 
-config.set_main_option("sqlalchemy.url", get_settings().database_url.get_secret_value().replace("%", "%%"))
+from bondcore.db.privileges import apply_runtime_grants, runtime_role_for  # noqa: E402
+
+# Migrations run as the schema owner (BONDCORE_MIGRATION_DATABASE_URL); the runtime role named in
+# BONDCORE_DATABASE_URL gets its table grants re-applied after every run.
+_settings = get_settings()
+_runtime_url = _settings.database_url.get_secret_value()
+_migration_url = _settings.migration_database_url.get_secret_value() if _settings.migration_database_url else None
+RUNTIME_ROLE = runtime_role_for(_runtime_url, _migration_url)
+config.set_main_option("sqlalchemy.url", (_migration_url or _runtime_url).replace("%", "%%"))
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
@@ -74,6 +82,8 @@ def run_migrations_online() -> None:
 
         with context.begin_transaction():
             context.run_migrations()
+            if RUNTIME_ROLE:
+                apply_runtime_grants(connection, RUNTIME_ROLE)
 
 
 if context.is_offline_mode():

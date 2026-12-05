@@ -107,7 +107,6 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
   .nav a { white-space: nowrap; padding: 6px 9px; }
   .sidebar-foot { display: none; }
   /* wide tables scroll inside their card instead of widening the page */
-  .card:has(table.t) { overflow-x: auto; }
   label.f { min-width: 0; max-width: 100%; }
   .tabs { overflow-x: auto; max-width: 100%; }
   .tabs button { flex: none; white-space: nowrap; }
@@ -214,3 +213,19 @@ dl.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
 .pager { display: flex; align-items: center; gap: 8px; justify-content: flex-end; padding: 8px 12px; font-size: 12px; color: var(--text-secondary); }
 details.raw summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
 pre.json { background: var(--surface-2); border-radius: 6px; padding: 10px; font-size: 12px; overflow: auto; max-height: 320px; margin: 8px 0 0; }
+
+/* ---------- sign-in and signed-in user ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.login-card { width: 100%; max-width: 380px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.login-card .brand { padding: 0; margin-bottom: 4px; }
+.login-card .btn { width: 100%; padding: 9px 14px; }
+.login-card p { margin: 0; }
+.user-menu { display: flex; align-items: center; gap: 10px; flex: none; }
+.user-id { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.user-name { font-weight: 600; }
+.role-tag { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+  font-weight: 600; text-transform: capitalize; }
+.btn.ghost { background: transparent; padding: 5px 10px; font-size: 12.5px; }
+@media (max-width: 640px) { .user-name { display: none; } }
+/* a table wider than its card scrolls inside the card instead of widening the page (any screen width) */
+.card:has(table.t) { overflow-x: auto; }

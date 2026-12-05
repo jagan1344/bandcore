@@ -23,8 +23,8 @@ export default function SystemPage() {
             <div className="card stat"><div className="label">Engine</div><div className="value" style={{ fontSize: 18 }}>v{data.engine_version}</div><div className="foot">environment: {data.environment}</div></div>
             <div className="card stat"><div className="label">Intraday feed</div><div className="value" style={{ fontSize: 18 }}><StatusBadge status={data.intraday.status} /></div>
               <div className="foot">no live prices are shown</div></div>
-            <div className="card stat"><div className="label">Access</div><div className="value" style={{ fontSize: 18 }}>{data.auth.anonymous_read ? "Read open" : "Key required"}</div>
-              <div className="foot">rate limit {data.auth.rate_limit_per_minute}/min per client</div></div>
+            <div className="card stat"><div className="label">Access</div><div className="value" style={{ fontSize: 18 }}>{data.auth.anonymous_read ? "Read open" : "Sign-in required"}</div>
+              <div className="foot">signed in as {data.auth.caller?.role} · rate limit {data.auth.rate_limit_per_minute}/min</div></div>
           </div>
           <div className="grid g3">
             <Card title="Stored records" flush>

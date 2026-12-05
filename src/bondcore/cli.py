@@ -5,6 +5,9 @@
     bondcore fetch-rbi --months N  retrieve RBI auction releases into data/raw/rbi (network)
     bondcore poll-rbi              daily update: RSS -> fetch new releases -> ingest
     bondcore create-user NAME ROLE create an API user and print its key once
+    bondcore set-password NAME     set (or with --role, create) a dashboard sign-in; password from a
+                                   prompt, --password-stdin, or --generate-to FILE (written, not printed)
+    bondcore revoke-sessions NAME  sign a user out everywhere
     bondcore serve                 run the API (uvicorn)
     bondcore report                print validation / accuracy summary
     bondcore demo                  one-command run on the bundled sample data (no database server needed)
@@ -83,6 +86,72 @@ def _create_user(name: str, role: str):
     print(key)
 
 
+def _read_new_password(args) -> str:
+    if args.generate_to:
+        import os
+
+        pw = secrets.token_urlsafe(18)
+        path = os.path.abspath(args.generate_to)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as fh:
+            fh.write(pw + "\n")
+        print(f"password written to {path} (not printed)", file=sys.stderr)
+        return pw
+    if args.password_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    import getpass
+
+    pw = getpass.getpass("New password: ")
+    if pw != getpass.getpass("Repeat: "):
+        raise SystemExit("passwords do not match")
+    return pw
+
+
+def _set_password(args) -> int:
+    from bondcore.db import models as m
+    from bondcore.db.session import session_scope
+    from bondcore.services import auth as svc
+
+    with session_scope() as db:
+        user = svc.find_login_user(db, args.name)
+        if user is None and not args.role:
+            raise SystemExit(f"no user {args.name!r}; pass --role to create one")
+        try:
+            pw_hash = svc.hash_password(_read_new_password(args))
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
+        created = user is None
+        if created:
+            user = m.User(username=args.name, role=m.Role(args.role), password_hash=pw_hash, active=True)
+            db.add(user)
+        else:
+            user.password_hash = pw_hash
+            if args.role:
+                user.role = m.Role(args.role)
+            db.flush()
+            svc.revoke_user_sessions(db, user)
+        db.add(m.AuditEvent(actor="cli", action="user.create" if created else "user.set_password", entity_type="user",
+                            entity_id=args.name[:60], details={"role": user.role.value}))
+    print(json.dumps({"user": args.name, "created": created}))
+    return 0
+
+
+def _revoke_sessions(name: str) -> int:
+    from bondcore.db import models as m
+    from bondcore.db.session import session_scope
+    from bondcore.services import auth as svc
+
+    with session_scope() as db:
+        user = svc.find_login_user(db, name)
+        if user is None:
+            raise SystemExit(f"no user {name!r}")
+        n = svc.revoke_user_sessions(db, user)
+        db.add(m.AuditEvent(actor="cli", action="auth.revoke_sessions", entity_type="user", entity_id=name[:60],
+                            details={"revoked": n}))
+    print(json.dumps({"user": name, "sessions_revoked": n}))
+    return 0
+
+
 def _report():
     from bondcore.db.session import session_scope
     from bondcore.services import analytics as an
@@ -109,6 +178,14 @@ def main(argv=None):
     u = sub.add_parser("create-user")
     u.add_argument("name")
     u.add_argument("role", choices=["viewer", "analyst", "admin"])
+    sp = sub.add_parser("set-password")
+    sp.add_argument("name")
+    sp.add_argument("--role", choices=["viewer", "analyst", "admin"], help="create the user with this role, or change it")
+    src = sp.add_mutually_exclusive_group()
+    src.add_argument("--password-stdin", action="store_true", help="read the password from the first line of stdin")
+    src.add_argument("--generate-to", metavar="FILE", help="generate a random password and write it to FILE")
+    rv = sub.add_parser("revoke-sessions")
+    rv.add_argument("name")
     sv = sub.add_parser("serve")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
@@ -136,6 +213,10 @@ def main(argv=None):
         return _poll()
     elif args.cmd == "create-user":
         _create_user(args.name, args.role)
+    elif args.cmd == "set-password":
+        return _set_password(args)
+    elif args.cmd == "revoke-sessions":
+        return _revoke_sessions(args.name)
     elif args.cmd == "serve":
         import uvicorn
 

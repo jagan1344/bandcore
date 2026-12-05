@@ -1,8 +1,8 @@
 # Database schema
 
-PostgreSQL, managed by Alembic (`migrations/versions/5a42941d75a5_initial_schema.py`). This file is generated from the SQLAlchemy models in `src/bondcore/db/models.py`; `alembic check` reports no difference between the models and the migration.
+PostgreSQL, managed by Alembic (`migrations/versions/5a42941d75a5_initial_schema.py`, then `8b2be4460b6d_dashboard_sign_in_passwords_and_sessions.py`). This file was generated from the SQLAlchemy models in `src/bondcore/db/models.py`; `alembic check` reports no difference between the models and the migration.
 
-20 tables. The 11 high-volume tables use BIGINT primary keys on PostgreSQL; the model maps them to INTEGER on SQLite, which only the demo uses. Reference tables use INTEGER keys.
+21 tables. The 12 high-volume tables use BIGINT primary keys on PostgreSQL; the model maps them to INTEGER on SQLite, which only the demo uses. Reference tables use INTEGER keys.
 
 ## audit_events
 
@@ -78,9 +78,11 @@ PostgreSQL, managed by Alembic (`migrations/versions/5a42941d75a5_initial_schema
 | id | INTEGER | no | PK |
 | username | VARCHAR(80) | no | unique |
 | role | VARCHAR(32) | no |  |
-| api_key_hash | VARCHAR(64) | no | unique |
+| api_key_hash | VARCHAR(64) | yes | unique; SHA-256 of the API key, empty for dashboard-only users |
+| password_hash | VARCHAR(255) | yes | scrypt hash for dashboard sign-in, empty for API-key-only users |
 | active | BOOLEAN | no |  |
 | created_at | TIMESTAMP WITH TIME ZONE | no |  |
+| last_login_at | TIMESTAMP WITH TIME ZONE | yes |  |
 
 - unique (api_key_hash)
 - unique (username)
@@ -353,3 +355,26 @@ PostgreSQL, managed by Alembic (`migrations/versions/5a42941d75a5_initial_schema
 | key_rate_dv01 | JSON | yes |  |
 
 - unique (valuation_result_id)
+
+## user_sessions
+
+Dashboard sign-ins. Only the SHA-256 of the session token is stored.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| id | BIGINT | no | PK |
+| token_hash | VARCHAR(64) | no | unique |
+| user_id | INTEGER | no | FK → users.id (CASCADE) |
+| created_at | TIMESTAMP WITH TIME ZONE | no |  |
+| expires_at | TIMESTAMP WITH TIME ZONE | no | absolute end (8 h after sign-in by default) |
+| last_seen_at | TIMESTAMP WITH TIME ZONE | no | idle timeout is measured from here |
+| revoked_at | TIMESTAMP WITH TIME ZONE | yes | set on sign-out, password change or revoke-sessions |
+| client_ip | VARCHAR(64) | yes |  |
+| user_agent | VARCHAR(200) | yes |  |
+
+- unique (token_hash)
+- index ix_user_sessions_user_id (user_id)
+
+## Database roles
+
+The schema belongs to `bondcore_migrator`, which runs migrations. The application connects as `bondcore_app`, which has SELECT, INSERT and UPDATE on the data tables, SELECT and INSERT only on `audit_events`, SELECT only on `alembic_version`, and DELETE in addition on `user_sessions`. Neither role is a superuser. Grants are set by `src/bondcore/db/privileges.py` after every migration; the roles are created by `docker/postgres/roles.sql`. See `SECURITY.md`.

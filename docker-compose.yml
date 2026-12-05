@@ -6,14 +6,20 @@ name: bondcore
 services:
   db:
     image: postgres:18.1-alpine
+    # POSTGRES_USER is the container superuser. It only runs the init script below, which creates
+    # bondcore_migrator (schema owner, used for migrations) and bondcore_app (runtime, row access only).
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-bondcore}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-bondcore}
+      BONDCORE_MIGRATOR_PASSWORD: ${BONDCORE_MIGRATOR_PASSWORD:?set BONDCORE_MIGRATOR_PASSWORD in .env}
+      BONDCORE_APP_PASSWORD: ${BONDCORE_APP_PASSWORD:?set BONDCORE_APP_PASSWORD in .env}
     volumes:
       - pgdata:/var/lib/postgresql
+      - ./docker/postgres/roles.sql:/bondcore-db/roles.sql:ro
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bondcore} -d ${POSTGRES_DB:-bondcore}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-bondcore}"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -31,9 +37,13 @@ services:
       db:
         condition: service_healthy
     environment:
-      BONDCORE_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bondcore}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-bondcore}
+      # the API never receives the superuser password
+      BONDCORE_DATABASE_URL: postgresql+psycopg://bondcore_app:${BONDCORE_APP_PASSWORD}@db:5432/${POSTGRES_DB:-bondcore}
+      BONDCORE_MIGRATION_DATABASE_URL: postgresql+psycopg://bondcore_migrator:${BONDCORE_MIGRATOR_PASSWORD}@db:5432/${POSTGRES_DB:-bondcore}
       BONDCORE_ADMIN_API_KEY: ${BONDCORE_ADMIN_API_KEY:?set BONDCORE_ADMIN_API_KEY in .env}
-      BONDCORE_UI_API_KEY: ${BONDCORE_UI_API_KEY:?set BONDCORE_UI_API_KEY in .env}
+      # the dashboard forwards the browser's address for the per-address sign-in limit; uvicorn
+      # accepts X-Forwarded-For only from these addresses (the API port is published on 127.0.0.1 only)
+      FORWARDED_ALLOW_IPS: "*"
       BONDCORE_CORS_ORIGINS: http://localhost:3000
       BONDCORE_LOG_JSON: "true"
     ports:
@@ -46,7 +56,6 @@ services:
         condition: service_healthy
     environment:
       BONDCORE_API_URL: http://api:8000
-      BONDCORE_UI_API_KEY: ${BONDCORE_UI_API_KEY}
     ports:
       - "127.0.0.1:3000:3000"
 

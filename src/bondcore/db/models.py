@@ -394,9 +394,29 @@ class User(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     username: Mapped[str] = mapped_column(String(80), unique=True)
     role: Mapped[Role] = mapped_column(_enum(Role))
-    api_key_hash: Mapped[str] = mapped_column(String(64), unique=True)  # SHA-256 of the key
+    # programmatic access: SHA-256 of the API key (None for dashboard-only users)
+    api_key_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
+    # dashboard sign-in: scrypt hash in the form scrypt$n$r$p$salt$hash (None for API-key-only users)
+    password_hash: Mapped[str | None] = mapped_column(String(255))
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    last_login_at: Mapped[datetime | None] = mapped_column(TS)
+
+
+class UserSession(Base):
+    """A dashboard sign-in. Only the SHA-256 of the session token is stored."""
+
+    __tablename__ = "user_sessions"
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(TS)
+    expires_at: Mapped[datetime] = mapped_column(TS)  # absolute lifetime
+    last_seen_at: Mapped[datetime] = mapped_column(TS)  # idle timeout is measured from here
+    revoked_at: Mapped[datetime | None] = mapped_column(TS)
+    client_ip: Mapped[str | None] = mapped_column(String(64))
+    user_agent: Mapped[str | None] = mapped_column(String(200))
+    user: Mapped["User"] = relationship()
 
 
 class RolePermission(Base):

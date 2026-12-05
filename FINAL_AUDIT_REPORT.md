@@ -4,6 +4,8 @@ Audit date: 2026-12-03. Machine: Windows 11, AMD Ryzen (family 25 model 80), 12 
 
 Recovery snapshot before any audit change: git tag `pre-audit-2026-12-03` (commit `aed6692`). Nothing was pushed; the repository has no remote.
 
+Security and operational closure: 2026-12-05, same machine (on battery). Recovery point before any change: git tag `pre-security-2026-12-05` (commit `fa4a8b1`) plus `pg_dump` archives of both databases, restored into a scratch database and compared before work began. Section 11 covers this phase; sections 5 to 10 are updated where it changed their findings.
+
 Every claim below has a command in the last section that reproduces it. Where something could not be verified, this report says so.
 
 ## Summary
@@ -15,10 +17,12 @@ Every claim below has a command in the last section that reproduces it. Where so
 | Out-of-sample accuracy | Verified: 18.1 bp RMSE reproduced, no look-ahead; error sources identified |
 | Intraday integration | Not connected. Framework only, not wired into the running API; one batch-crash bug fixed |
 | Freshness and category labels | Verified in API responses and dashboard |
-| Dashboard | Eight pages checked at 1440, 768 and 375 px; responsive layout fixed; production build passes |
-| Docker | Not verified. Docker engine not running on this machine |
-| Security | Reviewed; two design findings open (database superuser, dashboard without login) |
-| Tests | 332 passed after the audit fixes (297 before) |
+| Dashboard | Ten screens (sign-in plus pages A to H, bond detail) captured at 1440 and 390 px with no horizontal overflow and no console errors; production build passes |
+| Database privileges | Fixed 2026-12-05: the API runs as `bondcore_app` (no superuser, no DDL, owns nothing); migrations run as `bondcore_migrator` (not a superuser). 31 privilege tests |
+| Dashboard authentication | Fixed 2026-12-05: password sign-in, server-side sessions, HttpOnly cookies, CSRF, sign-in throttling; anonymous API access off by default. 28 API tests and 43 end-to-end checks |
+| Docker | Not verified. Docker engine still not running on 2026-12-05 |
+| Security | Both open findings from 2026-12-03 fixed; remaining items in section 11 |
+| Tests | 391 passed on 2026-12-05 (332 after the first audit, 297 before it) |
 
 ## Requirements
 
@@ -30,8 +34,9 @@ Every claim below has a command in the last section that reproduces it. Where so
 - Data validation and rejection with stored reasons.
 - Model curve (NSS) with walk-forward validation and no look-ahead.
 - Price elasticity estimate with stated caveats.
-- REST API with API keys, three roles, rate limiting, audit log, uniform error envelope.
-- PostgreSQL schema (20 tables) with Alembic; `alembic check` shows no drift.
+- REST API with API keys and dashboard sessions, three roles, rate limiting, audit log, uniform error envelope.
+- Dashboard sign-in and sign-out, with role boundaries enforced by the API (section 11).
+- PostgreSQL schema (21 tables plus `alembic_version`) with two Alembic revisions; `alembic check` shows no drift. Separate migration and runtime roles (section 11).
 - One-command demo without Docker (`python -m bondcore.demo`, 28.5 s measured earlier).
 - Dashboard pages A to H with category and freshness labels.
 - Pinned dependencies (`requirements.lock`, exact npm versions), no known vulnerabilities (pip-audit, npm audit, run 2026-12-03 before the audit).
@@ -49,7 +54,7 @@ Every claim below has a command in the last section that reproduces it. Where so
 - Live or intraday market data. No authorised provider is connected and no credentials exist. The connector code is a tested framework, and nothing in the running API starts it.
 - Automated CCIL or FBIL retrieval (their terms forbid it or were not confirmed); manual file import only. No CCIL or FBIL data is in the database.
 - Official holiday calendar (weekends only); ex-coupon periods; floating-rate, inflation-indexed and callable bonds.
-- Dashboard user login.
+- User management in the dashboard or API. Accounts and passwords are set with the `bondcore set-password` command; there is no self-service password change or reset.
 
 ## 1. RBI dataset
 
@@ -214,7 +219,16 @@ Fixed during the audit:
 
 Console: after the fixes, page loads produced no new errors. The 500, 502 and 403 entries in the console log came from earlier loads: the fixed `/system/status` bug, the API restarts, and the old audit request.
 
-`npx tsc --noEmit` and `npm run build` pass. Screenshots in `docs/screenshots/` predate these layout changes.
+`npx tsc --noEmit` and `npm run build` pass.
+
+Rechecked on 2026-12-05 after sign-in was added, against the production standalone server (`node server.js`, as in the dashboard image). `audit/capture_screenshots.py` signs in as the local admin, loads each screen in headless Edge and records the page width against the viewport and any console errors (`audit/out/screenshots_desktop.json`, `audit/out/screenshots_mobile.json`):
+
+| Viewport | Screens | Horizontal overflow | Console errors |
+|---|---|---|---|
+| 1440 × 1300 | sign-in, A, B list, B detail, C, D, E, F, G, H | none | none |
+| 390 × 844, touch | same ten | none | none |
+
+The first desktop run found the Overview page 97 px wider than the viewport: the Data sources table did not fit its column at 1440 px, because the table-scroll rule from the first audit applied only below 1100 px. The rule now applies at every width. The System page's access card said "Key required"; it now says "Sign-in required" and shows the caller's role. The screenshots in `docs/screenshots/` (desktop) and `docs/screenshots/mobile/` were captured after both fixes.
 
 ## 6. Docker
 
@@ -222,20 +236,23 @@ Not verified. Docker Desktop's UI processes are running, but its `docker-desktop
 - `docker compose config --quiet` passes;
 - each Dockerfile step (`pip install -r requirements.lock`, `npm ci`, `next build`, `bondcore demo`) succeeds on the host.
 
+Rechecked 2026-12-05: `docker info` fails with "open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified", and `wsl -l -v` lists `docker-desktop` as Stopped. The engine was not started for this check. The compose file with the new role variables passes `docker compose config --quiet`. Not verified in containers: the PostgreSQL init script that creates the two roles, migrations as `bondcore_migrator` inside the API container, the API running as `bondcore_app`, `FORWARDED_ALLOW_IPS` handling, and sign-in through the web container. Each of these was exercised on the host against the local PostgreSQL 18 cluster and the standalone Next.js server.
+
 ## 7. Security and data integrity
 
 | Area | Finding |
 |---|---|
-| Authentication | API keys compared with `hmac.compare_digest`; user keys stored as SHA-256; unknown key → 401 (tested) |
-| Authorisation | Write routes declare permissions; analyst cannot ingest or read audit; audit needs `read_audit` (tested) |
-| Anonymous access | Read-only GETs are open by default (`BONDCORE_ALLOW_ANONYMOUS_READ=true`). Acceptable on localhost; must be off when shared |
+| Authentication | Dashboard users sign in with a password (scrypt) and get a server-side session; programmatic clients use API keys compared with `hmac.compare_digest` and stored as SHA-256. Unknown key or session → 401 (tested). Details in section 11 |
+| Authorisation | Write routes declare permissions; analyst cannot ingest or read audit; audit needs `read_audit`; the same checks hold for sessions (tested) |
+| Anonymous access | Off by default since 2026-12-05: every API route except `/api/health*` needs a session or key (tested). `BONDCORE_ALLOW_ANONYMOUS_READ=true` re-enables read-only access |
 | Rate limiting | Token bucket per key/IP, 429 with `Retry-After` (tested). Per process, so N workers allow N times the limit |
 | SQL | All queries through SQLAlchemy with bound parameters; the only literal SQL is two constant health queries |
 | Error handling | Unhandled exceptions return a generic 500 with a request id; only the exception type is logged |
 | Secrets | `.env` and `frontend/.env.local` untracked; settings use `SecretStr`. Scan of tracked files, `logs/`, `audit/out/`, `out/` and `benchmarks/results/` for the actual values of every key and the database password: no matches |
-| Dashboard proxy | Forwards only `/api/v1/*` and `/api/health*`, strips client headers except content type and request id, caps bodies at 6 MB; X-Frame-Options DENY confirmed (it blocked an iframe during testing) |
-| Database role (open finding) | The application connects as `bondcore`, which is a PostgreSQL superuser locally; in compose it is `POSTGRES_USER`, also a superuser. Recommended: a migration role that owns the schema and a runtime role with SELECT/INSERT/UPDATE/DELETE only. Not changed in this audit because it needs a second connection setting and could not be tested in Docker |
-| Dashboard login (open finding) | The dashboard has no login. Anyone who can reach port 3000 acts with the server-side analyst key (price, import, fit curves). Compose binds it to 127.0.0.1. A shared deployment needs authentication in front of it |
+| Dashboard proxy | Forwards only `/api/v1/*` and `/api/health*` with the signed-in user's session token, strips client headers except content type and request id, caps bodies at 6 MB, requires a same-origin CSRF token on POST; X-Frame-Options DENY confirmed (it blocked an iframe during testing). The shared analyst key it used to add was removed on 2026-12-05 |
+| Database role | Fixed 2026-12-05 (was open on 2026-12-03): runtime and migration roles separated, neither a superuser. Section 11 |
+| Dashboard login | Fixed 2026-12-05 (was open on 2026-12-03): sign-in required for every page and data request. Section 11 |
+| Commit timing (found 2026-12-05) | The request database session committed after the response had been sent (FastAPI's default for `yield` dependencies). A client acting on a response at once could miss the write, and a failed commit would not have changed the status code. Now committed before the response on every route (section 11) |
 | Network | Only rbi.org.in is contacted, at most one request per 2 s |
 
 ## 8. Performance
@@ -262,13 +279,12 @@ API (Locust, mixed workload, before the audit): 1 worker, 1 user p50 12 ms; 4 wo
 ## 9. Remaining limitations
 
 - No live data and no connected intraday provider.
-- Docker build and compose stack unverified.
-- Runtime database role is a superuser; the dashboard has no login.
+- Docker build and compose stack unverified, including the role-creation init script and sign-in through the containers.
+- Sign-in limits that depend on the client address can be evaded by a client that sets `X-Forwarded-For` (section 11). The per-username limit cannot.
 - Model curve accuracy is weak for 1–7 year G-Secs and 182-day bills (see section 3).
 - Elasticity: G-Sec E = 2.17, 95% CI −0.32 to 4.66, R² 0.03. Not significant.
 - Weekend-only calendar, no ex-coupon handling, fixed-coupon bullet bonds and T-Bills only.
 - Windows-only test environment; rate limiter per process.
-- `docs/screenshots/` predate the responsive layout fix.
 
 ## 10. Reproducing the results
 
@@ -277,13 +293,20 @@ Setup (PowerShell or Git Bash, from the repository root):
 ```bash
 python -m venv .venv && . .venv/Scripts/activate
 pip install -r requirements.lock && pip install --no-deps -e .
-cp .env.example .env            # set BONDCORE_DATABASE_URL and keys
+cp .env.example .env            # set the role passwords, both database URLs and the admin key
+# once, as the PostgreSQL superuser, per database (bondcore and bondcore_test):
+BONDCORE_DB_NAME=bondcore psql -h HOST -U SUPERUSER -d postgres -f docker/postgres/roles.sql
 bondcore migrate && bondcore seed
+bondcore set-password admin --role admin --generate-to .secrets/dashboard-admin.txt
 ```
 
 | Result | Command |
 |---|---|
-| All tests (332) | `python -m pytest -q` |
+| All tests (391) | `python -m pytest -q` |
+| Database privilege tests | `python -m pytest -q tests/integration/test_db_privileges.py` |
+| Sign-in and session tests | `python -m pytest -q tests/integration/test_auth.py` |
+| End-to-end sign-in checks (API on 8000, dashboard on 3000, users admin/analyst/viewer) | `python audit/e2e_auth_check.py` |
+| Screenshots and overflow check | `python audit/capture_screenshots.py` and `python audit/capture_screenshots.py --mobile` |
 | Engine audit tests only | `python -m pytest -q tests/engine/test_independent_audit.py` |
 | QuantLib random comparison | `python -m pytest -q tests/engine/test_quantlib_reference.py` |
 | Dataset audit (offline) | `python audit/audit_dataset.py` |
@@ -298,3 +321,103 @@ bondcore migrate && bondcore seed
 | Engine A/B timing, pre-audit tag vs current | `python -I audit/ab_timing.py src` (see the file header for the tagged copy) |
 | Compose file validation | `docker compose config --quiet` |
 | Docker run (not yet verified) | `make run` |
+
+## 11. Security and operational closure (2026-12-05)
+
+### Recovery point
+
+Taken before any change and verified:
+
+| Item | Result |
+|---|---|
+| Git tag | `pre-security-2026-12-05` on `fa4a8b1`, working tree clean |
+| Dumps | `pg_dump -Fc` of `bondcore` and `bondcore_test` in `backups/` (gitignored), SHA-256 in `backups/SHA256SUMS` |
+| Restore test | `bondcore` dump restored into a scratch database: row counts identical in all 21 tables; MD5 over every row of `market_observations` and `raw_documents` identical; scratch database dropped |
+| Previous `.env` | Copied to `backups/` before the database URLs changed |
+
+### Database privileges
+
+Two roles, created by `docker/postgres/roles.sql` (run by the cluster superuser; passwords come from environment variables through `\getenv`, never from the command line):
+
+| Role | Attributes | Used by |
+|---|---|---|
+| `bondcore_migrator` | LOGIN, not superuser, no CREATEROLE, no CREATEDB, connection limit 5. Owns both databases, the `public` schema (through `pg_database_owner`) and every table | `bondcore migrate` and Alembic only (`BONDCORE_MIGRATION_DATABASE_URL`) |
+| `bondcore_app` | LOGIN, not superuser, no CREATEROLE, no CREATEDB, NOINHERIT, member of no role, connection limit 60, `statement_timeout` 120 s, `idle_in_transaction_session_timeout` 60 s | API, seeding, ingestion, CLI (`BONDCORE_DATABASE_URL`) |
+
+`REVOKE ALL ON DATABASE ... FROM PUBLIC` leaves `CONNECT` for `bondcore_app` only, and removes `TEMP`. Nobody but the owner may create objects in `public`. The cluster's bootstrap superuser `bondcore` is no longer used by anything in the application; its password stays in `.env` as `POSTGRES_PASSWORD` for administration and compose.
+
+Table grants are applied by the migration step itself (`src/bondcore/db/privileges.py`, called from `migrations/env.py` after every run), so a table added by a later migration is covered when it is created:
+
+| Tables | `bondcore_app` privileges |
+|---|---|
+| 19 data tables | SELECT, INSERT, UPDATE (the application never deletes rows) |
+| `audit_events` | SELECT, INSERT: the API cannot change or erase the audit trail |
+| `alembic_version` | SELECT |
+| `user_sessions` | SELECT, INSERT, UPDATE, DELETE (expired sessions are purged) |
+| all sequences | USAGE, SELECT |
+
+Verified by `tests/integration/test_db_privileges.py` (31 tests, connecting as the real roles):
+- role attributes as above; `bondcore_app` owns no relation and not the database; `bondcore_migrator` owns every table and is not a superuser;
+- the grants on every table equal the policy above;
+- `bondcore_app` can read, insert and update (in a rolled-back transaction);
+- refused with SQLSTATE 42501 for `bondcore_app`: CREATE TABLE, CREATE SCHEMA, CREATE TEMP TABLE, DROP TABLE, ALTER TABLE, CREATE INDEX, TRUNCATE, DELETE on data tables, UPDATE and DELETE on `audit_events`, UPDATE on `alembic_version`, CREATE ROLE, SET ROLE `bondcore_migrator`, `pg_read_file`, COPY TO PROGRAM, CREATE DATABASE, ALTER SYSTEM;
+- a GRANT issued by `bondcore_app` grants nothing (PostgreSQL only warns, so the test checks the resulting privileges);
+- six Alembic operations (add, alter and drop column or table, create and drop index) run on a `bondcore_app` connection are refused; the same operations succeed for `bondcore_migrator`.
+
+Operational checks on the host: `bondcore migrate` as the migrator applied the new revision and the grants; the API started as `bondcore_app` and `/api/health/ready` reports `"least_privilege_role": true`; the API logs a warning at start-up if its role is a superuser, owns the database or can create in the schema. The integration suite migrates `bondcore_test` down to base and up to head as the migrator on every run, then seeds and serves as `bondcore_app`.
+
+### Dashboard authentication
+
+How it works:
+- Accounts are users with a password, created with `bondcore set-password NAME --role ROLE` (prompt, `--password-stdin`, or `--generate-to FILE`, which writes a random password to a file and does not print it). Minimum 12 characters. Changing a password ends the user's sessions; `bondcore revoke-sessions NAME` does so directly.
+- Passwords are hashed with scrypt (N=2^17, r=8, p=1, 16-byte salt; Python standard library, no new dependency). An unknown user costs the same hash computation as a known one.
+- `POST /api/v1/auth/login` returns a 256-bit random session token. The database stores only its SHA-256 in `user_sessions`. Sessions end 8 hours after sign-in or after 30 minutes without a request, and on sign-out, password change or account deactivation.
+- Every failure returns the same 401 `invalid_credentials` message. Failures are written to `audit_events` (attempted name, client address, reason, never the password). Five failures for a username within 15 minutes, counted since its last successful sign-in, block that username; 20 failures from one client address within 15 minutes block that address. Both return 429 with `Retry-After`. The counts come from the database, so they hold across API workers and restarts.
+- The Next.js server keeps the token in the `__Host-bc_session` cookie (HttpOnly, Secure, SameSite=Strict, Path=/, at most 8 h). Browser JavaScript never sees it. `__Host-bc_csrf` holds a SHA-256 derived from the token; page scripts copy it into an `X-CSRF-Token` header on every POST. POST requests also need an `Origin` matching the dashboard host and a same-origin `Sec-Fetch-Site` when one is sent.
+- `src/proxy.ts` (Next.js 16's renamed middleware) redirects page requests without a session cookie to `/login?next=...` and answers API requests with 401. It checks only that the cookie exists. The API validates the token on every data request, so a forged or expired cookie gets 401, and the dashboard clears the cookies and sends the user to sign in. The post-sign-in redirect accepts same-site paths only.
+- The shared dashboard API key (`BONDCORE_UI_API_KEY`) is removed. Anonymous API access is off by default. API keys remain for programmatic clients; the admin key in `.env` is unchanged.
+
+Test results:
+
+| Suite | Result |
+|---|---|
+| `tests/integration/test_auth.py` | 28 passed: sign-in and `me`; case-insensitive usernames; token stored only as a hash; scrypt parameters in the stored hash; wrong password, unknown user, disabled account and API-key-only user all give the identical response; a 300-character password in a validation error is not echoed; failed and successful sign-ins audited without the password; malformed `Authorization` headers; unknown token; a bad session token is not rescued by an API key; absolute expiry; idle expiry; activity refreshes the idle timer; sign-out revokes the token; sign-out needs a session; deactivating a user ends their sessions; viewer, analyst and admin boundaries through sessions (analyst prices but cannot ingest or read the audit log; admin reads it); per-username lockout with `Retry-After`; success resets the username count; per-address limit with a second address unaffected |
+| `tests/integration/test_api.py` | 45 passed, now with anonymous access off: requests without credentials get 401 `authentication_required`, health probes stay open, and the default test client is a viewer API user |
+| `audit/e2e_auth_check.py` against the production standalone dashboard and the API | 43 of 43 checks passed, three runs in a row (`audit/out/e2e_auth.json`): unauthenticated pages redirect to sign-in; proxy and direct API return 401; wrong and unknown credentials; sign-in without `Origin` or from another origin refused; the data proxy does not expose the API's sign-in route; cookie attributes; no token in the response body; CSRF missing, wrong, or right token from another origin all refused; analyst prices, cannot ingest or read the audit log; viewer cannot price; admin reads the audit log, which holds no attempted passwords; forged cookie gives 401 and is cleared; the session token is not accepted as an API key; forged-CSRF sign-out refused; sign-out clears both cookies and revokes the token at the API; per-username throttling (5 × 401 then 429) and per-address throttling (20 × 401 then 429, another address unaffected) through the dashboard |
+| Expiry through the dashboard (ad hoc, same stack) | After moving a live session's `expires_at` into the past, and separately its `last_seen_at` back 31 minutes: data request 401 `session_expired`, both cookies cleared, next page load redirected to sign-in |
+
+Problems found while testing, and fixed:
+- Commit after response. The `get_db` dependency committed after FastAPI had sent the response (the default for `yield` dependencies in FastAPI 0.165). A browser that signed in and posted immediately could reach the API before the session row was committed, and the end-to-end check "viewer cannot price" failed intermittently with 401 `invalid_session`. Every route now uses `Depends(get_db, scope="function")`, which commits before the response is sent. This also affected earlier write routes: a commit failure there would have returned a success status. Sign-in and sign-out also commit explicitly.
+- The first version of the migration privilege test relied on a full Alembic downgrade, which the new revision's guard stops first when password users exist. The test now drives Alembic operations directly.
+- The end-to-end script reused fixed throwaway usernames and one client address, so a second run inside 15 minutes hit the limits it was testing. It now uses fresh names and random addresses per run.
+
+### Findings remaining
+
+| Finding | Detail |
+|---|---|
+| Spoofable client address | The dashboard forwards `X-Forwarded-For`, and Next.js keeps a client-supplied value instead of replacing it. A client can therefore change the address the per-address limit sees. The per-username limit does not depend on it. A shared deployment should put a reverse proxy in front that overwrites `X-Forwarded-For` |
+| Username lockout as denial of service | Five wrong passwords block a username for up to 15 minutes, including its real owner |
+| Rate limiter per process | The general request limiter is still in memory per worker (sign-in limits are not) |
+| No account management interface | Users are created, changed and disabled from the CLI or the database; no password change or reset in the dashboard; no multi-factor authentication |
+| Superuser password in `.env` | `POSTGRES_PASSWORD` sits in the same file as the application settings. The application does not read it; compose passes it only to the database container |
+| Local secret files | `.secrets/` and `backups/` are gitignored. NTFS ignores the 0600 mode requested for generated password files, so they carry the folder's default Windows permissions |
+| Dependency audit not repeated | No dependency was added in this phase; `pip-audit` and `npm audit` were not re-run |
+
+### Operational verification
+
+| Check | Result |
+|---|---|
+| Full test suite | 391 passed (engine 265, market data 21, API 45, sign-in 28, database privileges 31, demo 1) in 135 s |
+| Schema drift | `alembic check`: no new upgrade operations |
+| Dashboard | `npx tsc --noEmit` passes; `npm run build` passes and lists the route guard (Proxy) and the `/login`, `/api/auth/login`, `/api/auth/logout` routes |
+| API and dashboard integration | Production standalone server on 127.0.0.1:3000 against the API on 127.0.0.1:8000: end-to-end checks above |
+| Screenshots | 10 desktop and 10 mobile captures, no overflow, no console errors (section 5) |
+| Secret scan | The actual values of the admin key, both role passwords, the superuser password (current and pre-change) and the three dashboard passwords searched for in all 350 tracked files, 31 untracked files, `logs/` and `audit/out/`, PNG bytes included: no matches. Pattern search (connection strings with passwords, API-key prefixes, bearer tokens, private keys) in committable files found only the `CHANGE_ME` and `USER:PASS` placeholders |
+| Git | No remote configured (`git remote -v` empty); tags `pre-audit-2026-12-03` and `pre-security-2026-12-05` present; work committed locally only |
+| Docker | Not verified (section 6) |
+
+### Not verified
+
+- Anything inside Docker: image builds, the role init script on a fresh PostgreSQL volume, migrations and serving under the two roles in containers, cookies and `X-Forwarded-For` through the web container.
+- Linux and macOS; browsers other than headless Edge for the screenshots (cookie attributes were checked from the raw `Set-Cookie` headers).
+- Behaviour behind a TLS reverse proxy on a host name other than localhost.

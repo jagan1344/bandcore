@@ -20,3 +20,7 @@ frontend/next-env.d.ts
 benchmarks/results/*.tmp
 logs/
 *.tsbuildinfo
+# local recovery dumps
+backups/
+# generated local passwords (bondcore set-password --generate-to)
+.secrets/

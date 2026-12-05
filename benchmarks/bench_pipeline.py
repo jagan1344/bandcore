@@ -33,6 +33,11 @@ def main():
     if not (db_name.endswith("_test") or db_name.endswith("_bench")):
         raise SystemExit(f"refusing to reset database '{db_name}' (name must end in _test or _bench)")
     os.environ["BONDCORE_DATABASE_URL"] = url
+    mig = os.environ.get("BONDCORE_BENCH_MIGRATION_DATABASE_URL")
+    if not mig and Settings().migration_database_url:  # type: ignore[call-arg]
+        mig = Settings().migration_database_url.get_secret_value().rsplit("/", 1)[0] + "/" + url.rsplit("/", 1)[1]  # type: ignore[call-arg,union-attr]
+    if mig:
+        os.environ["BONDCORE_MIGRATION_DATABASE_URL"] = mig
     os.environ["BONDCORE_WARM_ANALYTICS_CACHE"] = "false"
 
     from alembic import command
@@ -49,6 +54,13 @@ def main():
     cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
     cfg.set_main_option("script_location", str(PROJECT_ROOT / "migrations"))
     t0 = time.perf_counter()
+    import sqlalchemy as sa
+
+    eng = sa.create_engine(os.environ.get("BONDCORE_MIGRATION_DATABASE_URL") or url)
+    with eng.begin() as c:  # password-only users block the sign-in downgrade; this database is disposable
+        if c.execute(sa.text("SELECT to_regclass('public.users') IS NOT NULL")).scalar():
+            c.execute(sa.text("DELETE FROM users WHERE api_key_hash IS NULL"))
+    eng.dispose()
     command.downgrade(cfg, "base")
     command.upgrade(cfg, "head")
     t_migrate = time.perf_counter() - t0

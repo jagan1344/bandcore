@@ -89,13 +89,13 @@ def provider_status(db: Session, p: m.Provider) -> dict:
 
 
 @router.get("/providers")
-def providers(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def providers(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     return {"providers": [provider_status(db, p) for p in db.scalars(select(m.Provider).order_by(m.Provider.id)).all()],
             "intraday_note": "No authorised intraday provider is configured. BondCore shows no live prices."}
 
 
 @router.post("/providers/{code}/health-check")
-def health_check(code: str, db: Session = Depends(get_db), principal: Principal = Depends(require("ingest"))):
+def health_check(code: str, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("ingest"))):
     p = db.scalar(select(m.Provider).where(m.Provider.code == code.upper()))
     if p is None:
         raise ApiError(404, "not_found", f"Provider {code} not found")
@@ -121,7 +121,7 @@ def health_check(code: str, db: Session = Depends(get_db), principal: Principal 
 @router.get("/observations")
 def observations(bond_id: int | None = None, observation_type: str | None = None, data_category: str | None = None,
                  validation_status: str | None = None, provider: str | None = None, date_from: date | None = None,
-                 date_to: date | None = None, page: int = 1, size: int = 100, db: Session = Depends(get_db),
+                 date_to: date | None = None, page: int = 1, size: int = 100, db: Session = Depends(get_db, scope="function"),
                  _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     stmt = select(m.MarketObservation)
@@ -145,7 +145,7 @@ def observations(bond_id: int | None = None, observation_type: str | None = None
 
 
 @router.get("/jobs")
-def jobs(page: int = 1, size: int = 50, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def jobs(page: int = 1, size: int = 50, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     total = db.scalar(select(func.count(m.IngestionJob.id)))
     rows = db.scalars(select(m.IngestionJob).order_by(m.IngestionJob.started_at.desc()).offset(off).limit(lim)).all()
@@ -154,7 +154,7 @@ def jobs(page: int = 1, size: int = 50, db: Session = Depends(get_db), _: Princi
 
 @router.get("/quality")
 def quality(job_id: int | None = None, passed: bool | None = None, severity: str | None = None, check_name: str | None = None,
-            page: int = 1, size: int = 100, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+            page: int = 1, size: int = 100, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     stmt = select(m.DataQualityResult)
     if job_id:
@@ -179,7 +179,7 @@ def quality(job_id: int | None = None, passed: bool | None = None, severity: str
 
 
 @router.get("/freshness")
-def freshness(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def freshness(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     rows = db.execute(select(m.Provider.code, m.MarketObservation.data_category, func.max(m.MarketObservation.observation_date),
                              func.count(m.MarketObservation.id))
                       .join(m.Provider).group_by(m.Provider.code, m.MarketObservation.data_category)).all()
@@ -210,7 +210,7 @@ class IngestRequest(BaseModel):
 
 
 @router.post("/ingest/rbi")
-def ingest_rbi(body: IngestRequest, db: Session = Depends(get_db), principal: Principal = Depends(require("ingest"))):
+def ingest_rbi(body: IngestRequest, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("ingest"))):
     """archive: parse already-archived RBI files. rss/backfill: retrieve new releases from RBI first (network)."""
     if not _ingest_lock.acquire(blocking=False):
         raise ApiError(409, "ingestion_running", "Another ingestion is in progress")
@@ -248,7 +248,7 @@ async def import_file(
     rates_in_percent: bool = Form(True),
     compounding: int = Form(0),
     source_reference: str = Form(..., min_length=5, max_length=500),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     principal: Principal = Depends(require("import")),
 ):
     content = await file.read(MAX_UPLOAD_BYTES + 1)

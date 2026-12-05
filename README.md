@@ -29,14 +29,17 @@ Measured on the development machine: the demo ran in 28.5 s. The Docker build co
 ## Full stack (database, API, dashboard)
 
 ```bash
-cp .env.example .env        # fill in POSTGRES_PASSWORD, BONDCORE_ADMIN_API_KEY, BONDCORE_UI_API_KEY
+cp .env.example .env        # fill in POSTGRES_PASSWORD, BONDCORE_MIGRATOR_PASSWORD, BONDCORE_APP_PASSWORD, BONDCORE_ADMIN_API_KEY
 docker compose up --build   # or: make up
+docker compose exec api bondcore set-password admin --role admin   # first dashboard user (prompts for a password)
 ```
 
 - Dashboard: http://localhost:3000
 - API docs (OpenAPI): http://localhost:8000/api/docs
 
-The API container applies migrations and loads the archived RBI data on start. Loading is idempotent, so restarts insert nothing new.
+The API container applies migrations and loads the archived RBI data on start. Loading is idempotent, so restarts insert nothing new. The database container creates two roles on first start: `bondcore_migrator` owns the schema and runs migrations, and the API runs as `bondcore_app`, which can read and write rows but not change the schema. The dashboard needs a sign-in; accounts are created with `bondcore set-password`.
+
+The compose stack has not been run end to end: the Docker engine was not available on the development machine. Every step was run on the host instead (see `FINAL_AUDIT_REPORT.md`, sections 6 and 11).
 
 ## What it does
 
@@ -62,10 +65,10 @@ PostgreSQL: bonds, market_observations (with provenance), data_quality_results, 
      ├──> NSS curve fit per auction date ──> yield_curves (+ points, discount factors)
      │
      ▼
-FastAPI (/api/v1, API-key RBAC, rate limiting, audit log)
+FastAPI (/api/v1, sessions and API keys, RBAC, rate limiting, audit log; runs as a row-access-only DB role)
      │
      ▼
-Next.js dashboard (server-side proxy holds the API key)
+Next.js dashboard (sign-in; session token kept in an HttpOnly cookie by the server-side proxy)
 ```
 
 Details: `docs/ARCHITECTURE.md`.
@@ -77,10 +80,13 @@ Requires Python 3.13 and PostgreSQL (any recent version; developed against 18). 
 ```bash
 python -m venv .venv && . .venv/Scripts/activate        # Linux/macOS: . .venv/bin/activate
 pip install -r requirements.lock && pip install --no-deps -e .
-cp .env.example .env                                     # set BONDCORE_DATABASE_URL and keys
-bondcore migrate
+cp .env.example .env                                     # role passwords, both database URLs, admin key
+# once per database, as the PostgreSQL superuser (creates bondcore_migrator and bondcore_app):
+BONDCORE_DB_NAME=bondcore psql -h 127.0.0.1 -U postgres -d postgres -f docker/postgres/roles.sql
+bondcore migrate                                         # runs as bondcore_migrator
 bondcore seed                                            # ingest data/raw/rbi + fit curves (~45 s)
-bondcore serve                                           # API on http://127.0.0.1:8000
+bondcore set-password admin --role admin                 # dashboard account (prompts for a password)
+bondcore serve                                           # API on http://127.0.0.1:8000, as bondcore_app
 ```
 
 Dashboard:
@@ -88,11 +94,11 @@ Dashboard:
 ```bash
 cd frontend
 npm ci
-cp .env.local.example .env.local                         # BONDCORE_API_URL, BONDCORE_UI_API_KEY
+cp .env.local.example .env.local                         # BONDCORE_API_URL
 npm run dev                                              # http://127.0.0.1:3000
 ```
 
-Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `bondcore poll-rbi` (daily update from RBI's RSS feed), `bondcore create-user NAME ROLE`, `bondcore report` (accuracy summary).
+Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `bondcore poll-rbi` (daily update from RBI's RSS feed), `bondcore create-user NAME ROLE` (API key for programmatic access, printed once), `bondcore set-password NAME [--role ROLE]` and `bondcore revoke-sessions NAME` (dashboard accounts), `bondcore report` (accuracy summary).
 
 ## Tests
 
@@ -100,7 +106,7 @@ Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `b
 python -m pytest -q
 ```
 
-332 tests: 265 engine (including 80 random and 14 edge-case comparisons with QuantLib, a from-scratch reference and the pricing invariants), 21 market-data, 45 API/database integration tests against a separate `bondcore_test` database (skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
+391 tests: 265 engine (including 80 random and 14 edge-case comparisons with QuantLib, a from-scratch reference and the pricing invariants), 21 market-data, 104 integration tests against a separate `bondcore_test` database (45 API, 28 sign-in and session, 31 database privilege; skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
 
 ## Results (measured)
 

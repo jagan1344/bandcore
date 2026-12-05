@@ -63,7 +63,13 @@ class TestSystem:
 
 
 class TestAuth:
-    def test_anonymous_can_read_but_not_price(self, client, gsec):
+    def test_no_credentials_rejected(self, anon):
+        # anonymous access is off by default; health endpoints stay open for probes
+        _err(anon.get(f"{API}/bonds"), 401, "authentication_required")
+        _err(anon.post(f"{API}/pricing/value", json={}), 401, "authentication_required")
+        assert anon.get("/api/health").status_code == 200
+
+    def test_viewer_can_read_but_not_price(self, client, gsec):
         assert client.get(f"{API}/bonds").status_code == 200
         _err(client.post(f"{API}/pricing/value", json={"bond_id": gsec["bond"]["id"], "settlement_date": "2026-12-04",
                                                         "method": "yield", "value": 7}), 403, "forbidden")
@@ -78,17 +84,10 @@ class TestAuth:
         assert r.status_code == 200
         _err(client.post(f"{API}/market-data/ingest/rbi", headers=analyst, json={"mode": "archive"}), 403, "forbidden")
 
-    def test_dashboard_key_is_analyst(self, client, ui_key, gsec):
-        r = client.post(f"{API}/pricing/value", headers=ui_key, json={"bond_id": gsec["bond"]["id"],
-                        "settlement_date": gsec["yield"]["settlement_date"], "method": "yield", "value": "7"})
-        assert r.status_code == 200 and r.json()["status"] == "OK"
-        _err(client.post(f"{API}/market-data/ingest/rbi", headers=ui_key, json={"mode": "archive"}), 403, "forbidden")
-        _err(client.get(f"{API}/audit", headers=ui_key), 403, "forbidden")
-
-    def test_system_status_reports_caller_permissions(self, client, admin, ui_key):
+    def test_system_status_reports_caller_permissions(self, client, admin, analyst):
         # the dashboard uses this to avoid requesting the audit log with a key that cannot read it
-        assert client.get(f"{API}/system/status", headers=ui_key).json()["auth"]["caller"] == \
-            {"name": "dashboard", "role": "analyst", "can_read_audit": False}
+        assert client.get(f"{API}/system/status", headers=analyst).json()["auth"]["caller"] == \
+            {"name": "test-analyst", "role": "analyst", "can_read_audit": False}
         assert client.get(f"{API}/system/status", headers=admin).json()["auth"]["caller"]["can_read_audit"] is True
         assert client.get(f"{API}/system/status").json()["auth"]["caller"]["role"] == "viewer"
 
@@ -103,7 +102,7 @@ class TestAuth:
         r = client.get(f"{API}/audit", headers=admin)
         assert r.status_code == 200 and r.json()["total"] > 0
 
-    def test_rate_limit(self, seeded_db, monkeypatch):
+    def test_rate_limit(self, seeded_db, admin, monkeypatch):
         from fastapi.testclient import TestClient
 
         from bondcore.api.app import create_app
@@ -113,7 +112,7 @@ class TestAuth:
         monkeypatch.setenv("BONDCORE_RATE_LIMIT_BURST", "3")
         get_settings.cache_clear()
         try:
-            with TestClient(create_app()) as c:
+            with TestClient(create_app(), headers=admin) as c:
                 codes = [c.get(f"{API}/bonds", params={"size": 1}).status_code for _ in range(5)]
                 assert codes[:3] == [200, 200, 200] and codes[3] == 429
                 r = c.get(f"{API}/bonds")
@@ -290,7 +289,7 @@ DASHBOARD_GETS = [
 
 @pytest.mark.parametrize("path", DASHBOARD_GETS)
 def test_dashboard_read_endpoints(client, path):
-    """Every read endpoint the dashboard calls answers 200 for an anonymous (viewer) client."""
+    """Every read endpoint the dashboard calls answers 200 for a viewer."""
     r = client.get(path)
     assert r.status_code == 200, f"{path}: {r.status_code} {r.text[:300]}"
 

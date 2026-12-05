@@ -1,0 +1,224 @@
+{
+  "run_at": "2026-12-05T05:42:15+00:00",
+  "web": "http://localhost:3000",
+  "api": "http://127.0.0.1:8000",
+  "passed": 43,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "unauthenticated / redirects to sign-in",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "check": "unauthenticated /bonds redirects to sign-in",
+      "ok": true,
+      "detail": "307 /login?next=%2Fbonds"
+    },
+    {
+      "check": "unauthenticated /pricing redirects to sign-in",
+      "ok": true,
+      "detail": "307 /login?next=%2Fpricing"
+    },
+    {
+      "check": "unauthenticated /system redirects to sign-in",
+      "ok": true,
+      "detail": "307 /login?next=%2Fsystem"
+    },
+    {
+      "check": "sign-in page is public",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proxy without session returns 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proxy POST without session returns 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "direct API without credentials returns 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "API liveness probe stays open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wrong password rejected with generic message",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "check": "unknown user gets the same response",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sign-in without Origin refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross-site sign-in refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "API sign-in is not reachable through the data proxy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "analyst signs in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "response body carries no session token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "session cookie is HttpOnly, Secure, SameSite=Strict, Path=/, __Host- prefixed",
+      "ok": true,
+      "detail": "expires, httponly, max-age, path, samesite, secure"
+    },
+    {
+      "check": "session cookie lifetime is at most 8 hours",
+      "ok": true,
+      "detail": "max-age=28799"
+    },
+    {
+      "check": "CSRF cookie is readable by page scripts but Secure and Strict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "signed-in / renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "signed-in /bonds renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "signed-in /system renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "me reports analyst via session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "POST without CSRF header refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "POST with wrong CSRF token refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "POST from another origin refused even with the token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "analyst prices a bond with a valid CSRF token",
+      "ok": true,
+      "detail": "200 OK"
+    },
+    {
+      "check": "analyst cannot ingest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "analyst cannot read the audit log",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "system status tells the page the analyst lacks read_audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "viewer cannot price",
+      "ok": true,
+      "detail": "403 forbidden"
+    },
+    {
+      "check": "admin reads the audit log",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "failed sign-ins are audited without the attempted password",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "forged session cookie gets 401 from the API and the cookie is cleared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "session token is not accepted as an API key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "session token works directly against the API (bearer)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sign-out with a forged CSRF token refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sign-out succeeds and clears both cookies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "signed-out token is revoked at the API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "after sign-out pages redirect to sign-in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sixth failed attempt for one user is throttled with Retry-After",
+      "ok": true,
+      "detail": "[401, 401, 401, 401, 401] then 429 retry-after=897"
+    },
+    {
+      "check": "after 20 failures from one address, sign-in from it is throttled even for a valid user",
+      "ok": true,
+      "detail": "20 x 401 then 429"
+    },
+    {
+      "check": "another address is unaffected",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

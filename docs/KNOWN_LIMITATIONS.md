@@ -25,14 +25,12 @@
 
 ## Platform
 
-- The Docker images were not built on the development machine because its Docker engine was unavailable. The compose file validates and every step in the Dockerfiles was run directly on the host, but a container build has not been observed end to end.
+- The Docker images were not built on the development machine because its Docker engine was unavailable (checked again on 2026-12-05). The compose file validates and every step in the Dockerfiles was run directly on the host, but a container build has not been observed end to end. That includes the database init script that creates the two PostgreSQL roles and sign-in through the web container.
 - The rate limiter is per process. With several workers or instances the effective limit multiplies.
 - The API saturates near 60 to 70 req/s per worker on the test machine because each valuation writes about 20 rows through the ORM.
 - The walk-forward backtest takes about 20 s and is recomputed when data changes (in a background thread at start-up).
 - Tests and benchmarks were run on Windows 11 only. The Linux code paths in the containers are standard, but untested here.
-- The dashboard screenshots in `docs/screenshots/` were captured while the Next.js development indicator was still enabled, so a small badge may appear in a corner.
-- Anonymous read access is on by default for local convenience.
-- The application connects to PostgreSQL as a superuser role (locally and in compose). A separate least-privilege runtime role is recommended; see `SECURITY.md`.
-- The dashboard has no login: anyone who can reach port 3000 acts with the dashboard's analyst key.
-- The dashboard screenshots predate the responsive-layout fix made in the final audit.
+- Dashboard accounts are managed only from the CLI (`bondcore set-password`, `bondcore revoke-sessions`). There is no password change or reset in the dashboard, and no multi-factor authentication.
+- Five failed sign-ins lock a username for up to 15 minutes, which a third party can trigger. The per-address sign-in limit relies on `X-Forwarded-For`, which a client can set unless a reverse proxy overwrites it.
+- Session cookies are Secure. Browsers accept them on http://localhost; any other host name needs HTTPS.
 - On 30E/360 bonds whose coupon periods are not 180 days (e.g. a 29 February maturity), BondCore pays the fixed half-coupon as in G-Sec practice; QuantLib pays coupon x day-count fraction, so the two differ by about 2e-5 in price on such bonds.

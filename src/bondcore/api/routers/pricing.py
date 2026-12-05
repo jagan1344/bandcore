@@ -86,7 +86,7 @@ def _engine_value(v: ValueRequest) -> Decimal | None:
 
 
 @router.post("/pricing/value")
-def value(body: ValueRequest, db: Session = Depends(get_db), principal: Principal = Depends(require("price"))):
+def value(body: ValueRequest, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("price"))):
     try:
         if body.bond_id is not None:
             b = db.get(m.Bond, body.bond_id)
@@ -126,7 +126,7 @@ class YtmRequest(BaseModel):
 
 
 @router.post("/pricing/ytm")
-def ytm(body: YtmRequest, db: Session = Depends(get_db), _: Principal = Depends(require("price"))):
+def ytm(body: YtmRequest, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(require("price"))):
     if (body.bond_id is None) == (body.bond is None):
         raise ApiError(422, "invalid_request", "Provide exactly one of bond_id or bond")
     try:
@@ -158,7 +158,7 @@ class BatchRequest(BaseModel):
 
 
 @router.post("/pricing/batch")
-def batch(body: BatchRequest, db: Session = Depends(get_db), _: Principal = Depends(require("price"))):
+def batch(body: BatchRequest, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(require("price"))):
     """Vectorised batch valuation (not persisted). Items failing validation are reported individually."""
     ids = {i.bond_id for i in body.items}
     rows = {b.id: b for b in db.scalars(select(m.Bond).where(m.Bond.id.in_(ids))).all()}
@@ -206,7 +206,7 @@ def batch(body: BatchRequest, db: Session = Depends(get_db), _: Principal = Depe
 
 # ------------------------------------------------------------------ valuation history
 @router.get("/valuations")
-def list_valuations(page: int = 1, size: int = 50, bond_id: int | None = None, db: Session = Depends(get_db),
+def list_valuations(page: int = 1, size: int = 50, bond_id: int | None = None, db: Session = Depends(get_db, scope="function"),
                     _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     stmt = select(m.ValuationRequest).join(m.ValuationResult, isouter=True)
@@ -231,7 +231,7 @@ def list_valuations(page: int = 1, size: int = 50, bond_id: int | None = None, d
 
 
 @router.get("/valuations/{valuation_id}")
-def get_valuation(valuation_id: int, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def get_valuation(valuation_id: int, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     res = db.get(m.ValuationResult, valuation_id)
     if res is None:
         raise ApiError(404, "not_found", "Valuation not found")
@@ -273,7 +273,7 @@ class ScenarioRequest(BaseModel):
 
 
 @router.post("/risk/scenarios")
-def scenarios(body: ScenarioRequest, db: Session = Depends(get_db), principal: Principal = Depends(require("run_scenario"))):
+def scenarios(body: ScenarioRequest, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("run_scenario"))):
     b = _bond(db, body.bond_id)
     shocks = [Shock(ShockKind(s.kind), s.size_bp, s.pivot_years, s.name or "") for s in body.shocks] if body.shocks else list(STANDARD_SHOCKS)
     try:
@@ -318,7 +318,7 @@ class PortfolioRequest(BaseModel):
 
 
 @router.post("/risk/portfolio")
-def portfolio(body: PortfolioRequest, db: Session = Depends(get_db), _: Principal = Depends(require("read"))):
+def portfolio(body: PortfolioRequest, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(require("read"))):
     """Revalue holdings on a yield curve. Without holdings, a hypothetical equal-face (₹1 crore each)
     portfolio of all live, priceable securities is used and labelled as such."""
     settle = body.settlement_date or date.today()

@@ -22,17 +22,17 @@ router = APIRouter(tags=["analytics"])
 
 
 @router.get("/analytics/validation/convention")
-def convention(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def convention(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     return an.cached(db, "convention", an.convention_reproduction)
 
 
 @router.get("/analytics/validation/out-of-sample")
-def out_of_sample(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def out_of_sample(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     return an.cached(db, "oos", an.out_of_sample_backtest)
 
 
 @router.get("/analytics/elasticity")
-def elasticity(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def elasticity(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     bt = an.cached(db, "oos", an.out_of_sample_backtest)
     return an.elasticity_from_backtest(bt)
 
@@ -56,7 +56,7 @@ def elasticity_scenario(body: ElasticityScenario, _: Principal = Depends(get_pri
 
 
 @router.get("/analytics/overview")
-def overview(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def overview(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     today = date.today()
     curve = cs.latest_curve(db)
     prev_curve = None
@@ -151,7 +151,7 @@ def overview(db: Session = Depends(get_db), _: Principal = Depends(get_principal
 
 
 @router.get("/system/status")
-def system_status(db: Session = Depends(get_db), principal: Principal = Depends(get_principal)):
+def system_status(db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(get_principal)):
     s = get_settings()
     counts = {name: db.scalar(select(func.count()).select_from(t)) for name, t in (
         ("bonds", m.Bond), ("observations", m.MarketObservation), ("raw_documents", m.RawDocument), ("curves", m.YieldCurve),
@@ -163,10 +163,13 @@ def system_status(db: Session = Depends(get_db), principal: Principal = Depends(
                     .group_by(m.DataQualityResult.severity, m.DataQualityResult.passed)).all()
     from alembic.runtime.migration import MigrationContext
 
+    from bondcore.db.privileges import describe_current_role
+
     # do not use the connection as a context manager: that would close the session's connection
     rev = MigrationContext.configure(db.connection()).get_current_revision()
     return {
-        "engine_version": __version__, "environment": s.env, "database": {"revision": rev, "reachable": True},
+        "engine_version": __version__, "environment": s.env, "database": {"revision": rev, "reachable": True,
+                                                                   "role": describe_current_role(db.connection())},
         "counts": counts,
         "calculations": [{"status": st, "count": n, "avg_calc_ms": float(a) if a is not None else None} for st, n, a in val_stats],
         "data_quality": [{"severity": sv, "passed": p, "count": n} for sv, p, n in dq],
@@ -178,7 +181,7 @@ def system_status(db: Session = Depends(get_db), principal: Principal = Depends(
 
 
 @router.get("/audit")
-def audit(page: int = 1, size: int = 100, action: str | None = None, db: Session = Depends(get_db),
+def audit(page: int = 1, size: int = 100, action: str | None = None, db: Session = Depends(get_db, scope="function"),
           _: Principal = Depends(require("read_audit"))):
     off, lim = paginate(page, size)
     stmt = select(m.AuditEvent)

@@ -3,15 +3,15 @@
 BondCore has four layers. Each depends only on the layer below it.
 
 ```
-frontend/ (Next.js 16, React 19)        browser ──> /api/bc/* proxy (adds X-API-Key server-side)
+frontend/ (Next.js 16, React 19)        browser ──> /login, /api/auth/*, /api/bc/* proxy (session cookie → Bearer token)
         │
-src/bondcore/api/ (FastAPI)              /api/v1/*, auth, RBAC, rate limit, audit, error envelope
+src/bondcore/api/ (FastAPI)              /api/v1/*, sessions and API keys, RBAC, rate limit, audit, error envelope
         │
 src/bondcore/services/                   valuation, curve building, analytics, bond mapping
 src/bondcore/marketdata/                 RBI connector, parsers, validation, freshness, file import, intraday framework
         │
 src/bondcore/engine/                     pure pricing library: no I/O, no database, no clock
-src/bondcore/db/ + migrations/           SQLAlchemy models, Alembic revision, PostgreSQL
+src/bondcore/db/ + migrations/           SQLAlchemy models, Alembic revisions, PostgreSQL (schema owner and runtime role)
 ```
 
 ## Engine (`src/bondcore/engine`)
@@ -57,7 +57,13 @@ FastAPI app built in `app.py:create_app`. Middleware assigns a request id, appli
 
 ## Frontend (`frontend/`)
 
-Next.js app router with eight pages (A overview, B bonds, C pricing, D curves, E market data, F risk, G scenarios, H system). The browser never sees an API key: requests go to `/api/bc/[...path]`, a server route that forwards to the API with `BONDCORE_UI_API_KEY`. That key maps to an analyst principal, so the dashboard can price, import and fit curves but cannot ingest or read the audit log.
+Next.js app router with a sign-in page and eight pages (A overview, B bonds, C pricing, D curves, E market data, F risk, G scenarios, H system).
+
+Sign-in goes through `/api/auth/login`, a server route that calls the API's `/api/v1/auth/login` and stores the returned session token in an HttpOnly, Secure, SameSite=Strict cookie, plus a CSRF cookie derived from it. Data requests go to `/api/bc/[...path]`, which forwards to the API with the token as a Bearer header and, for POST, first checks the Origin and the CSRF header. `src/proxy.ts` sends requests without a session cookie to `/login`. The API validates the token on every request and applies the user's role, so the dashboard can do exactly what the signed-in user may do. Browser code never sees a token or key.
+
+## Database access
+
+The API, seeding and ingestion connect as `bondcore_app`, which can read, insert and update rows but owns nothing and cannot change the schema; it can only append to `audit_events`. Migrations run as `bondcore_migrator`, the owner of the schema, and re-apply the runtime role's table grants after every run (`src/bondcore/db/privileges.py`). Neither is a superuser. The request database session commits before the response is sent.
 
 ## Execution flow for one valuation
 

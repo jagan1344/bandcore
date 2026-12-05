@@ -69,7 +69,7 @@ def latest_by_bond(db: Session, bond_ids: list[int]) -> dict[int, dict]:
 def list_bonds(
     q: str | None = None, bond_type: str | None = None, maturity_from: date | None = None, maturity_to: date | None = None,
     include_matured: bool = False, sort: Literal["maturity", "code", "coupon"] = "maturity",
-    page: int = 1, size: int = 50, db: Session = Depends(get_db), _: Principal = Depends(get_principal),
+    page: int = 1, size: int = 50, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal),
 ):
     off, lim = paginate(page, size)
     stmt = select(m.Bond)
@@ -93,7 +93,7 @@ def list_bonds(
 
 
 @router.get("/summary")
-def universe_summary(db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def universe_summary(db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     today = date.today()
     rows = db.execute(select(m.Bond.bond_type, m.Bond.priceable, func.count()).where(m.Bond.maturity_date > today)
                       .group_by(m.Bond.bond_type, m.Bond.priceable)).all()
@@ -107,7 +107,7 @@ def universe_summary(db: Session = Depends(get_db), _: Principal = Depends(get_p
 
 
 @router.get("/{bond_id}")
-def get_bond(bond_id: int, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def get_bond(bond_id: int, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     b = db.get(m.Bond, bond_id)
     if b is None:
         raise ApiError(404, "not_found", f"Bond {bond_id} not found")
@@ -142,7 +142,7 @@ class BondCreate(BaseModel):
 
 
 @router.post("", status_code=201)
-def create_bond(body: BondCreate, db: Session = Depends(get_db), principal: Principal = Depends(require("import"))):
+def create_bond(body: BondCreate, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("import"))):
     if db.scalar(select(m.Bond).where(m.Bond.security_code == body.security_code)):
         raise ApiError(409, "duplicate", f"Bond {body.security_code} already exists")
     row = m.Bond(
@@ -170,7 +170,7 @@ def create_bond(body: BondCreate, db: Session = Depends(get_db), principal: Prin
 
 
 @router.get("/{bond_id}/schedule")
-def bond_schedule(bond_id: int, settlement: date | None = None, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def bond_schedule(bond_id: int, settlement: date | None = None, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     b = db.get(m.Bond, bond_id)
     if b is None:
         raise ApiError(404, "not_found", f"Bond {bond_id} not found")
@@ -191,7 +191,7 @@ def bond_schedule(bond_id: int, settlement: date | None = None, db: Session = De
 
 @router.get("/{bond_id}/observations")
 def bond_observations(bond_id: int, observation_type: str | None = None, page: int = 1, size: int = 100,
-                      db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+                      db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     stmt = select(m.MarketObservation).where(m.MarketObservation.bond_id == bond_id)
     if observation_type:
@@ -204,7 +204,7 @@ def bond_observations(bond_id: int, observation_type: str | None = None, page: i
 
 
 @router.get("/{bond_id}/history")
-def bond_history(bond_id: int, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def bond_history(bond_id: int, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     """Observed auction yields/prices over time, with the BondCore curve-implied yield on each curve date
     where one exists (model values are labelled MODEL_DERIVED)."""
     b = db.get(m.Bond, bond_id)

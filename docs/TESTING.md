@@ -1,12 +1,12 @@
 # Testing
 
 ```bash
-python -m pytest -q                 # everything (332 tests)
+python -m pytest -q                 # everything (391 tests)
 python -m pytest -q -m "not db"     # no database needed
 python -m pytest -q tests/engine    # engine only
 ```
 
-Last full run on the development machine (after the final audit): 332 passed.
+Last full run on the development machine (2026-12-05, after the security closure): 391 passed in 135 s.
 
 | Suite | File | Tests |
 |---|---|---|
@@ -17,6 +17,8 @@ Last full run on the development machine (after the final audit): 332 passed.
 | Curves, scenarios, batch, elasticity | `tests/engine/test_curves_scenarios.py` | 15 |
 | Market-data units | `tests/marketdata/test_ingestion_units.py` | 21 |
 | API and database integration | `tests/integration/test_api.py` | 45 |
+| Sign-in, sessions, throttling | `tests/integration/test_auth.py` | 28 |
+| PostgreSQL role privileges | `tests/integration/test_db_privileges.py` | 31 |
 | End-to-end demo | `tests/demo/test_demo.py` | 1 |
 
 Counts include parametrised cases. Markers: `db` (needs PostgreSQL), `slow`, `network` (none of the default tests touch the network).
@@ -53,12 +55,14 @@ Edge cases: settlement on or after maturity, near-maturity bonds, negative yield
 
 ## Integration
 
-Runs against a separate database (`BONDCORE_TEST_DATABASE_URL`, or the main URL with the database name changed to `bondcore_test`). The fixture downgrades to base, upgrades to head, ingests the archive and fits curves once per session, with a random admin key generated for the run. Skipped if the database is unreachable.
+Runs against a separate database (`BONDCORE_TEST_DATABASE_URL` and `BONDCORE_TEST_MIGRATION_DATABASE_URL`, or the configured URLs with the database name changed to `bondcore_test`). The fixture downgrades to base and upgrades to head as the migration role, then ingests the archive, fits curves and serves requests as the runtime role, once per session, with random keys and passwords generated for the run. Anonymous access is off, as in production; the default test client is a viewer API user. Skipped if the database is unreachable.
 
 What it covers:
 
 - health, readiness and security headers;
-- 401 for unknown keys, 403 for missing permissions, analyst cannot ingest, audit log needs `read_audit`, 429 with `Retry-After`;
+- 401 without credentials and for unknown keys, 403 for missing permissions, analyst cannot ingest, audit log needs `read_audit`, 429 with `Retry-After`;
+- sign-in: identical failures for wrong password, unknown, disabled and password-less users; token and password stored only as hashes; absolute and idle expiry; sign-out revocation; role boundaries through sessions; per-username and per-address throttling;
+- database roles: runtime role attributes and grants, 17 privileged statements and 6 Alembic operations refused for the runtime role, DDL allowed for the migration role;
 - the API reproduces RBI cut-off yields within 0.005 bp and matches the engine exactly;
 - market valuations carry HISTORICAL_OBSERVED source and an old input returns `OK_STALE_INPUT`;
 - batch results equal single results;
@@ -77,3 +81,15 @@ What it covers:
 - `npx tsc --noEmit` and `next build` pass for the dashboard.
 - `alembic check` reports no drift between the models and the migration.
 - `pip-audit` reports no known vulnerabilities in the pinned Python dependencies; `npm audit --omit=dev` reports none for the dashboard.
+
+## End-to-end checks against a running stack
+
+Not part of pytest, because they need the API on port 8000 and the built dashboard on port 3000, with local users `admin`, `analyst` and `viewer` whose passwords are in `.secrets/dashboard-NAME.txt`:
+
+```bash
+python audit/e2e_auth_check.py               # 43 checks: redirects, cookies, CSRF, roles, sign-out, throttling
+python audit/capture_screenshots.py          # desktop screenshots + overflow and console-error check
+python audit/capture_screenshots.py --mobile # 390 x 844
+```
+
+Last run 2026-12-05: 43 of 43 checks passed three times in a row; 10 screens at each size with no horizontal overflow and no console errors.

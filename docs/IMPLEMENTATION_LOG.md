@@ -1,6 +1,6 @@
 # Implementation log
 
-All work was done on 2026-12-03 in `D:\yubi`, with local git commits only. No remote is configured and nothing was pushed or deployed.
+Work was done on 2026-12-03 and 2026-12-05 in `D:\yubi`, with local git commits only. No remote is configured and nothing was pushed or deployed.
 
 ## Commits
 
@@ -62,6 +62,25 @@ Recovery tag `pre-audit-2026-12-03` was created before any change. Findings and 
 | Below 1100 px the sidebar filled the first screen and pages overflowed horizontally | Compact header with a scrollable nav row; tables, tabs and selects fit the viewport |
 
 Audit tooling added: `audit/audit_dataset.py` (archive, database and live RBI verification), `audit/oos_error_report.py` (out-of-sample breakdown), `tests/engine/test_independent_audit.py`.
+
+## Security and operational closure (2026-12-05)
+
+Recovery point before any change: git tag `pre-security-2026-12-05` and `pg_dump` archives of `bondcore` and `bondcore_test` in `backups/` (gitignored), restored into a scratch database and compared (row counts in all tables, row hashes of observations and raw documents). Evidence and results: `FINAL_AUDIT_REPORT.md`, section 11.
+
+| Change | Reason |
+|---|---|
+| Roles `bondcore_migrator` (schema owner) and `bondcore_app` (runtime) from `docker/postgres/roles.sql`; `BONDCORE_MIGRATION_DATABASE_URL`; runtime grants re-applied by `migrations/env.py` after every migration | The API connected as a PostgreSQL superuser |
+| `audit_events` insert-only for the runtime role; no DELETE or TRUNCATE on data tables | The application never deletes rows, and must not be able to rewrite its audit trail |
+| Alembic revision `8b2be4460b6d`: `users.password_hash`, `users.last_login_at`, nullable `users.api_key_hash`, `user_sessions` | Dashboard sign-in |
+| `/api/v1/auth/login`, `/logout`, `/me`; Bearer sessions in `get_principal`; scrypt passwords; failed sign-ins counted from `audit_events` | The dashboard had no login and used a shared analyst key |
+| Next.js `/login`, `/api/auth/login`, `/api/auth/logout`, `src/proxy.ts` route guard, session cookie and CSRF checks in the data proxy, user and sign-out in the top bar | Same |
+| `BONDCORE_UI_API_KEY` removed; `BONDCORE_ALLOW_ANONYMOUS_READ` now defaults to false | Shared credential and open reads |
+| `Depends(get_db, scope="function")` on every route | The request session committed after the response was sent; found when a sign-in followed by an immediate request intermittently got 401 |
+| Table-scroll rule applied at every width | Overview page overflowed by 97 px at 1440 px |
+| `bondcore set-password`, `bondcore revoke-sessions` | Account management without printing passwords |
+| `audit/e2e_auth_check.py`, `audit/capture_screenshots.py` | Repeatable end-to-end and screenshot checks against the running stack |
+
+Mistakes of my own during this phase, caught before commit: a Python patch script wrote CRLF line endings into several files (reverted to each file's original endings), and a heredoc swallowed backslashes in two edits (a CLI string literal and a curl example; both fixed). A planned `role_permissions` restriction was dropped after checking that authorisation reads permissions from code, not from that table.
 
 ## Checks run before the final snapshot
 

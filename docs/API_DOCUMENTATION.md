@@ -4,11 +4,12 @@ Base URL `http://127.0.0.1:8000`. Interactive docs at `/api/docs`, schema at `/a
 
 ## Authentication and roles
 
-Send `X-API-Key: <key>`. Keys come from three places:
+Two kinds of credential:
 
-- `BONDCORE_ADMIN_API_KEY` in the environment: role admin.
-- `BONDCORE_UI_API_KEY`: the dashboard's server-side key, role analyst.
-- Users created with `bondcore create-user NAME ROLE`: the key is printed once and only its SHA-256 is stored.
+- A session token from `POST /api/v1/auth/login`, sent as `Authorization: Bearer <token>`. This is how the dashboard works: its server keeps the token in an HttpOnly cookie and adds the header when it forwards a request. Sessions end 8 hours after sign-in, after 30 minutes without a request, or on sign-out. Accounts are created with `bondcore set-password NAME --role ROLE`; only a scrypt hash of the password is stored.
+- An API key in `X-API-Key: <key>`, for scripts and integrations. `BONDCORE_ADMIN_API_KEY` in the environment has role admin; users created with `bondcore create-user NAME ROLE` get a key that is printed once and stored as SHA-256.
+
+When both are sent, the session is used. Keys and hashes are compared in constant time.
 
 | Role | Permissions |
 |---|---|
@@ -16,13 +17,24 @@ Send `X-API-Key: <key>`. Keys come from three places:
 | analyst | read, price, import, fit_curve, run_scenario |
 | admin | analyst permissions plus ingest, manage_users, read_audit |
 
-Requests without a key are treated as viewer while `BONDCORE_ALLOW_ANONYMOUS_READ=true` (the default for local use). Set it to `false` to require a key everywhere. Keys are compared in constant time.
+Every route except `/api/health` and `/api/health/ready` needs a session or a key. `BONDCORE_ALLOW_ANONYMOUS_READ=true` lets requests without credentials read as viewer; it is off by default.
 
-Errors: 401 `invalid_api_key` or `authentication_required`, 403 `forbidden`.
+Errors: 401 `authentication_required`, `invalid_api_key`, `invalid_session` (unknown, malformed or signed-out token) or `session_expired`; 403 `forbidden`.
+
+### Sign-in
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/api/v1/auth/login -H 'content-type: application/json' \
+     -d '{"username": "analyst", "password": "..."}'
+# {"token": "...", "token_type": "bearer", "expires_at": "2026-12-05T19:02:05+00:00",
+#  "idle_timeout_s": 1800, "user": {"name": "analyst", "role": "analyst", "permissions": [...]}}
+```
+
+A wrong password, an unknown user, a disabled account and a user without a password all get the same 401 `invalid_credentials`. After 5 failures for one username, or 20 from one client address, within 15 minutes, sign-in returns 429 `login_rate_limited` with `Retry-After`. A successful sign-in resets the username count. Failures are recorded in the audit log as `auth.login_failed` with the attempted name and address, never the password.
 
 ## Rate limiting
 
-Token bucket per key (or per client IP when anonymous): `BONDCORE_RATE_LIMIT_PER_MINUTE` (default 240) with burst `BONDCORE_RATE_LIMIT_BURST` (default 60). Exceeding it returns 429 with a `Retry-After` header. `/api/health*` is exempt. The bucket is per process; see `SECURITY.md`.
+Token bucket per session token or key (or per client IP when neither is sent): `BONDCORE_RATE_LIMIT_PER_MINUTE` (default 240) with burst `BONDCORE_RATE_LIMIT_BURST` (default 60). Exceeding it returns 429 with a `Retry-After` header. `/api/health*` is exempt. The bucket is per process; see `SECURITY.md`.
 
 ## Error format
 
@@ -41,7 +53,10 @@ Prices, yields and risk numbers are returned as decimal strings so no precision 
 | Method | Path | Permission | Purpose |
 |---|---|---|---|
 | GET | /api/health | none | liveness |
-| GET | /api/health/ready | none | database reachable and migration revision |
+| GET | /api/health/ready | none | database reachable, migration revision, `least_privilege_role` |
+| POST | /api/v1/auth/login | none | username and password → session token (throttled) |
+| POST | /api/v1/auth/logout | session | revoke the calling session |
+| GET | /api/v1/auth/me | any credential | caller's name, role, permissions, session expiry |
 | GET | /api/v1/bonds | read | list; `q`, `bond_type`, `maturity_from`, `maturity_to`, `include_matured`, `sort`, `page`, `size` |
 | POST | /api/v1/bonds | import | create a bond master record |
 | GET | /api/v1/bonds/summary | read | universe counts by type and maturity bucket |
@@ -141,4 +156,4 @@ Shock kinds: PARALLEL, STEEPENER, FLATTENER, BUTTERFLY. With no `shocks`, the st
 
 ## Command line
 
-`bondcore migrate | seed | serve | demo [--out DIR] | fetch-rbi --months N | poll-rbi | create-user NAME ROLE | report`.
+`bondcore migrate | seed | serve | demo [--out DIR] | fetch-rbi --months N | poll-rbi | create-user NAME ROLE | set-password NAME [--role ROLE] [--password-stdin | --generate-to FILE] | revoke-sessions NAME | report`.

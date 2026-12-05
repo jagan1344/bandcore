@@ -1,0 +1,110 @@
+{
+  "web": "http://localhost:3000",
+  "user_role": "admin",
+  "viewport": [
+    390,
+    844
+  ],
+  "pages": [
+    {
+      "page": "login",
+      "path": "/login",
+      "landed_on": "/login",
+      "heading": "Sign in",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "a-overview",
+      "path": "/",
+      "landed_on": "/",
+      "heading": "Market overview",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "b-bond-explorer",
+      "path": "/bonds",
+      "landed_on": "/bonds",
+      "heading": "Bond explorer",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "b-bond-detail",
+      "path": "/bonds/15",
+      "landed_on": "/bonds/15",
+      "heading": "5.91% GS 2028",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "c-pricing",
+      "path": "/pricing",
+      "landed_on": "/pricing",
+      "heading": "Pricing workbench",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "d-yield-curves",
+      "path": "/curves",
+      "landed_on": "/curves",
+      "heading": "Yield curve analytics",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "e-market-data",
+      "path": "/market-data",
+      "landed_on": "/market-data",
+      "heading": "Market data centre",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "f-risk",
+      "path": "/risk",
+      "landed_on": "/risk",
+      "heading": "Risk analytics",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "g-scenario-lab",
+      "path": "/scenarios",
+      "landed_on": "/scenarios",
+      "heading": "Scenario lab",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    },
+    {
+      "page": "h-system",
+      "path": "/system",
+      "landed_on": "/system",
+      "heading": "System & audit",
+      "doc_width": 390,
+      "viewport": 390,
+      "overflow_px": 0,
+      "console_errors": []
+    }
+  ]
+}

@@ -19,6 +19,8 @@ def hash_key(key: str) -> str:
 class Principal:
     name: str
     role: str
+    auth: str = "api_key"  # api_key | session | anonymous
+    session_id: int | None = None
 
     @property
     def permissions(self) -> set[str]:
@@ -28,7 +30,7 @@ class Principal:
         return perm in self.permissions
 
 
-ANONYMOUS = Principal("anonymous", "viewer")
+ANONYMOUS = Principal("anonymous", "viewer", auth="anonymous")
 
 
 def constant_time_equal(a: str, b: str) -> bool:

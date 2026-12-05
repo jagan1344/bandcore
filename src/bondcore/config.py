@@ -15,11 +15,20 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="BONDCORE_", env_file=".env", extra="ignore")
 
     env: str = "local"
+    # runtime connection: a role limited to row access on the BondCore tables (see docker/postgres/roles.sql)
     database_url: SecretStr = Field(..., description="SQLAlchemy URL, e.g. postgresql+psycopg://user:pass@host/db")
+    # schema owner used only for migrations; falls back to database_url when not set (SQLite demo, tests)
+    migration_database_url: SecretStr | None = None
     admin_api_key: SecretStr | None = None
-    # optional key for the dashboard's server-side proxy; granted the analyst role (read, price, import, fit, scenarios)
-    ui_api_key: SecretStr | None = None
-    allow_anonymous_read: bool = True  # read-only endpoints without a key (local deployments)
+    # read-only endpoints without credentials; off unless explicitly enabled
+    allow_anonymous_read: bool = False
+
+    # dashboard sign-in sessions
+    session_ttl_s: int = 8 * 3600  # absolute lifetime
+    session_idle_s: int = 30 * 60  # expires after this long without a request
+    login_failure_window_s: int = 15 * 60
+    login_max_failures_per_user: int = 5  # failed attempts per username in the window (reset by a success)
+    login_max_failures_per_ip: int = 20  # failed attempts per client address in the window
     cors_origins: str = "http://localhost:3000"
     rate_limit_per_minute: int = 240
     warm_analytics_cache: bool = True

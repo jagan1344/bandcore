@@ -38,7 +38,7 @@ def curve_detail(c: m.YieldCurve) -> dict:
 
 
 @router.get("")
-def list_curves(category: str | None = None, page: int = 1, size: int = 100, db: Session = Depends(get_db),
+def list_curves(category: str | None = None, page: int = 1, size: int = 100, db: Session = Depends(get_db, scope="function"),
                 _: Principal = Depends(get_principal)):
     off, lim = paginate(page, size)
     stmt = select(m.YieldCurve)
@@ -50,7 +50,7 @@ def list_curves(category: str | None = None, page: int = 1, size: int = 100, db:
 
 
 @router.get("/latest")
-def latest(on_or_before: date | None = None, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def latest(on_or_before: date | None = None, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     c = cs.latest_curve(db, on_or_before)
     if c is None:
         raise ApiError(404, "not_found", "No yield curve stored")
@@ -58,7 +58,7 @@ def latest(on_or_before: date | None = None, db: Session = Depends(get_db), _: P
 
 
 @router.get("/compare")
-def compare(ids: str = Query(..., description="comma-separated curve ids (max 6)"), db: Session = Depends(get_db),
+def compare(ids: str = Query(..., description="comma-separated curve ids (max 6)"), db: Session = Depends(get_db, scope="function"),
             _: Principal = Depends(get_principal)):
     try:
         id_list = [int(x) for x in ids.split(",") if x.strip()][:6]
@@ -74,7 +74,7 @@ def compare(ids: str = Query(..., description="comma-separated curve ids (max 6)
 
 
 @router.get("/{curve_id}")
-def get_curve(curve_id: int, db: Session = Depends(get_db), _: Principal = Depends(get_principal)):
+def get_curve(curve_id: int, db: Session = Depends(get_db, scope="function"), _: Principal = Depends(get_principal)):
     c = db.get(m.YieldCurve, curve_id)
     if c is None:
         raise ApiError(404, "not_found", f"Curve {curve_id} not found")
@@ -82,7 +82,7 @@ def get_curve(curve_id: int, db: Session = Depends(get_db), _: Principal = Depen
 
 
 @router.get("/{curve_id}/interpolate")
-def interpolate(curve_id: int, tenor: float = Query(gt=0, le=50), db: Session = Depends(get_db),
+def interpolate(curve_id: int, tenor: float = Query(gt=0, le=50), db: Session = Depends(get_db, scope="function"),
                 _: Principal = Depends(get_principal)):
     c = db.get(m.YieldCurve, curve_id)
     if c is None:
@@ -114,7 +114,7 @@ class FitRequest(BaseModel):
 
 
 @router.post("/fit", status_code=201)
-def fit(body: FitRequest, db: Session = Depends(get_db), principal: Principal = Depends(require("fit_curve"))):
+def fit(body: FitRequest, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("fit_curve"))):
     try:
         row = cs.fit_curve_for_date(db, body.curve_date, window_days=body.window_days)
     except EngineError as exc:
@@ -141,7 +141,7 @@ class ImportCurve(BaseModel):
 
 
 @router.post("/import", status_code=201)
-def import_curve(body: ImportCurve, db: Session = Depends(get_db), principal: Principal = Depends(require("import"))):
+def import_curve(body: ImportCurve, db: Session = Depends(get_db, scope="function"), principal: Principal = Depends(require("import"))):
     scale = 100.0 if body.rates_in_percent else 1.0
     params = None
     if body.params:

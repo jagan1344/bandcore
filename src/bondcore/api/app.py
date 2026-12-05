@@ -16,11 +16,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from bondcore import __version__
 from bondcore.config import get_settings
+from bondcore.db.privileges import describe_current_role
 from bondcore.db.session import get_engine
 from bondcore.engine.errors import EngineError
 from bondcore.logging_setup import configure_logging, get_logger
 
-from .routers import analytics, bonds, curves, marketdata, pricing
+from .routers import analytics, auth, bonds, curves, marketdata, pricing
 from .security import TokenBucketLimiter
 
 log = get_logger("bondcore.api")
@@ -39,6 +40,14 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level, settings.log_json)
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        try:
+            with get_engine().connect() as conn:
+                role = describe_current_role(conn)
+            if role.get("least_privilege") is False:
+                log.warning("db.role_not_least_privilege", role=role.get("role"),
+                            detail="the API should connect as the runtime role, not the schema owner or a superuser")
+        except Exception as exc:  # noqa: BLE001
+            log.warning("db.role_check_failed", error=type(exc).__name__)
         if settings.warm_analytics_cache:
             from bondcore.services.analytics import warm_cache
 
@@ -61,7 +70,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
         allow_methods=["GET", "POST"],
-        allow_headers=["X-API-Key", "Content-Type"],
+        allow_headers=["X-API-Key", "Authorization", "Content-Type"],
     )
     limiter = TokenBucketLimiter(settings.rate_limit_per_minute, settings.rate_limit_burst)
 
@@ -69,7 +78,8 @@ def create_app() -> FastAPI:
     async def request_context(request: Request, call_next):
         rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:16]
         request.state.request_id = rid
-        client = request.headers.get("X-API-Key") or (request.client.host if request.client else "unknown")
+        client = (request.headers.get("Authorization") or request.headers.get("X-API-Key")
+                  or (request.client.host if request.client else "unknown"))
         if not request.url.path.startswith("/api/health"):
             ok, retry = limiter.allow(client)
             if not ok:
@@ -89,7 +99,10 @@ def create_app() -> FastAPI:
     @app.exception_handler(StarletteHTTPException)
     async def http_exc(request: Request, exc: StarletteHTTPException):
         if isinstance(exc.detail, dict) and "code" in exc.detail:
-            return _error(exc.status_code, exc.detail["code"], exc.detail["message"], request, exc.detail.get("details"))
+            resp = _error(exc.status_code, exc.detail["code"], exc.detail["message"], request, exc.detail.get("details"))
+            for k, v in (exc.headers or {}).items():
+                resp.headers[k] = v
+            return resp
         return _error(exc.status_code, "http_error", str(exc.detail), request)
 
     @app.exception_handler(RequestValidationError)
@@ -116,11 +129,13 @@ def create_app() -> FastAPI:
             with get_engine().connect() as conn:
                 conn.execute(text("SELECT 1"))
                 rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
+                role = describe_current_role(conn)
         except Exception as exc:  # noqa: BLE001
             return _error(503, "not_ready", f"database unavailable: {type(exc).__name__}", request)
-        return {"status": "ready", "database": "ok", "migration": rev}
+        return {"status": "ready", "database": "ok", "migration": rev,
+                "least_privilege_role": role.get("least_privilege")}
 
-    for r in (bonds.router, pricing.router, curves.router, marketdata.router, analytics.router):
+    for r in (auth.router, bonds.router, pricing.router, curves.router, marketdata.router, analytics.router):
         app.include_router(r, prefix="/api/v1")
     return app
 

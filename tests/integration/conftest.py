@@ -2,8 +2,10 @@
 scratch and seeded from the archived RBI press releases (real data, copied to a temp
 data directory so tests never write into the repository's data/ folder).
 
-The test database URL is BONDCORE_TEST_DATABASE_URL, or BONDCORE_DATABASE_URL with the
-database name replaced by ``bondcore_test``. Tests are skipped if it is unreachable.
+The test database URLs are BONDCORE_TEST_DATABASE_URL (runtime role) and
+BONDCORE_TEST_MIGRATION_DATABASE_URL (schema owner), or the configured URLs with the database
+name replaced by ``bondcore_test``. Migrations run as the schema owner and everything else as
+the runtime role, as in production. Tests are skipped if the database is unreachable.
 """
 
 from __future__ import annotations
@@ -18,18 +20,31 @@ import pytest
 from bondcore.config import PROJECT_ROOT, Settings
 
 ADMIN_KEY = "bc_test_admin_" + secrets.token_urlsafe(24)  # generated per run; not a real credential
-UI_KEY = "bc_test_ui_" + secrets.token_urlsafe(24)
+VIEWER_KEY = "bc_test_viewer_" + secrets.token_urlsafe(24)
 
 
-def _test_url() -> str | None:
-    if os.environ.get("BONDCORE_TEST_DATABASE_URL"):
-        return os.environ["BONDCORE_TEST_DATABASE_URL"]
-    try:
-        base = Settings().database_url.get_secret_value()  # type: ignore[call-arg]
-    except Exception:  # noqa: BLE001
-        return None
-    head, _, _db = base.rpartition("/")
+def _rename_db(url: str) -> str:
+    head, _, _db = url.rpartition("/")
     return f"{head}/bondcore_test"
+
+
+def _test_urls() -> tuple[str, str] | None:
+    """(runtime URL, migration URL) for the test database.
+
+    BONDCORE_TEST_DATABASE_URL / BONDCORE_TEST_MIGRATION_DATABASE_URL, or the configured URLs with
+    the database renamed to ``bondcore_test``. Without a migration URL both are the same login.
+    """
+    try:
+        s = Settings()  # type: ignore[call-arg]
+        base = s.database_url.get_secret_value()
+        mig = s.migration_database_url.get_secret_value() if s.migration_database_url else None
+    except Exception:  # noqa: BLE001
+        base = mig = None
+    runtime = os.environ.get("BONDCORE_TEST_DATABASE_URL") or (_rename_db(base) if base else None)
+    if not runtime:
+        return None
+    migration = os.environ.get("BONDCORE_TEST_MIGRATION_DATABASE_URL") or (_rename_db(mig) if mig else runtime)
+    return runtime, migration
 
 
 def _reset_caches():
@@ -43,11 +58,22 @@ def _reset_caches():
     analytics.clear_cache()
 
 
+def _drop_password_users(migration_url: str) -> None:
+    import sqlalchemy as sa
+
+    eng = sa.create_engine(migration_url)
+    with eng.begin() as c:
+        if c.execute(sa.text("SELECT to_regclass('public.users') IS NOT NULL")).scalar():
+            c.execute(sa.text("DELETE FROM users WHERE api_key_hash IS NULL"))
+    eng.dispose()
+
+
 @pytest.fixture(scope="session")
 def seeded_db(tmp_path_factory):
-    url = _test_url()
-    if not url:
+    urls = _test_urls()
+    if not urls:
         pytest.skip("No database configured for integration tests")
+    url, migration_url = urls
     import sqlalchemy as sa
 
     try:
@@ -58,13 +84,17 @@ def seeded_db(tmp_path_factory):
 
     data_dir = tmp_path_factory.mktemp("data")
     shutil.copytree(PROJECT_ROOT / "data" / "raw" / "rbi", data_dir / "raw" / "rbi")
-    saved = {k: os.environ.get(k) for k in ("BONDCORE_DATABASE_URL", "BONDCORE_ADMIN_API_KEY", "BONDCORE_DATA_DIR",
+    saved = {k: os.environ.get(k) for k in ("BONDCORE_DATABASE_URL", "BONDCORE_MIGRATION_DATABASE_URL", "BONDCORE_ADMIN_API_KEY", "BONDCORE_DATA_DIR",
                                             "BONDCORE_RATE_LIMIT_PER_MINUTE", "BONDCORE_RATE_LIMIT_BURST",
-                                            "BONDCORE_WARM_ANALYTICS_CACHE", "BONDCORE_UI_API_KEY")}
-    os.environ.update({"BONDCORE_DATABASE_URL": url, "BONDCORE_ADMIN_API_KEY": ADMIN_KEY, "BONDCORE_DATA_DIR": str(data_dir),
+                                            "BONDCORE_WARM_ANALYTICS_CACHE", "BONDCORE_ALLOW_ANONYMOUS_READ",
+                                            "BONDCORE_LOGIN_MAX_FAILURES_PER_IP")}
+    os.environ.update({"BONDCORE_DATABASE_URL": url, "BONDCORE_MIGRATION_DATABASE_URL": migration_url, "BONDCORE_ADMIN_API_KEY": ADMIN_KEY, "BONDCORE_DATA_DIR": str(data_dir),
                        "BONDCORE_RATE_LIMIT_PER_MINUTE": "100000", "BONDCORE_RATE_LIMIT_BURST": "100000",
                        "BONDCORE_WARM_ANALYTICS_CACHE": "false",
-                       "BONDCORE_UI_API_KEY": UI_KEY})
+                       # production default: no anonymous access
+                       "BONDCORE_ALLOW_ANONYMOUS_READ": "false",
+                       # every TestClient request comes from "testclient"; per-IP throttling is tested with its own addresses
+                       "BONDCORE_LOGIN_MAX_FAILURES_PER_IP": "1000"})
     _reset_caches()
 
     from alembic import command
@@ -72,6 +102,7 @@ def seeded_db(tmp_path_factory):
 
     cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
     cfg.set_main_option("script_location", str(PROJECT_ROOT / "migrations"))
+    _drop_password_users(migration_url)  # the sign-in downgrade refuses while they exist
     command.downgrade(cfg, "base")
     command.upgrade(cfg, "head")
 
@@ -85,6 +116,11 @@ def seeded_db(tmp_path_factory):
         stats = {"inserted": job.records_inserted, "documents": job.documents_fetched, "rejected": job.rejected}
     with session_scope() as db:
         stats["curves"] = len(rebuild_model_curves(db))
+    from bondcore.api.security import hash_key
+    from bondcore.db import models as m
+
+    with session_scope() as db:
+        db.add(m.User(username="test-viewer", role=m.Role("viewer"), api_key_hash=hash_key(VIEWER_KEY)))
     # never return the URL: pytest prints fixture values on failure and it contains the password
     yield {"data_dir": data_dir, "seed": stats}
 
@@ -100,12 +136,27 @@ def seeded_db(tmp_path_factory):
 
 
 @pytest.fixture(scope="session")
-def client(seeded_db):
-    from fastapi.testclient import TestClient
-
+def app(seeded_db):
     from bondcore.api.app import create_app
 
-    with TestClient(create_app()) as c:
+    return create_app()
+
+
+@pytest.fixture(scope="session")
+def client(app):
+    """Authenticated as a viewer API user unless a test sends its own credentials."""
+    from fastapi.testclient import TestClient
+
+    with TestClient(app, headers={"X-API-Key": VIEWER_KEY}) as c:
+        yield c
+
+
+@pytest.fixture(scope="session")
+def anon(app):
+    """No credentials at all."""
+    from fastapi.testclient import TestClient
+
+    with TestClient(app) as c:
         yield c
 
 
@@ -133,6 +184,20 @@ def pytest_collection_modifyitems(items):
             it.add_marker(pytest.mark.db)
 
 
+PASSWORDS: dict[str, str] = {}
+
+
 @pytest.fixture(scope="session")
-def ui_key():
-    return {"X-API-Key": UI_KEY}
+def dashboard_users(seeded_db):
+    """Password users for sign-in tests (random passwords, never printed)."""
+    from bondcore.db import models as m
+    from bondcore.db.session import session_scope
+    from bondcore.services.auth import hash_password
+
+    with session_scope() as db:
+        for name, role in (("dash-admin", "admin"), ("dash-analyst", "analyst"), ("dash-viewer", "viewer"),
+                           ("dash-disabled", "analyst")):
+            PASSWORDS[name] = secrets.token_urlsafe(18)
+            db.add(m.User(username=name, role=m.Role(role), password_hash=hash_password(PASSWORDS[name]),
+                          active=name != "dash-disabled"))
+    return PASSWORDS
