@@ -24,3 +24,5 @@ logs/
 backups/
 # generated local passwords (bondcore set-password --generate-to)
 .secrets/
+# generated output (demo, reports)
+/out/

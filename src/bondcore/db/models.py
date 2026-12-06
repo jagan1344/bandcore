@@ -33,6 +33,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -95,6 +96,16 @@ def _enum(e):
 
 TS = DateTime(timezone=True)
 
+# Security identifier mapping. Plain strings with CHECK constraints (portable to the SQLite demo).
+IDENTITY_STATUSES = ("UNVERIFIED", "VERIFIED", "NEEDS_REVIEW", "COMPOSITE")
+CLAIM_STATUSES = ("CANDIDATE", "VERIFIED", "REJECTED", "SUPERSEDED", "CONFLICT")
+MATCH_METHODS = ("EXACT_ATTRIBUTES", "ISIN_ONLY", "NAME_SUGGESTION", "MANUAL")
+CONFIDENCES = ("HIGH", "MEDIUM", "LOW")
+REVIEW_REASONS = ("AMBIGUOUS_MATCH", "ATTRIBUTE_CONFLICT", "ISIN_ALREADY_ASSIGNED", "BOND_HAS_OTHER_ISIN",
+                  "SOURCE_DISAGREEMENT", "NAME_SUGGESTION_ONLY", "COMPOSITE_BOND", "INVALID_ISIN", "NO_MATCH")
+REVIEW_STATES = ("OPEN", "RESOLVED", "DISMISSED")
+REVIEW_RESOLUTIONS = ("VERIFIED", "REJECTED", "SUPERSEDED_EXISTING", "SPLIT_REQUIRED", "DEFERRED")
+
 
 # --------------------------------------------------------------------------- reference data
 class Issuer(Base):
@@ -146,12 +157,19 @@ class Bond(Base):
     source_url: Mapped[str | None] = mapped_column(String(400))
     created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now(), onupdate=func.now())
+    # identifier mapping (investigations/security-identifier-mapping): UNVERIFIED, VERIFIED, NEEDS_REVIEW, or
+    # COMPOSITE for a row known to stand for more than one real security (a T-Bill row holding several tenors)
+    identity_status: Mapped[str] = mapped_column(String(16), default="UNVERIFIED", server_default="UNVERIFIED")
+    tenor_days: Mapped[int | None] = mapped_column(Integer)  # T-Bills / CMBs, when a single tenor is known
 
     issuer: Mapped[Issuer] = relationship()
     __table_args__ = (
         CheckConstraint("face_value > 0", name="ck_bond_face_positive"),
         CheckConstraint("coupon_rate >= 0 AND coupon_rate < 1", name="ck_bond_coupon_decimal"),
         CheckConstraint("frequency IN (0,1,2,4,12)", name="ck_bond_frequency"),
+        CheckConstraint(f"identity_status IN {IDENTITY_STATUSES!r}", name="ck_bond_identity_status"),
+        CheckConstraint("identity_status <> 'COMPOSITE' OR isin IS NULL", name="ck_bond_composite_no_isin"),
+        CheckConstraint("tenor_days IS NULL OR tenor_days > 0", name="ck_bond_tenor_positive"),
         Index("ix_bonds_maturity", "maturity_date"),
     )
 
@@ -439,3 +457,108 @@ class AuditEvent(Base):
     details: Mapped[dict] = mapped_column(JSON, default=dict)
     client_ip: Mapped[str | None] = mapped_column(String(64))
     __table_args__ = (Index("ix_audit_ts", "ts"), Index("ix_audit_action", "action"))
+
+
+# --------------------------------------------------------------------------- security identifier mapping
+def _in(col: str, values: tuple[str, ...]) -> str:
+    return f"{col} IN ({', '.join(repr(v) for v in values)})"
+
+
+_VERIFIED_ISIN = "scheme = 'ISIN' AND status = 'VERIFIED'"
+
+
+class SecurityIdentifier(Base):
+    """One identifier claim (ISIN, a source's name for the security, ...) read from one source document.
+
+    Never computed by BondCore. ``bonds.isin`` may only ever hold a claim that is VERIFIED here; the two
+    partial unique indexes stop one verified ISIN from reaching two bonds and a bond from holding two."""
+
+    __tablename__ = "security_identifiers"
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
+    bond_id: Mapped[int | None] = mapped_column(ForeignKey("bonds.id"))  # null: source security matches no bond yet
+    scheme: Mapped[str] = mapped_column(String(32))  # ISIN, RBI_NAME, CCIL_DESCRIPTION, GOI_NOTIFICATION, ...
+    value: Mapped[str] = mapped_column(String(200))  # exactly as printed in the source
+    normalized_value: Mapped[str] = mapped_column(String(200))  # upper case, spacing collapsed
+    status: Mapped[str] = mapped_column(String(16), default="CANDIDATE")
+    match_method: Mapped[str] = mapped_column(String(20))
+    confidence: Mapped[str] = mapped_column(String(8))
+    source_provider_id: Mapped[int] = mapped_column(ForeignKey("market_data_providers.id"))
+    source_document_id: Mapped[int | None] = mapped_column(ForeignKey("raw_documents.id"))
+    source_locator: Mapped[str | None] = mapped_column(String(200))  # page / table / row in the document
+    source_as_of: Mapped[date | None] = mapped_column(Date)  # "as on" or notification date printed in it
+    source_attributes: Mapped[dict] = mapped_column(JSON, default=dict)  # what the source printed for this row
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    created_by: Mapped[str] = mapped_column(String(80))
+    verified_at: Mapped[datetime | None] = mapped_column(TS)
+    verified_by: Mapped[str | None] = mapped_column(String(80))
+    verification_note: Mapped[str | None] = mapped_column(Text)
+    superseded_by_id: Mapped[int | None] = mapped_column(ForeignKey("security_identifiers.id"))
+
+    __table_args__ = (
+        CheckConstraint(_in("status", CLAIM_STATUSES), name="ck_secid_status"),
+        CheckConstraint(_in("match_method", MATCH_METHODS), name="ck_secid_match_method"),
+        CheckConstraint(_in("confidence", CONFIDENCES), name="ck_secid_confidence"),
+        # a verified claim names its bond, its verifier and when; a superseded one names its successor
+        CheckConstraint("status <> 'VERIFIED' OR (bond_id IS NOT NULL AND verified_by IS NOT NULL "
+                        "AND verified_at IS NOT NULL)", name="ck_secid_verified_complete"),
+        CheckConstraint("status <> 'SUPERSEDED' OR superseded_by_id IS NOT NULL", name="ck_secid_superseded_link"),
+        # an ISIN claim that is not REJECTED has the ISIN shape (the check digit is enforced by the service;
+        # rejected claims keep whatever the source printed, as evidence)
+        CheckConstraint("scheme <> 'ISIN' OR status = 'REJECTED' OR (length(normalized_value) = 12 "
+                        "AND normalized_value = upper(normalized_value))", name="ck_secid_isin_shape"),
+        Index("uq_secid_verified_isin_value", "normalized_value", unique=True,
+              postgresql_where=text(_VERIFIED_ISIN), sqlite_where=text(_VERIFIED_ISIN)),
+        Index("uq_secid_verified_isin_bond", "bond_id", unique=True,
+              postgresql_where=text(_VERIFIED_ISIN), sqlite_where=text(_VERIFIED_ISIN)),
+        Index("ix_secid_scheme_value", "scheme", "normalized_value"),
+        Index("ix_secid_bond", "bond_id"),
+    )
+
+
+class SecurityIssuanceEvent(Base):
+    """One auction settlement of a security (new issue or re-issue), as the source worded it."""
+
+    __tablename__ = "security_issuance_events"
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
+    bond_id: Mapped[int] = mapped_column(ForeignKey("bonds.id"))
+    auction_date: Mapped[date] = mapped_column(Date)
+    settlement_date: Mapped[date | None] = mapped_column(Date)
+    issue_kind: Mapped[str] = mapped_column(String(12))  # NEW, REISSUE, UNKNOWN
+    tenor_days: Mapped[int | None] = mapped_column(Integer)
+    notified_amount_crore: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+    notification_ref: Mapped[str | None] = mapped_column(String(200))  # GoI notification number and date
+    source_provider_id: Mapped[int] = mapped_column(ForeignKey("market_data_providers.id"))
+    source_document_id: Mapped[int | None] = mapped_column(ForeignKey("raw_documents.id"))
+    source_identifier: Mapped[str | None] = mapped_column(String(120))  # e.g. RBI press release number
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    __table_args__ = (
+        CheckConstraint("issue_kind IN ('NEW', 'REISSUE', 'UNKNOWN')", name="ck_issuance_kind"),
+        UniqueConstraint("bond_id", "auction_date", "tenor_days", "source_provider_id", name="uq_issuance_event"),
+    )
+
+
+class IdentifierReview(Base):
+    """Manual-review queue for identifier claims the matcher could not settle."""
+
+    __tablename__ = "identifier_reviews"
+    id: Mapped[int] = mapped_column(BIGID, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    reason: Mapped[str] = mapped_column(String(32))
+    identifier_ids: Mapped[list] = mapped_column(JSON, default=list)
+    candidate_bond_ids: Mapped[list] = mapped_column(JSON, default=list)
+    details: Mapped[dict] = mapped_column(JSON, default=dict)  # attribute-by-attribute comparison
+    state: Mapped[str] = mapped_column(String(12), default="OPEN")
+    resolution: Mapped[str | None] = mapped_column(String(24))
+    resolved_by: Mapped[str | None] = mapped_column(String(80))
+    resolved_at: Mapped[datetime | None] = mapped_column(TS)
+    resolution_note: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (
+        CheckConstraint(_in("reason", REVIEW_REASONS), name="ck_review_reason"),
+        CheckConstraint(_in("state", REVIEW_STATES), name="ck_review_state"),
+        CheckConstraint(f"resolution IS NULL OR {_in('resolution', REVIEW_RESOLUTIONS)}", name="ck_review_resolution"),
+        # an open review has no resolution; a closed one has a resolution, a person and a note
+        CheckConstraint("(state = 'OPEN' AND resolution IS NULL) OR (state <> 'OPEN' AND resolution IS NOT NULL "
+                        "AND resolved_by IS NOT NULL AND resolved_at IS NOT NULL AND resolution_note IS NOT NULL)",
+                        name="ck_review_closed_complete"),
+        Index("ix_review_state", "state"),
+    )

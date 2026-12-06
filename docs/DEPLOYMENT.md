@@ -15,7 +15,7 @@ The image is `python:3.13.5-slim-bookworm`, runs as non-root user `bondcore` (ui
 docker run --rm -v "$PWD/out:/app/out" bondcore
 ```
 
-Without Docker: `python -m bondcore.demo` (28.5 s on the development machine).
+Without Docker: `python -m bondcore.demo` (43 to 64 s on the development machine).
 
 ## 2. Full stack with Docker Compose
 

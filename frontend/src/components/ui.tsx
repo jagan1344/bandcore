@@ -87,6 +87,10 @@ const STATUS: Record<string, { cls: string; ico: string }> = {
   REJECTED: { cls: "b-critical", ico: "✕" }, FAIL: { cls: "b-critical", ico: "✕" },
   UNCONFIGURED: { cls: "b-neutral", ico: "–" }, UNKNOWN: { cls: "b-neutral", ico: "?" }, RUNNING: { cls: "b-neutral", ico: "…" },
   INFO: { cls: "b-neutral", ico: "i" }, CONFIGURED_NOT_VERIFIED: { cls: "b-warning", ico: "?" },
+  VERIFIED: { cls: "b-good", ico: "✓" }, CANDIDATE: { cls: "b-warning", ico: "?" }, CONFLICT: { cls: "b-serious", ico: "!" },
+  SUPERSEDED: { cls: "b-neutral", ico: "↷" }, UNVERIFIED: { cls: "b-neutral", ico: "–" }, NEEDS_REVIEW: { cls: "b-warning", ico: "!" },
+  COMPOSITE: { cls: "b-serious", ico: "!" }, OPEN: { cls: "b-warning", ico: "!" }, RESOLVED: { cls: "b-good", ico: "✓" },
+  DISMISSED: { cls: "b-neutral", ico: "–" },
 };
 
 export function StatusBadge({ status, label }: { status: string; label?: string }) {

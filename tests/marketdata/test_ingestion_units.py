@@ -232,10 +232,13 @@ class TestFileImport:
         assert abs(rec["beta0"] - 0.073539) < 1e-12 and rec["tau1"] == 20.0
 
     def test_observations_csv_requires_unit(self):
-        csv = "date,instrument,observation_type,value,unit\n2026-12-01,7.06% GS 2041,CLOSE_YIELD,7.12,decimal\n2026-12-01,X,PRICE,99,\n"
+        # matrix L2: PRICE is no longer a registered type, so the second row is CLOSE_PRICE (unit still missing)
+        csv = "date,instrument,observation_type,value,unit\n2026-12-01,7.06% GS 2041,CLOSE_YIELD,7.12,decimal\n2026-12-01,X,CLOSE_PRICE,99,\n"
         rep = parse_file(csv.encode(), "o.csv", "observations", rates_in_percent=True)
         assert rep.rows_valid == 1 and rep.records[0]["value"] == Decimal("0.0712")
-        assert "unit missing" in rep.errors[0]
+        assert len(rep.errors) == 1 and "unit missing" in rep.errors[0]
+        # a 'decimal' unit on a yield declared in percent is stored, with a warning
+        assert [i.code for i in rep.rows[0].issues if i.severity == "WARNING"] == ["unit_family_mismatch"]
 
     def test_unsupported_type(self):
         with pytest.raises(ValueError):

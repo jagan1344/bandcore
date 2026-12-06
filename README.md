@@ -10,7 +10,7 @@ Problem 1 of the Yubi Engineering Campus Challenge: High-Precision Bond Pricing 
 make run
 ```
 
-This builds the Docker image and runs the end-to-end demo on the bundled sample data: 200 archived RBI press releases (SHA-256 verified) are parsed, validated and stored, RBI's published cut-off yields are reproduced from the published prices, 47 yield curves are fitted, a walk-forward out-of-sample test is run and one security is priced with full risk. It needs no database server. The demo itself takes about 30 seconds; the report is written to `out/demo_report.json`.
+This builds the Docker image and runs the end-to-end demo on the bundled sample data: 200 archived RBI press releases (SHA-256 verified) are parsed, validated and stored, RBI's published cut-off yields are reproduced from the published prices, 47 yield curves are fitted, a walk-forward out-of-sample test is run and one security is priced with full risk. It needs no database server. The demo itself takes about a minute; the report is written to `out/demo_report.json`.
 
 Without `make`:
 
@@ -24,7 +24,7 @@ Without Docker (Python 3.13, see "Local setup" below):
 python -m bondcore.demo
 ```
 
-Measured on the development machine: the demo ran in 28.5 s. The Docker build could not be run on that machine because the Docker engine was not available (see `docs/KNOWN_LIMITATIONS.md`). The compose file validates with `docker compose config`.
+Measured on the development machine on 2026-12-06: the demo ran in 43 to 64 s, well inside the 3-minute limit. The Docker build could not be run on that machine because the Docker engine was not available (see `docs/KNOWN_LIMITATIONS.md`). The compose file validates with `docker compose config`.
 
 ## Full stack (database, API, dashboard)
 
@@ -75,18 +75,46 @@ Details: `docs/ARCHITECTURE.md`.
 
 ## Local setup (without Docker)
 
-Requires Python 3.13 and PostgreSQL (any recent version; developed against 18). Node 24 for the dashboard.
+Requires Python 3.13 and PostgreSQL (any recent version; developed against 18). Node 24 for the dashboard. Copy `.env.example` to `.env` first and fill in the role passwords, the admin key and both database URLs (change the port if your PostgreSQL does not listen on 5432).
 
-```bash
-python -m venv .venv && . .venv/Scripts/activate        # Linux/macOS: . .venv/bin/activate
-pip install -r requirements.lock && pip install --no-deps -e .
-cp .env.example .env                                     # role passwords, both database URLs, admin key
-# once per database, as the PostgreSQL superuser (creates bondcore_migrator and bondcore_app):
-BONDCORE_DB_NAME=bondcore psql -h 127.0.0.1 -U postgres -d postgres -f docker/postgres/roles.sql
+Windows (PowerShell, from the repository folder):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.lock
+pip install --no-deps -e .
+Copy-Item .env.example .env                              # then edit .env
+# load .env into this terminal, so psql can read the role passwords
+Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$k" $v }
+# once per database, as the PostgreSQL superuser: create the database, then the two roles
+createdb -h 127.0.0.1 -U postgres bondcore
+$env:BONDCORE_DB_NAME = 'bondcore'
+psql -h 127.0.0.1 -U postgres -d postgres -f docker\postgres
+oles.sql
 bondcore migrate                                         # runs as bondcore_migrator
-bondcore seed                                            # ingest data/raw/rbi + fit curves (~45 s)
+bondcore seed                                            # ingest data/raw/rbi + fit curves (under a minute)
+bondcore identifiers refresh-status
+bondcore identifiers build-history
 bondcore set-password admin --role admin                 # dashboard account (prompts for a password)
 bondcore serve                                           # API on http://127.0.0.1:8000, as bondcore_app
+```
+
+`createdb` and `psql` are in PostgreSQL's `bin` folder (for example `C:\Program Files\PostgreSQL8in`); add `-p PORT` to both if the server is not on 5432. For the integration tests, repeat the `createdb` and `psql` lines with `bondcore_test`.
+
+Linux or macOS (bash):
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.lock && pip install --no-deps -e .
+cp .env.example .env                                     # then edit .env
+set -a; . ./.env; set +a                                 # psql reads the role passwords from the environment
+createdb -h 127.0.0.1 -U postgres bondcore
+BONDCORE_DB_NAME=bondcore psql -h 127.0.0.1 -U postgres -d postgres -f docker/postgres/roles.sql
+bondcore migrate && bondcore seed
+bondcore identifiers refresh-status && bondcore identifiers build-history
+bondcore set-password admin --role admin
+bondcore serve
 ```
 
 Dashboard:
@@ -94,11 +122,11 @@ Dashboard:
 ```bash
 cd frontend
 npm ci
-cp .env.local.example .env.local                         # BONDCORE_API_URL
+cp .env.local.example .env.local                         # BONDCORE_API_URL (PowerShell: Copy-Item)
 npm run dev                                              # http://127.0.0.1:3000
 ```
 
-Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `bondcore poll-rbi` (daily update from RBI's RSS feed), `bondcore create-user NAME ROLE` (API key for programmatic access, printed once), `bondcore set-password NAME [--role ROLE]` and `bondcore revoke-sessions NAME` (dashboard accounts), `bondcore report` (accuracy summary).
+Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `bondcore poll-rbi` (daily update from RBI's RSS feed), `bondcore create-user NAME ROLE` (API key for programmatic access, printed once), `bondcore set-password NAME [--role ROLE]` and `bondcore revoke-sessions NAME` (dashboard accounts), `bondcore report` (accuracy summary), `bondcore raw-files check [--remove-unreferenced]` (consistency of stored upload files), `bondcore identifiers refresh-status`, `bondcore identifiers build-history`, `bondcore identifiers import-rbi-outstanding FILE [--dry-run]`, `bondcore identifiers check`, and `bondcore identifiers claims | verify | reject` (security identity classification, identifier consistency, and the review of ISIN claims; the dashboard's Identifier Review page does the same for admins).
 
 ## Tests
 
@@ -106,7 +134,7 @@ Other commands: `bondcore fetch-rbi --months N` (retrieve more RBI releases), `b
 python -m pytest -q
 ```
 
-391 tests: 265 engine (including 80 random and 14 edge-case comparisons with QuantLib, a from-scratch reference and the pricing invariants), 21 market-data, 104 integration tests against a separate `bondcore_test` database (45 API, 28 sign-in and session, 31 database privilege; skipped if no database is reachable) and the demo test. See `docs/TESTING.md`.
+602 tests: 266 engine (including 81 comparisons with QuantLib, 14 QuantLib edge cases, a from-scratch reference and the pricing invariants), 139 market-data (parsers, file-import rules, identifier rules), 195 integration tests against a separate `bondcore_test` database (API, sign-in and sessions, database privileges, file import, identifiers and their review; skipped if no database is reachable) and 2 demo tests. See `docs/TESTING.md`.
 
 ## Results (measured)
 
@@ -114,8 +142,8 @@ python -m pytest -q
 |---|---|
 | Engine yield vs RBI published yield (244 auctions) | MAE 0.0024 bp, max 0.0050 bp |
 | Out-of-sample curve price of next auction (229 predictions) | yield RMSE 18.1 bp (G-Sec 22.1, T-Bill 14.3) |
-| Single valuation, 10y G-Sec, price from yield | p50 283 µs, p99 688 µs |
-| Vectorised batch, 10,000 bonds | 486k prices/s, 76k yields/s |
+| Single valuation, 10y G-Sec, price from yield | p50 283–640 µs across runs (fastest run p99 688 µs) |
+| Vectorised batch, 10,000 bonds | 408k–486k prices/s, 76k yields/s |
 | API, 1 worker, 1 user | p50 12 ms, p95 59 ms |
 | API, 4 workers, 50 users | 115 req/s, 0 failures |
 

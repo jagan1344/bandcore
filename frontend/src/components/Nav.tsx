@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/risk", key: "F", label: "Risk Analytics" },
   { href: "/scenarios", key: "G", label: "Scenario Lab" },
   { href: "/system", key: "H", label: "System & Audit" },
+  { href: "/identifiers", key: "I", label: "Identifier Review" },
 ];
 
 export function Nav() {

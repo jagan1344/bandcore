@@ -95,5 +95,6 @@ PROVIDERS = [
 PERMISSIONS = {
     "viewer": ["read"],
     "analyst": ["read", "price", "import", "fit_curve", "run_scenario"],
-    "admin": ["read", "price", "import", "fit_curve", "run_scenario", "ingest", "manage_users", "read_audit"],
+    "admin": ["read", "price", "import", "fit_curve", "run_scenario", "ingest", "manage_users", "read_audit",
+              "verify_identifier"],
 }

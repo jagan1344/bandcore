@@ -57,7 +57,7 @@ FastAPI app built in `app.py:create_app`. Middleware assigns a request id, appli
 
 ## Frontend (`frontend/`)
 
-Next.js app router with a sign-in page and eight pages (A overview, B bonds, C pricing, D curves, E market data, F risk, G scenarios, H system).
+Next.js app router with a sign-in page and nine pages (A overview, B bonds, C pricing, D curves, E market data, F risk, G scenarios, H system, I identifier review), plus a bond detail page.
 
 Sign-in goes through `/api/auth/login`, a server route that calls the API's `/api/v1/auth/login` and stores the returned session token in an HttpOnly, Secure, SameSite=Strict cookie, plus a CSRF cookie derived from it. Data requests go to `/api/bc/[...path]`, which forwards to the API with the token as a Bearer header and, for POST, first checks the Origin and the CSRF header. `src/proxy.ts` sends requests without a session cookie to `/login`. The API validates the token on every request and applies the user's role, so the dashboard can do exactly what the signed-in user may do. Browser code never sees a token or key.
 

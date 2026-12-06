@@ -31,7 +31,7 @@ export default function BondDetail({ params }: { params: Promise<{ id: string }>
             <Card title="Terms">
               <dl className="kv">
                 <dt>Security</dt><dd>{b.security_code}</dd>
-                <dt>ISIN</dt><dd className="mono">{b.isin ?? "not published in source"}</dd>
+                <dt>ISIN</dt><dd><IsinCell b={b} src={hist.data?.bond?.isin_source} /></dd>
                 <dt>Type</dt><dd>{b.bond_type}</dd>
                 <dt>Coupon</dt><dd>{b.bond_type === "TBILL" ? "zero (discount)" : `${num(b.coupon_pct, 4)}% p.a., ${b.frequency}× per year`}</dd>
                 <dt>Issue date</dt><dd>{b.issue_date ? date(b.issue_date) : <span className="muted">not in source — schedule assumes regular periods</span>}</dd>
@@ -101,6 +101,21 @@ export default function BondDetail({ params }: { params: Promise<{ id: string }>
         </div>
       )}
     </>
+  );
+}
+
+function IsinCell({ b, src }: { b: any; src: any }) {
+  if (b.identity_status === "COMPOSITE")
+    return <span className="small"><StatusBadge status="COMPOSITE" /> <span className="muted">this record merges bills of different tenors, so no single ISIN applies</span></span>;
+  if (!b.isin) return <span className="small"><StatusBadge status={b.identity_status ?? "UNVERIFIED"} /> <span className="muted">no verified ISIN yet</span></span>;
+  return (
+    <span>
+      <span className="mono">{b.isin}</span> <StatusBadge status="VERIFIED" />
+      {src && <div className="small muted">
+        <SourceLink url={src.source_url} label={`RBI list as on ${date(src.source_as_of)}`} />
+        {src.verified_by && <> · verified by {src.verified_by}{src.verified_at ? ` on ${date(src.verified_at.slice(0, 10))}` : ""}</>}
+      </div>}
+    </span>
   );
 }
 

@@ -229,3 +229,4 @@ pre.json { background: var(--surface-2); border-radius: 6px; padding: 10px; font
 @media (max-width: 640px) { .user-name { display: none; } }
 /* a table wider than its card scrolls inside the card instead of widening the page (any screen width) */
 .card:has(table.t) { overflow-x: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

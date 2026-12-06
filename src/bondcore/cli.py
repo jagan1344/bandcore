@@ -10,6 +10,31 @@
     bondcore revoke-sessions NAME  sign a user out everywhere
     bondcore serve                 run the API (uvicorn)
     bondcore report                print validation / accuracy summary
+    bondcore raw-files check       list stale upload staging files, stored uploads no row references and
+                                   raw_documents rows whose file is missing; read-only unless
+                                   --remove-unreferenced (never deletes a referenced file)
+    bondcore identifiers check     read-only report on identifier mapping: bonds.isin without a verified
+                                   claim, one ISIN claimed for several bonds, T-Bill rows holding several
+                                   tenors that are not marked COMPOSITE, ... (exit 1 on any problem)
+    bondcore identifiers refresh-status
+                                   mark T-Bill rows that hold several tenors COMPOSITE and record the
+                                   tenor of single-tenor rows; never writes an ISIN
+    bondcore identifiers build-history
+                                   record each security's auctions (new issue / re-issue as RBI worded it,
+                                   notified amount, GoI notification) and every name RBI printed for it,
+                                   from stored RBI data; never writes an ISIN or changes a bond
+    bondcore identifiers import-rbi-outstanding FILE [--dry-run]
+                                   store a saved copy of RBI's "List of Government of India Securities
+                                   outstanding" page and write ISIN claims (CANDIDATE / CONFLICT / REJECTED)
+                                   for dated bonds matched on coupon, maturity and type; never writes
+                                   bonds.isin. --dry-run prints the decisions and stores nothing
+    bondcore identifiers claims [--status S]
+                                   list ISIN claims with the source-versus-bond comparison (read-only)
+    bondcore identifiers verify --reviewer USER --note TEXT (--claim ID ... | --all-high-candidates)
+                                   verify claims and copy each ISIN to its bond (all-or-nothing, audited);
+                                   USER must be an active admin account. --no-issue-date keeps bonds'
+                                   issue dates as they are
+    bondcore identifiers reject --reviewer USER --note TEXT --claim ID
     bondcore demo                  one-command run on the bundled sample data (no database server needed)
 """
 
@@ -167,6 +192,111 @@ def _report():
                      indent=2, default=str))
 
 
+def _raw_files(remove: bool) -> int:
+    from bondcore.config import get_settings
+    from bondcore.db.session import session_scope
+    from bondcore.services.manual_import import check_raw_files
+
+    with session_scope() as db:
+        res = check_raw_files(db, get_settings().data_dir, remove=remove)
+    print(json.dumps(res, indent=2))
+    problems = res["stale_staging"] or res["unreferenced"] or res["missing_files"]
+    return 1 if problems and not remove else 0
+
+
+def _review_cmd(args) -> int:
+    from sqlalchemy import func, select
+
+    from bondcore.db import models as m
+    from bondcore.db.session import session_scope
+    from bondcore.services import identifier_review as ir
+
+    with session_scope() as db:
+        if args.action == "claims":
+            q = select(m.SecurityIdentifier).where(m.SecurityIdentifier.scheme == "ISIN")
+            if args.status:
+                q = q.where(m.SecurityIdentifier.status == args.status)
+            items = [ir.claim_view(db, c) for c in db.scalars(q.order_by(m.SecurityIdentifier.id)).all()]
+            print(json.dumps({"total": len(items), "items": items}, indent=2, ensure_ascii=False))
+            return 0
+        user = db.scalar(select(m.User).where(func.lower(m.User.username) == (args.reviewer or "").lower()))
+        if user is None or not user.active or user.role != m.Role.ADMIN:
+            print(f"--reviewer must name an active admin account (got {args.reviewer!r})", file=sys.stderr)
+            return 2
+        try:
+            if args.action == "verify":
+                ids = list(args.claim or [])
+                if args.all_high_candidates:
+                    # one claim per (bond, ISIN): when several documents carry the same pair, the newest is verified
+                    newest: dict = {}
+                    for c in db.scalars(select(m.SecurityIdentifier).where(
+                            m.SecurityIdentifier.scheme == "ISIN", m.SecurityIdentifier.status == "CANDIDATE",
+                            m.SecurityIdentifier.confidence == "HIGH").order_by(m.SecurityIdentifier.source_as_of,
+                                                                                 m.SecurityIdentifier.id)):
+                        newest[(c.bond_id, c.normalized_value)] = c.id
+                    ids += [i for i in newest.values() if i not in ids]
+                res = ir.verify_claims(db, ids, user.username, args.note, fill_issue_date=not args.no_issue_date,
+                                       client_ip="cli")
+            else:
+                if not args.claim or len(args.claim) != 1:
+                    print("reject needs exactly one --claim", file=sys.stderr)
+                    return 2
+                res = ir.reject_claim(db, args.claim[0], user.username, args.note, client_ip="cli")
+        except ir.ReviewError as exc:
+            db.rollback()
+            print(json.dumps({"error": exc.code, "message": str(exc), "problems": exc.problems}, indent=2))
+            return 1
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def _identifiers(action: str, file: str | None = None, dry_run: bool = False) -> int:
+    from bondcore.db.session import session_scope
+    from bondcore.config import get_settings
+    from bondcore.services.identifiers import build_issuance_history, check_identifiers, refresh_identity_status
+
+    if action == "import-rbi-outstanding":
+        from pathlib import Path
+
+        from bondcore.db.session import get_sessionmaker
+        from bondcore.services.identifier_import import SourceFormatError, import_outstanding_list
+
+        if not file:
+            print("import-rbi-outstanding needs FILE (a saved copy of the RBI page)", file=sys.stderr)
+            return 2
+        content = Path(file).read_bytes()
+        db = get_sessionmaker()()
+        try:
+            res = import_outstanding_list(db, get_settings().data_dir, content, actor="cli", dry_run=dry_run)
+            if dry_run:
+                db.rollback()
+            else:
+                db.commit()
+        except SourceFormatError as exc:
+            db.rollback()
+            print(json.dumps({"error": "source_format", "detail": str(exc)}))
+            return 1
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+        print(json.dumps(res, indent=2, default=str, ensure_ascii=False))
+        return 0 if res["outcomes"].get("EXACT", 0) == res["bonds_considered"] else 1
+    with session_scope() as db:
+        if action == "build-history":
+            res = build_issuance_history(db, get_settings().data_dir, actor="cli")
+            print(json.dumps(res, indent=2, default=str))
+            return 1 if res["conflicts"] or res["notices_missing"] else 0
+        if action == "refresh-status":
+            res = refresh_identity_status(db, actor="cli")
+            print(json.dumps(res, indent=2))
+            return 1 if res["blocked"] else 0
+        res = check_identifiers(db)
+    print(json.dumps(res, indent=2))
+    return 0 if res["ok"] else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="bondcore", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -190,6 +320,21 @@ def main(argv=None):
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
     sub.add_parser("report")
+    rf = sub.add_parser("raw-files")
+    rf.add_argument("action", choices=["check"])
+    rf.add_argument("--remove-unreferenced", action="store_true",
+                    help="delete stale staging files and stored uploads that no raw_documents row references")
+    idf = sub.add_parser("identifiers")
+    idf.add_argument("action", choices=["check", "refresh-status", "build-history", "import-rbi-outstanding",
+                                              "claims", "verify", "reject"])
+    idf.add_argument("file", nargs="?", help="import-rbi-outstanding: saved copy of the RBI page")
+    idf.add_argument("--dry-run", action="store_true", help="import-rbi-outstanding: show decisions, store nothing")
+    idf.add_argument("--status", choices=["CANDIDATE", "VERIFIED", "REJECTED", "SUPERSEDED", "CONFLICT"])
+    idf.add_argument("--reviewer", help="verify/reject: an active admin username, recorded as the reviewer")
+    idf.add_argument("--note", help="verify/reject: why (required, at least 5 characters)")
+    idf.add_argument("--claim", type=int, action="append", help="verify/reject: claim id (repeatable)")
+    idf.add_argument("--all-high-candidates", action="store_true", help="verify: every CANDIDATE ISIN claim with HIGH confidence")
+    idf.add_argument("--no-issue-date", action="store_true", help="verify: do not fill missing issue dates from the source")
     dm = sub.add_parser("demo")
     dm.add_argument("--out", default=None, help="output directory for demo_report.json (default: out/)")
     args = ap.parse_args(argv)
@@ -223,6 +368,12 @@ def main(argv=None):
         uvicorn.run("bondcore.api.app:app", host=args.host, port=args.port, workers=1)
     elif args.cmd == "report":
         _report()
+    elif args.cmd == "raw-files":
+        return _raw_files(args.remove_unreferenced)
+    elif args.cmd == "identifiers":
+        if args.action in ("claims", "verify", "reject"):
+            return _review_cmd(args)
+        return _identifiers(args.action, args.file, args.dry_run)
     return 0
 
 

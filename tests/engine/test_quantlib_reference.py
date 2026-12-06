@@ -90,3 +90,34 @@ def test_against_quantlib(bond, settle, y):
     ql_y = qb.bondYield(ql.BondPrice(ql_clean, ql.BondPrice.Clean), dc, ql.Compounded, freq, qd(settle), 1e-12, 200)
     back = yield_from_price(bond, settle, Decimal(repr(ql_clean)))
     assert abs(float(back.ytm) - ql_y) < 1e-8
+
+
+def test_known_gap_30_360_us_settlement_on_the_31st():
+    """Documented difference (docs/KNOWN_LIMITATIONS.md): 30/360 US with settlement on the 31st.
+
+    Settlement 31 Mar, coupons on the 13th: 30/360 US counts 108 days accrued but 73 days to the
+    next coupon, so the two parts add to 181 in a 180-day period. BondCore discounts the first
+    flow over the direct day count (73); QuantLib, like the SIFMA formula DSC = E - A, uses
+    180 - 108 = 72. Accrued interest agrees; the price differs by one day of discounting.
+    30E/360 (Indian G-Secs) and ACT/ACT are unaffected. If this test fails, the engine changed:
+    update the limitation note.
+    """
+    bond = Bond(identifier="GAP", coupon_rate=Decimal("0.0312"), maturity_date=date(2039, 6, 13),
+                issue_date=date(2035, 6, 13), frequency=2, day_count=DayCount.THIRTY_360_US).validate()
+    settle, y = date(2039, 3, 31), 0.12045
+    qb, dc = ql_bond(bond, settle)
+    ours = price_from_yield(bond, settle, y)
+    ql_dirty = qb.dirtyPrice(y, dc, ql.Compounded, ql.Semiannual, qd(settle))
+    ours_dirty = float(ours.clean_price) + float(ours.accrued_interest)
+
+    assert abs(float(ours.accrued_interest) - qb.accruedAmount(qd(settle))) < 1e-9
+    final_flow = 100 + 100 * 0.0312 / 2
+    assert abs(ql_dirty - final_flow / (1 + y / 2) ** (72 / 180)) < 1e-9  # QuantLib: E - A days
+    assert abs(ours_dirty - final_flow / (1 + y / 2) ** (73 / 180)) < 1e-8  # BondCore: direct count
+    assert 0.03 < ql_dirty - ours_dirty < 0.035
+
+    # Same bond settled on the 30th: no gap.
+    settle30 = date(2039, 3, 30)
+    qb30, dc30 = ql_bond(bond, settle30)
+    ql30 = qb30.cleanPrice(y, dc30, ql.Compounded, ql.Semiannual, qd(settle30))
+    assert abs(float(price_from_yield(bond, settle30, y).clean_price) - ql30) < 1e-8

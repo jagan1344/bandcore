@@ -5,7 +5,9 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -13,13 +15,11 @@ from sqlalchemy.orm import Session
 from bondcore.config import get_settings
 from bondcore.db import models as m
 from bondcore.db.session import session_scope
-from bondcore.marketdata import files as fi
-from bondcore.marketdata.base import ParsedObservation
 from bondcore.marketdata.freshness import classify
 from bondcore.marketdata.http import ProviderUnavailable
 from bondcore.marketdata.pipeline import ingest_rbi_archive, record_provider_health
 from bondcore.marketdata.rbi import CAPABILITIES as RBI_CAPS, RBIClient
-from bondcore.services import analytics, curves as cs
+from bondcore.services import analytics, curves as cs, manual_import as mi
 
 from ..deps import ApiError, get_db, get_principal, paginate, require
 from ..security import Principal
@@ -241,6 +241,7 @@ def ingest_rbi(body: IngestRequest, db: Session = Depends(get_db, scope="functio
 
 @router.post("/import")
 async def import_file(
+    request: Request,
     file: UploadFile = File(...),
     layout: Literal["observations", "curve_points", "nss_params"] = Form(...),
     provider_code: Literal["CCIL", "FBIL", "MANUAL"] = Form(...),
@@ -248,96 +249,29 @@ async def import_file(
     rates_in_percent: bool = Form(True),
     compounding: int = Form(0),
     source_reference: str = Form(..., min_length=5, max_length=500),
+    date_format: Literal["auto", "YYYY-MM-DD", "DD-MM-YYYY", "DD/MM/YYYY", "DD-Mon-YYYY"] = Form("auto"),
+    currency: str | None = Form(None, max_length=3),
     db: Session = Depends(get_db, scope="function"),
     principal: Principal = Depends(require("import")),
 ):
+    """Import a CSV / XLSX file. Validation tiers, row accounting and the staged commit are described in
+    MARKET_DATA_SOURCES.md and services/manual_import.py."""
     content = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(content) > MAX_UPLOAD_BYTES:
         raise ApiError(413, "file_too_large", "Maximum upload size is 5 MB")
     if compounding not in (0, 1, 2, 4, 12):
         raise ApiError(422, "invalid_request", "compounding must be 0 (continuous), 1, 2, 4 or 12")
-    try:
-        rep = fi.parse_file(content, file.filename or "upload.csv", layout, rates_in_percent)
-    except (ValueError, UnicodeDecodeError) as exc:
-        raise ApiError(422, "invalid_file", str(exc))
-    prov = db.scalar(select(m.Provider).where(m.Provider.code == provider_code))
-    job = m.IngestionJob(provider_id=prov.id, job_type=f"manual_import:{layout}", triggered_by=principal.name,
-                         parameters={"filename": file.filename, "sha256": rep.sha256, "data_category": data_category,
-                                     "source_reference": source_reference})
-    db.add(job)
-    db.flush()
-    raw_dir = get_settings().data_dir / "raw" / "manual"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    path = raw_dir / f"{rep.sha256[:16]}_{(file.filename or 'upload').replace('/', '_')[-80:]}"
-    path.write_bytes(content)
-    raw = db.scalar(select(m.RawDocument).where(m.RawDocument.provider_id == prov.id, m.RawDocument.sha256 == rep.sha256))
-    if raw is None:
-        raw = m.RawDocument(provider_id=prov.id, source_url=f"upload:{file.filename}", source_identifier=source_reference[:120],
-                            title=file.filename, retrieved_at=datetime.now(timezone.utc), sha256=rep.sha256,
-                            content_type=file.content_type, storage_path=path.relative_to(get_settings().data_dir).as_posix(),
-                            ingestion_job_id=job.id)
-        db.add(raw)
-        db.flush()
-    inserted = dup = 0
-    curves = []
-    now = datetime.now(timezone.utc)
-    for e in rep.errors:
-        db.add(m.DataQualityResult(ingestion_job_id=job.id, check_name="file_row", severity="ERROR", passed=False, message=e))
-    if layout == "observations":
-        for rec in rep.records:
-            bond = db.scalar(select(m.Bond).where((m.Bond.security_code == rec["instrument"]) | (m.Bond.isin == rec["instrument"])))
-            po = ParsedObservation(provider_code=provider_code, instrument_ref=rec["instrument"], observation_type=rec["observation_type"],
-                                   data_category=data_category, observation_date=rec["date"], original_value=rec["original_value"],
-                                   normalized_value=rec["value"], unit=rec["unit"], source_url=f"upload:{file.filename}",
-                                   retrieved_at=now, settlement_date=rec["settlement_date"])
-            key = po.dedupe_key()
-            if db.scalar(select(m.MarketObservation.id).where(m.MarketObservation.dedupe_key == key)):
-                dup += 1
-                continue
-            db.add(m.MarketObservation(
-                provider_id=prov.id, bond_id=bond.id if bond else None, instrument_ref=rec["instrument"],
-                observation_type=rec["observation_type"], data_category=m.DataCategory(data_category),
-                observation_date=rec["date"], settlement_date=rec["settlement_date"], retrieved_at=now,
-                original_value=rec["original_value"][:120], normalized_value=rec["value"], unit=rec["unit"],
-                validation_status=m.ValidationStatus.VALID if bond else m.ValidationStatus.WARNING,
-                validation_messages=[] if bond else ["instrument not in bond master"],
-                source_url=f"upload:{file.filename}", source_identifier=rec["source_reference"] or source_reference[:120],
-                raw_document_id=raw.id, ingestion_job_id=job.id,
-                provenance={"uploaded_by": principal.name, "declared_source": source_reference}, dedupe_key=key))
-            inserted += 1
-    else:
-        by_date: dict[date, list] = {}
-        for rec in rep.records:
-            by_date.setdefault(rec.get("curve_date") or rec.get("date"), []).append(rec)
-        for d, recs in sorted(by_date.items()):
-            try:
-                if layout == "nss_params":
-                    r = recs[-1]
-                    row = cs.import_curve(db, provider_code=provider_code, curve_date=d, data_category=data_category if data_category != "HISTORICAL_OBSERVED" else "BENCHMARK",
-                                          curve_type="NSS", params={k: r[k] for k in ("beta0", "beta1", "beta2", "beta3", "tau1", "tau2")},
-                                          points=None, compounding=compounding, source_ref=source_reference, actor=principal.name)
-                else:
-                    row = cs.import_curve(db, provider_code=provider_code, curve_date=d, data_category=data_category if data_category != "HISTORICAL_OBSERVED" else "BENCHMARK",
-                                          curve_type="POINTS", params=None, points=[(x["tenor_years"], x["rate"]) for x in recs],
-                                          compounding=compounding, source_ref=source_reference, actor=principal.name)
-                curves.append(row.id)
-                inserted += 1
-            except (ValueError, KeyError, Exception) as exc:  # noqa: BLE001 - report per curve
-                db.add(m.DataQualityResult(ingestion_job_id=job.id, check_name="curve_import", severity="ERROR", passed=False,
-                                           message=f"{d}: {exc}"))
-    job.documents_fetched = 1
-    job.records_parsed = rep.rows_read
-    job.records_inserted = inserted
-    job.duplicates = dup
-    job.rejected = len(rep.errors)
-    job.status = m.JobStatus.SUCCEEDED if not rep.errors else (m.JobStatus.PARTIAL if inserted else m.JobStatus.FAILED)
-    job.finished_at = datetime.now(timezone.utc)
-    db.add(m.AuditEvent(actor=principal.name, action="market_data.import", entity_type="ingestion_job", entity_id=str(job.id),
-                        details={"layout": layout, "provider": provider_code, "category": data_category, "inserted": inserted,
-                                 "rejected": len(rep.errors), "sha256": rep.sha256}))
-    db.flush()
-    analytics.clear_cache()
-    return {"job": job_dict(job), "errors": rep.errors[:200], "curves": curves}
+    req = mi.ImportRequest(
+        content=content, filename=file.filename or "upload.csv", layout=layout, provider_code=provider_code,
+        data_category=data_category, rates_in_percent=rates_in_percent, compounding=compounding,
+        source_reference=source_reference, actor=principal.name,
+        request_id=getattr(request.state, "request_id", None), date_format=date_format,
+        currency=(currency or "").strip() or None, content_type=file.content_type)
+    out = await run_in_threadpool(mi.run_import, db, req, lambda j: job_dict(j))
+    if out.body is not None:
+        return out.body
+    return JSONResponse(status_code=out.status, content={"error": {
+        "code": out.code, "message": out.message, "details": out.details, "request_id": req.request_id}})
 
 
 class SyntheticEvent(BaseModel):

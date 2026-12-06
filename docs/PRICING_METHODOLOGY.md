@@ -86,7 +86,7 @@ The fitted curve shows a real short-end hump in this data: RBI 91-day bills clea
 
 - Convention reproduction: for each RBI auction with both a published cut-off price and yield, the engine solves the yield from the price. Over 244 cases the mean absolute difference is 0.0024 bp and the maximum 0.0050 bp. RBI publishes yields to 4 decimal places of a percent, which is 0.01 bp, so the residual is rounding.
 - Walk-forward out-of-sample: for each auction date, a curve fitted only to earlier auctions prices that day's securities. Over 229 predictions the yield RMSE is 18.1 bp (G-Sec 22.1, T-Bill 14.3), MAE 12.9 bp, price RMSE 0.962 per 100, maximum error 114 bp. In-sample, the median fit RMSE across 47 curves is 8.3 bp.
-- QuantLib: on 80 randomly generated bonds the two libraries agree to 1e-9 on accrued interest, 1e-8 on clean price and yield, 1e-7 on Macaulay and modified duration, and 1e-5 on convexity (`tests/engine/test_quantlib_reference.py`).
+- QuantLib: on 80 randomly generated bonds the two libraries agree to 1e-9 on accrued interest, 1e-8 on clean price and yield, 1e-7 on Macaulay and modified duration, and 1e-5 on convexity (`tests/engine/test_quantlib_reference.py`). The one known exception is 30/360 US with settlement on the 31st, described in `docs/KNOWN_LIMITATIONS.md`.
 
 ## Price elasticity of demand
 

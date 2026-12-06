@@ -21,7 +21,7 @@ from bondcore.db.session import get_engine
 from bondcore.engine.errors import EngineError
 from bondcore.logging_setup import configure_logging, get_logger
 
-from .routers import analytics, auth, bonds, curves, marketdata, pricing
+from .routers import analytics, auth, bonds, curves, identifiers, marketdata, pricing
 from .security import TokenBucketLimiter
 
 log = get_logger("bondcore.api")
@@ -135,7 +135,7 @@ def create_app() -> FastAPI:
         return {"status": "ready", "database": "ok", "migration": rev,
                 "least_privilege_role": role.get("least_privilege")}
 
-    for r in (auth.router, bonds.router, pricing.router, curves.router, marketdata.router, analytics.router):
+    for r in (auth.router, bonds.router, pricing.router, curves.router, marketdata.router, analytics.router, identifiers.router):
         app.include_router(r, prefix="/api/v1")
     return app
 

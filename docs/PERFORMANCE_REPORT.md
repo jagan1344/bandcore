@@ -39,6 +39,8 @@ Batch path (`batch.py`), after cash flows are packed into arrays:
 | 10,000 | 486k | 76k | 5.9 |
 | 100,000 | 328k | 71k | 76.7 |
 
+These are the faster of the two engine runs in `benchmarks/results/`. The other run on the same machine measured p50 640 µs (p99 1305 µs) for a 10-year price from yield, and a rerun on an idle machine on 2026-12-06 measured 363 µs (p99 974 µs) and 408k prices/s for a batch of 10,000. Expect single-bond figures anywhere in that range on this laptop.
+
 Largest round-trip yield error across the batch: 1.9e-15. Peak traced memory for 10,000 bonds: 289 MB. NSS fit to 30 observations: median 178 ms over 10 runs, maximum 1.41 s.
 
 Where the time goes: scalar pricing is dominated by exact `Fraction` and `Decimal` arithmetic in schedule and cash-flow construction, which is also why packing dominates the batch path. That cost is deliberate: it is what makes accrued interest and clean price exact. Pricing itself, once flows exist, is cheap.
@@ -81,7 +83,7 @@ The walk-forward out-of-sample backtest (47 refits) took 85 s before the NSS res
 
 ## End-to-end demo
 
-`python -m bondcore.demo` on the same machine: 28.5 s, against the 3-minute limit. The demo test asserts it finishes in under 180 s.
+`python -m bondcore.demo` on the same machine: 28.5 s on 2026-12-03; 43 s on 2026-12-06 after the identifier work, 48 s from a clean copy with a fresh virtual environment, and 64 s with output redirected to a file while other work was running. The limit is 3 minutes. The demo test asserts it finishes in under 180 s.
 
 ## Reproducing
 

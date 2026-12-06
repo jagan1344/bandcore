@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Fragment, useState } from "react";
 import { ApiError, api, post, qs, useApi } from "@/lib/api";
 import { date, dateTime } from "@/lib/format";
 import {
@@ -185,6 +185,8 @@ function Import() {
   const [pctUnits, setPctUnits] = useState(true);
   const [comp, setComp] = useState("0");
   const [ref, setRef] = useState("");
+  const [dateFormat, setDateFormat] = useState("auto");
+  const [currency, setCurrency] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [res, setRes] = useState<any>(null);
   const [err, setErr] = useState<ApiError | null>(null);
@@ -195,6 +197,8 @@ function Import() {
     const fd = new FormData();
     fd.set("file", file); fd.set("layout", layout); fd.set("provider_code", provider); fd.set("data_category", category);
     fd.set("rates_in_percent", String(pctUnits)); fd.set("compounding", comp); fd.set("source_reference", ref);
+    fd.set("date_format", dateFormat);
+    if (currency.trim()) fd.set("currency", currency.trim().toUpperCase());
     setBusy(true); setErr(null); setRes(null);
     try { setRes(await api("v1/market-data/import", { method: "POST", body: fd })); } catch (e2) { setErr(e2 as ApiError); } finally { setBusy(false); }
   };
@@ -213,6 +217,11 @@ function Import() {
               <option value="HISTORICAL_OBSERVED">Historical observed</option><option value="SYNTHETIC">Synthetic / test</option></select></label>
             <label className="f">Rate compounding<select value={comp} onChange={(e) => setComp(e.target.value)}>
               <option value="0">Continuous</option><option value="1">Annual</option><option value="2">Semi-annual</option><option value="4">Quarterly</option><option value="12">Monthly</option></select></label>
+            <label className="f">Date format<select value={dateFormat} onChange={(e) => setDateFormat(e.target.value)}>
+              <option value="auto">Automatic (YYYY-MM-DD or DD-Mon-YYYY only)</option><option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              <option value="DD-MM-YYYY">DD-MM-YYYY</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="DD-Mon-YYYY">DD-Mon-YYYY</option></select></label>
+            <label className="f">Currency of prices (optional)<input value={currency} onChange={(e) => setCurrency(e.target.value)} maxLength={3}
+              placeholder="e.g. INR" pattern="[A-Za-z]{3}" /></label>
             <label className="f" style={{ flexDirection: "row", gap: 8, alignItems: "center" }}><input type="checkbox" checked={pctUnits} onChange={(e) => setPctUnits(e.target.checked)} />Rates in percent</label>
           </div>
           <label className="f">Source reference (where the file came from)<input value={ref} onChange={(e) => setRef(e.target.value)} required minLength={5}
@@ -225,19 +234,43 @@ function Import() {
         <Notice>
           CCIL and FBIL terms do not permit automated collection, so their published curves are imported manually here by a user who has
           downloaded them. Each import is stored with the file&apos;s SHA-256, the declared source and the uploader, and rows that fail validation are reported, not stored.
+          A row that conflicts with a stored value, or with another row of the same file, is not stored either; stored values are never overwritten.
+          Numeric day-month dates (05-12-2026) need an explicit date format.
         </Notice>
         <ErrorBox error={err} />
-        {res && (
-          <Card title="Import result" actions={<StatusBadge status={res.job.status} />}>
-            <dl className="kv">
-              <dt>Rows read</dt><dd>{res.job.parsed}</dd><dt>Stored</dt><dd>{res.job.inserted}</dd><dt>Duplicates</dt><dd>{res.job.duplicates}</dd>
-              <dt>Rejected</dt><dd>{res.job.rejected}</dd>{res.curves.length > 0 && <><dt>Curves created</dt><dd>{res.curves.map((c: number) => `#${c}`).join(", ")}</dd></>}
-            </dl>
-            {res.errors.length > 0 && <div style={{ marginTop: 10 }}><Notice kind="warning"><strong>Rejected rows</strong><ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
-              {res.errors.slice(0, 20).map((e: string, i: number) => <li key={i} className="small">{e}</li>)}</ul></Notice></div>}
-          </Card>
-        )}
+        {res && <ImportResult res={res} />}
       </div>
     </div>
+  );
+}
+
+type ImportIssue = { row: number | null; column: string | null; code: string; tier: string; severity: string; message: string };
+
+function ImportResult({ res }: { res: any }) {
+  const sm = res.job.parameters?.summary ?? {};
+  const issues: ImportIssue[] = res.issues ?? [];
+  const errors = issues.filter((i) => i.severity === "ERROR");
+  const warnings = issues.filter((i) => i.severity === "WARNING");
+  const rows: [string, number | undefined][] = [
+    ["Data rows", sm.data_rows], ["Stored without warnings", sm.inserted_valid], ["Stored with warnings", sm.inserted_warning],
+    ["Rejected", sm.rejected], ["Conflicts (not stored)", sm.conflict], ["Duplicates in the file", sm.duplicate_in_file],
+    ["Already stored", sm.duplicate_stored],
+  ];
+  const list = (items: ImportIssue[]) => (
+    <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+      {items.slice(0, 20).map((i, k) => <li key={k} className="small">{i.row != null ? `row ${i.row}: ` : ""}{i.message} <span className="muted">({i.code})</span></li>)}
+    </ul>
+  );
+  return (
+    <Card title="Import result" actions={<StatusBadge status={res.job.status} />}>
+      <dl className="kv">
+        {rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v ?? "-"}</dd></Fragment>)}
+        {sm.blank_lines > 0 && <><dt>Blank lines skipped</dt><dd>{sm.blank_lines}</dd></>}
+        {res.curves.length > 0 && <><dt>Curves created</dt><dd>{res.curves.map((c: number) => `#${c}`).join(", ")}</dd></>}
+      </dl>
+      {errors.length > 0 && <div style={{ marginTop: 10 }}><Notice kind="warning"><strong>Not stored ({sm.issues?.error ?? errors.length} errors)</strong>{list(errors)}</Notice></div>}
+      {warnings.length > 0 && <div style={{ marginTop: 10 }}><Notice><strong>Warnings ({sm.issues?.warning ?? warnings.length})</strong>{list(warnings)}</Notice></div>}
+      {issues.length >= 200 && <p className="small muted">The first 200 issues are shown; every issue is recorded under Data quality for job #{res.job.id}.</p>}
+    </Card>
   );
 }

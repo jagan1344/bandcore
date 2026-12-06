@@ -65,6 +65,12 @@ def _drop_password_users(migration_url: str) -> None:
     with eng.begin() as c:
         if c.execute(sa.text("SELECT to_regclass('public.users') IS NOT NULL")).scalar():
             c.execute(sa.text("DELETE FROM users WHERE api_key_hash IS NULL"))
+        # the identifier-mapping downgrade refuses while claims or reviews exist (they are evidence in production)
+        for table in ("identifier_reviews", "security_issuance_events", "security_identifiers"):
+            if c.execute(sa.text(f"SELECT to_regclass('public.{table}') IS NOT NULL")).scalar():
+                if table == "security_identifiers":  # superseded claims reference their successors
+                    c.execute(sa.text("DELETE FROM security_identifiers WHERE superseded_by_id IS NOT NULL"))
+                c.execute(sa.text(f"DELETE FROM {table}"))
     eng.dispose()
 
 

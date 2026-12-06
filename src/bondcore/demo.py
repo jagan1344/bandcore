@@ -125,9 +125,20 @@ def run(out_dir: Path | None = None) -> dict:
     return report
 
 
+def _utf8_output() -> None:
+    """Print the demo's non-ASCII characters (·, —, →) even when Windows output goes to a file or pipe.
+
+    Redirected output on Windows uses the ANSI code page (cp1252), which cannot encode them.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(out_dir: str | None = None) -> int:
     from bondcore.logging_setup import configure_logging
 
+    _utf8_output()
     configure_logging("WARNING", json=False)
     run(Path(out_dir) if out_dir else None)
     return 0

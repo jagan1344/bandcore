@@ -14,8 +14,10 @@ from bondcore.engine.cashflows import build_cashflows
 from bondcore.engine.curves import dirty_price_on_curve
 from bondcore.engine.errors import EngineError
 from bondcore.engine.pricing import solve_yield
+from bondcore.marketdata.import_rules import isin_valid
 from bondcore.services.bonds import get_or_create_issuer, to_engine
 from bondcore.services.curves import curve_from_row
+from bondcore.services.identifier_review import verified_isin_source
 
 from ..deps import ApiError, get_db, get_principal, paginate, require
 from ..security import Principal
@@ -34,6 +36,7 @@ def bond_dict(b: m.Bond, latest: dict | None = None) -> dict:
         "business_day_convention": b.business_day_convention, "calendar": b.calendar, "redemption": str(b.redemption),
         "yield_convention": b.yield_convention, "settlement_days": b.settlement_days, "priceable": b.priceable,
         "notes": b.notes, "source_url": b.source_url,
+        "identity_status": b.identity_status, "tenor_days": b.tenor_days,
         "latest": latest,
     }
 
@@ -111,7 +114,7 @@ def get_bond(bond_id: int, db: Session = Depends(get_db, scope="function"), _: P
     b = db.get(m.Bond, bond_id)
     if b is None:
         raise ApiError(404, "not_found", f"Bond {bond_id} not found")
-    return bond_dict(b, latest_by_bond(db, [b.id]).get(b.id))
+    return {**bond_dict(b, latest_by_bond(db, [b.id]).get(b.id)), "isin_source": verified_isin_source(db, b.id)}
 
 
 class BondCreate(BaseModel):
@@ -131,6 +134,13 @@ class BondCreate(BaseModel):
     redemption: Decimal = Field(default=Decimal(100), gt=0)
     currency: str = Field(default="INR", pattern=r"^[A-Z]{3}$")
     notes: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("isin")
+    @classmethod
+    def isin_check_digit(cls, v: str | None) -> str | None:
+        if v is not None and not isin_valid(v):
+            raise ValueError("ISIN check digit is wrong (ISO 6166)")
+        return v
 
     @field_validator("security_code", "issuer")
     @classmethod
@@ -239,4 +249,4 @@ def bond_history(bond_id: int, db: Session = Depends(get_db, scope="function"), 
                 continue
             model.append({"date": settle.isoformat(), "curve_id": c.id, "model_clean": dirty - float(cfs.accrued),
                           "model_yield": y, "data_category": "MODEL_DERIVED"})
-    return {"bond": bond_dict(b), "observed": list(observed.values()), "model": model}
+    return {"bond": {**bond_dict(b), "isin_source": verified_isin_source(db, b.id)}, "observed": list(observed.values()), "model": model}
